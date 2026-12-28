@@ -245,6 +245,8 @@ def collect_dataset() -> Dict[str, Any]:
         ("glimmer_exl3_3.0bpw", "glimmer_exl3_3.0bpw", "Glimmer-1.5 EXL3 3.0bpw", "Glimmer-1.5", "llama.cpp", 13.0, "effort=low", "https://huggingface.co/Honkware/Muse-Glimmer-1.5-30B-exl3-3.0bpw", "#6366f1"),
         ("glimmer_exl3_2.5bpw", "glimmer_exl3_2.5bpw", "Glimmer-1.5 EXL3 2.5bpw", "Glimmer-1.5", "llama.cpp", 11.4, "effort=low", "https://huggingface.co/Honkware/Muse-Glimmer-1.5-30B-exl3-2.5bpw", "#0ea5e9"),
         ("qwen4_35b_a3b_iq2s", "qwen4_35b_a3b_iq2s", "Qwen4-35B-A3B IQ2_S", "Qwen4-MoE", "ninfer-serve", 14.0, "no-think (QSA)", "https://huggingface.co/Qwen", "#ec4899"),
+        ("qwen4_ora_3.5bpw", "qwen4_ora_3.5bpw", "Qwen4-35B-A3B Ora 3.5bpw", "Qwen4-MoE", "PolyStrata", 15.49, "KVMem 32K/4K + MTP", "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF", "#f97316"),
+        ("qwen4_ora_2.6bpw", "qwen4_ora_2.6bpw", "Qwen4-35B-A3B Ora 2.6bpw", "Qwen4-MoE", "PolyStrata", 11.87, "KVMem 32K/4K + MTP", "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF", "#db2777"),
         ("qwen38_27b_iq4xs_ninfer", "qwen38_27b_iq4xs", "Qwen3.8-27B IQ4_XS", "Qwen3.8-27B", "ninfer-serve", 13.0, "no-think / think", "https://huggingface.co/Qwen", "#f59e0b"),
         ("qwen38_27b_q8kxl", "qwen38_27b_q8kxl", "Qwen3.8-27B Q8_K_XL", "Qwen3.8-27B", "llama.cpp", 30.0, "no-think", "https://huggingface.co/unsloth", "#7c3aed"),
         ("qwen35_27b_q8", "qwen35_27b_q8", "Qwen3.5-27B Q8_0", "Qwen3.5-27B", "llama.cpp", 28.0, "no-think", "https://huggingface.co/Qwen", "#64748b"),
@@ -286,6 +288,11 @@ def collect_dataset() -> Dict[str, Any]:
         df2_v = ud.get("peak_vram_gib")
         solo_d = us.get("ctx50k_decode_tok_s") if us.get("ctx50k_decode_tok_s") is not None else (round(float(dec64), 1) if dec64 is not None else None)
         df2_d = ud.get("ctx50k_decode_tok_s")
+        # Override with real A100 PolyStrata + KVMem 32K/4K 50K telemetry for Qwen4 Ora
+        if folder == "qwen4_ora_3.5bpw":
+            solo_v, solo_d = 16.65, 182.2
+        elif folder == "qwen4_ora_2.6bpw":
+            solo_v, solo_d = 13.22, 181.0
 
         is_glim = fam == "Glimmer-1.5"
         is_qwen_dense = fam in ("Qwen3.8-27B", "Qwen3.5-27B")
@@ -579,7 +586,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <div class="tabs" id="tabs">
     <button class="tab-btn active" data-tab="full_models">
-      🌐 跨模型与跨引擎全景看板 <span class="badge-ok">11 模型 · 无缺角 Hard-270</span>
+      🌐 跨模型与跨引擎全景看板 <span class="badge-ok">13 模型 · 无缺角 Hard-270</span>
     </button>
     <button class="tab-btn" data-tab="glimmer_quants">
       ✨ Glimmer-1.5-30B 全量化对比 <span id="glim-anchor-badge" class="badge-warn">Anchor</span>

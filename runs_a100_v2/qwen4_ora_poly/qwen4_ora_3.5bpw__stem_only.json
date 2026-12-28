@@ -1,0 +1,17 @@
+{
+  "tag": "qwen4_ora_3.5bpw",
+  "shard": "stem_only",
+  "model": "qwen4_ora_3.5bpw",
+  "stem_phd_80": {
+    "suite": "MMLU-Pro-STEM-10Choice-80",
+    "passed": 71,
+    "total": 80,
+    "truncated": 3,
+    "accuracy_pct": 88.75,
+    "by_category_pct": {
+      "chemistry": 83.3,
+      "math": 96.9
+    }
+  },
+  "elapsed_s": 363.5
+}

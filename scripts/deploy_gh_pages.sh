@@ -105,7 +105,7 @@ git commit -q -m "deploy: update KVMem-Eval interactive leaderboard, arch diagra
 echo "[4/5] Pushing '${BRANCH}' to github.com/${REPO_OWNER}/${REPO_NAME} (leaving main untouched)..."
 GH_TOKEN="$(gh auth token)"
 git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO_OWNER}/${REPO_NAME}.git"
-git push --force origin "${BRANCH}:${BRANCH}"
+git -c http.version=HTTP/1.1 -c http.postBuffer=524288000 push --force origin "${BRANCH}:${BRANCH}"
 
 echo "[5/5] Ensuring GitHub Pages is enabled on branch '${BRANCH}' (/ root)..."
 if gh api "repos/${REPO_OWNER}/${REPO_NAME}/pages" >/dev/null 2>&1; then

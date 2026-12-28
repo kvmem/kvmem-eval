@@ -1,0 +1,21 @@
+{
+  "tag": "qwen4_ora_3.5bpw",
+  "shard": "math_only",
+  "model": "qwen4_ora_3.5bpw",
+  "math_olympiad_90": {
+    "aime_full30": {
+      "passed": 23,
+      "total": 30,
+      "truncated": 1,
+      "accuracy_pct": 76.67
+    },
+    "math500_level5_60": {
+      "passed": 38,
+      "total": 60,
+      "truncated": 0,
+      "accuracy_pct": 63.33
+    },
+    "combined_90_acc_pct": 67.78
+  },
+  "elapsed_s": 1011.6
+}

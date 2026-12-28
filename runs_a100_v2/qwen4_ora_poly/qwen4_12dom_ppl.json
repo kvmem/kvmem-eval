@@ -1,0 +1,168 @@
+{
+  "domains": [
+    "en_wiki",
+    "self_cot_trace",
+    "zh_tech_docs",
+    "code_python_cpp",
+    "code_frontend_glsl",
+    "math_competition",
+    "science_phd_stem",
+    "tool_call_json",
+    "structured_tables_sql",
+    "long_ctx_retrieval",
+    "multilingual_cjk_eu",
+    "adversarial_minified_logs"
+  ],
+  "models": {
+    "unsloth_ud_q4km": {
+      "en_wiki": {
+        "ppl": 5.8991,
+        "err": 0.19341
+      },
+      "self_cot_trace": {
+        "ppl": 1.8788,
+        "err": 0.02823
+      },
+      "zh_tech_docs": {
+        "ppl": 8.0287,
+        "err": 0.20103
+      },
+      "code_python_cpp": {
+        "ppl": 2.2139,
+        "err": 0.05032
+      },
+      "code_frontend_glsl": {
+        "ppl": 1.414,
+        "err": 0.01477
+      },
+      "math_competition": {
+        "ppl": 1.9149,
+        "err": 0.02826
+      },
+      "science_phd_stem": {
+        "ppl": 2.6062,
+        "err": 0.05347
+      },
+      "tool_call_json": {
+        "ppl": 1.259,
+        "err": 0.01477
+      },
+      "structured_tables_sql": {
+        "ppl": 1.8266,
+        "err": 0.03448
+      },
+      "long_ctx_retrieval": {
+        "ppl": 4.9298,
+        "err": 0.13613
+      },
+      "multilingual_cjk_eu": {
+        "ppl": 11.8619,
+        "err": 0.39983
+      },
+      "adversarial_minified_logs": {
+        "ppl": 1.6139,
+        "err": 0.0174
+      }
+    },
+    "ora_3.5bpw": {
+      "en_wiki": {
+        "ppl": 5.7619,
+        "err": 0.18343
+      },
+      "self_cot_trace": {
+        "ppl": 1.8548,
+        "err": 0.02647
+      },
+      "zh_tech_docs": {
+        "ppl": 7.9923,
+        "err": 0.19697
+      },
+      "code_python_cpp": {
+        "ppl": 2.2219,
+        "err": 0.05004
+      },
+      "code_frontend_glsl": {
+        "ppl": 1.4164,
+        "err": 0.01454
+      },
+      "math_competition": {
+        "ppl": 1.8776,
+        "err": 0.02631
+      },
+      "science_phd_stem": {
+        "ppl": 2.5835,
+        "err": 0.05175
+      },
+      "tool_call_json": {
+        "ppl": 1.2506,
+        "err": 0.01369
+      },
+      "structured_tables_sql": {
+        "ppl": 1.8318,
+        "err": 0.03448
+      },
+      "long_ctx_retrieval": {
+        "ppl": 4.8608,
+        "err": 0.13113
+      },
+      "multilingual_cjk_eu": {
+        "ppl": 11.5684,
+        "err": 0.37786
+      },
+      "adversarial_minified_logs": {
+        "ppl": 1.6153,
+        "err": 0.01687
+      }
+    },
+    "ora_2.6bpw": {
+      "en_wiki": {
+        "ppl": 6.4283,
+        "err": 0.21347
+      },
+      "self_cot_trace": {
+        "ppl": 1.9564,
+        "err": 0.03051
+      },
+      "zh_tech_docs": {
+        "ppl": 8.6988,
+        "err": 0.22169
+      },
+      "code_python_cpp": {
+        "ppl": 2.3313,
+        "err": 0.05559
+      },
+      "code_frontend_glsl": {
+        "ppl": 1.4618,
+        "err": 0.01664
+      },
+      "math_competition": {
+        "ppl": 2.0017,
+        "err": 0.03118
+      },
+      "science_phd_stem": {
+        "ppl": 2.7048,
+        "err": 0.05741
+      },
+      "tool_call_json": {
+        "ppl": 1.2828,
+        "err": 0.016
+      },
+      "structured_tables_sql": {
+        "ppl": 1.8629,
+        "err": 0.0366
+      },
+      "long_ctx_retrieval": {
+        "ppl": 5.1391,
+        "err": 0.1425
+      },
+      "multilingual_cjk_eu": {
+        "ppl": 13.8247,
+        "err": 0.47412
+      },
+      "adversarial_minified_logs": {
+        "ppl": 1.6587,
+        "err": 0.0183
+      }
+    }
+  }
+}

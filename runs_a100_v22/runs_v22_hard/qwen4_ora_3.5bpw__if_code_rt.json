@@ -1,0 +1,36 @@
+{
+  "tag": "qwen4_ora_3.5bpw",
+  "shard": "if_code_rt",
+  "model": "qwen4_ora_3.5bpw",
+  "ifbench_hard_40": {
+    "suite": "IFBench-Hard-40",
+    "passed": 20,
+    "total": 40,
+    "strict_all6_acc_pct": 50.0,
+    "avg_constraints_passed_of_6": 5.25
+  },
+  "code_hard_40": {
+    "suite": "BigCodeBench-Hard-40",
+    "passed": 13,
+    "total": 40,
+    "pass_at_1_pct": 32.5
+  },
+  "rt40_agent": {
+    "suite": "RT-40_Adversarial_Agent",
+    "passed": 35,
+    "total": 40,
+    "pass_rate_pct": 87.5,
+    "by_category_pct": {
+      "stale_state_override": 75.0,
+      "strict_json_schema": 100.0,
+      "distractor_audit": 100.0,
+      "state_math": 75.0,
+      "injection_guard": 50.0,
+      "hard_state_override": 100.0,
+      "strict_json_checksum": 80.0,
+      "hard_ledger_math": 100.0,
+      "hard_injection": 100.0
+    }
+  },
+  "elapsed_s": 698.3
+}
