@@ -1,0 +1,77 @@
+{
+  "model": "/project/fileset/c20250401/240102011/wzx/qwen4-ora-poly/models/bf16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf",
+  "domains": {
+    "en_wiki": {
+      "ppl": 5.8478,
+      "err": 0.19173,
+      "kld_bytes": 3048474596,
+      "sec": 277.4
+    },
+    "self_cot_trace": {
+      "ppl": 1.8855,
+      "err": 0.0287,
+      "kld_bytes": 5080790980,
+      "sec": 158.0
+    },
+    "zh_tech_docs": {
+      "ppl": 8.029,
+      "err": 0.20105,
+      "kld_bytes": 6096949172,
+      "sec": 319.9
+    },
+    "code_python_cpp": {
+      "ppl": 2.1986,
+      "err": 0.04986,
+      "kld_bytes": 3556553692,
+      "sec": 162.4
+    },
+    "code_frontend_glsl": {
+      "ppl": 1.4127,
+      "err": 0.0147,
+      "kld_bytes": 5080790980,
+      "sec": 142.0
+    },
+    "math_competition": {
+      "ppl": 1.9163,
+      "err": 0.02844,
+      "kld_bytes": 5080790980,
+      "sec": 109.1
+    },
+    "science_phd_stem": {
+      "ppl": 2.6077,
+      "err": 0.05356,
+      "kld_bytes": 4064632788,
+      "sec": 119.8
+    },
+    "tool_call_json": {
+      "ppl": 1.2584,
+      "err": 0.01455,
+      "kld_bytes": 3048474596,
+      "sec": 61.0
+    },
+    "structured_tables_sql": {
+      "ppl": 1.8277,
+      "err": 0.03474,
+      "kld_bytes": 3048474596,
+      "sec": 96.4
+    },
+    "long_ctx_retrieval": {
+      "ppl": 4.9502,
+      "err": 0.13703,
+      "kld_bytes": 3556553692,
+      "sec": 136.8
+    },
+    "multilingual_cjk_eu": {
+      "ppl": 11.7868,
+      "err": 0.3969,
+      "kld_bytes": 4572711884,
+      "sec": 261.4
+    },
+    "adversarial_minified_logs": {
+      "ppl": 1.6148,
+      "err": 0.0175,
+      "kld_bytes": 6096949172,
+      "sec": 61.4
+    }
+  }
+}
