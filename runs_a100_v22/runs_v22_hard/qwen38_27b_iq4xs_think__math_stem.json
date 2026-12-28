@@ -1,0 +1,29 @@
+{
+  "tag": "qwen38_27b_iq4xs_think",
+  "shard": "math_stem",
+  "model": "Qwen3_5ForCausalLM",
+  "math_olympiad_90": {
+    "aime_full30": {
+      "passed": 7,
+      "total": 30,
+      "accuracy_pct": 23.33
+    },
+    "math500_level5_60": {
+      "passed": 29,
+      "total": 60,
+      "accuracy_pct": 48.33
+    },
+    "combined_90_acc_pct": 40.0
+  },
+  "stem_phd_80": {
+    "suite": "MMLU-Pro-STEM-10Choice-80",
+    "passed": 51,
+    "total": 80,
+    "accuracy_pct": 63.75,
+    "by_category_pct": {
+      "chemistry": 54.2,
+      "math": 78.1
+    }
+  },
+  "elapsed_s": 2845.2
+}

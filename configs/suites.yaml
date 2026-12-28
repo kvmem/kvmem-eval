@@ -1,0 +1,230 @@
+# KVMem-Eval Version-Locked Suite Manifest (v1.0)
+# Balances Top-Conference / Community Authority × Domain Diversity × Execution Efficiency.
+
+version: "2.0.0"
+seed: 20261226
+
+layer1_domains:
+  # 12-Domain Third-Party Anti-Overfitting Quantization Audit Corpus:
+  #   - Bucket A (anchor, 2 domains): WikiText-2 + CoT self-gen trace (comparable to vendor model cards)
+  #   - Bucket B (heldout, 10 domains): Diverse unseen domains with minimal calibration overlap -> computes Calibration Overfit Gap (COG)
+  - id: en_wiki
+    bucket: anchor
+    name: "English General (WikiText-2 Anchor)"
+    hf_dataset: "wikitext"
+    hf_config: "wikitext-2-raw-v1"
+    split: "test"
+    smoke_chars: 28000
+    standard_chars: 52000
+    bias_signal: "Legacy community anchor — compared against held-out 10 domains to expose WikiText-2 calibration overfitting"
+  - id: self_cot_trace
+    bucket: anchor
+    name: "Deep Thinking & Self-Correction Trace"
+    hf_dataset: null
+    hf_config: null
+    split: null
+    smoke_chars: 28000
+    standard_chars: 52000
+    bias_signal: "Mirrors EXL3 self-gen in-domain trace; detects CoT repetition/collapse"
+  - id: zh_tech_docs
+    bucket: heldout
+    name: "Chinese Systems & Long-Doc Prose"
+    hf_dataset: "THUDM/LongBench"
+    hf_config: "vcsum"
+    split: "test"
+    smoke_chars: 24000
+    standard_chars: 48000
+    bias_signal: "Detects CJK vocabulary & UTF-8 multi-byte quantization drift"
+  - id: code_python_cpp
+    bucket: heldout
+    name: "Systems Code (Python/C++/CUDA/Rust)"
+    hf_dataset: "evalplus/humanevalplus"
+    hf_config: null
+    split: "test"
+    smoke_chars: 28000
+    standard_chars: 52000
+    bias_signal: "Detects syntax delimiter, indentation, and memory-kernel precision drift"
+  - id: code_frontend_glsl
+    bucket: heldout
+    name: "Frontend 3D / WebGL2 GLSL Shaders"
+    hf_dataset: null
+    hf_config: null
+    split: null
+    smoke_chars: 28000
+    standard_chars: 52000
+    bias_signal: "Directly tracks Three.js/GLSL/DOM token stability (correlates with C1/C2 visual collapse)"
+  - id: math_competition
+    bucket: heldout
+    name: "Competition Math & LaTeX (MATH-500/AIME)"
+    hf_dataset: "HuggingFaceH4/MATH-500"
+    hf_config: null
+    split: "test"
+    smoke_chars: 28000
+    standard_chars: 52000
+    bias_signal: "Detects numeric digit & symbolic LaTeX collapse under low-bit quants"
+  - id: science_phd_stem
+    bucket: heldout
+    name: "PhD Science STEM (GPQA-Diamond)"
+    hf_dataset: null
+    hf_config: null
+    split: null
+    smoke_chars: 28000
+    standard_chars: 52000
+    bias_signal: "Measures specialist scientific reasoning vocabulary fidelity (highest 3-bit sensitivity)"
+  - id: tool_call_json
+    bucket: heldout
+    name: "Strict Multi-Turn Tool-Calling JSON"
+    hf_dataset: null
+    hf_config: null
+    split: null
+    smoke_chars: 28000
+    standard_chars: 52000
+    bias_signal: "Detects JSON schema key hallucination & malformed tool arguments"
+  - id: structured_tables_sql
+    bucket: heldout
+    name: "SQL DDL / Query Plans / CSV / Infra YAML"
+    hf_dataset: null
+    hf_config: null
+    split: null
+    smoke_chars: 28000
+    standard_chars: 52000
+    bias_signal: "Tests tabular, SQL, K8s/Terraform structured token preservation"
+  - id: long_ctx_retrieval
+    bucket: heldout
+    name: "Long-Context Archival Co-Reference"
+    hf_dataset: null
+    hf_config: null
+    split: null
+    smoke_chars: 36000
+    standard_chars: 64000
+    bias_signal: "Exposes RoPE/iSWA + weight quantization compounding on sparse facts"
+  - id: multilingual_cjk_eu
+    bucket: heldout
+    name: "Multilingual Ops (JA/KO/DE/ES/RU)"
+    hf_dataset: null
+    hf_config: null
+    split: null
+    smoke_chars: 24000
+    standard_chars: 48000
+    bias_signal: "Detects tail-vocabulary bit starvation in non-English scripts"
+  - id: adversarial_minified_logs
+    bucket: heldout
+    name: "Minified XML/JSON, Stack Traces & Hex"
+    hf_dataset: null
+    hf_config: null
+    split: null
+    smoke_chars: 28000
+    standard_chars: 52000
+    bias_signal: "Stress-tests rare-token & non-prose distribution fidelity under aggressive quantization"
+
+tiers:
+  smoke:
+    description: "Fast PR / operator / new-quant gate (~6 min on 1x A100)"
+    est_minutes_1xa100: 6
+    layer1:
+      enabled: true
+      profile: smoke_chars
+      domains: [en_wiki, zh_tech_docs, code_python_cpp, code_frontend_glsl, math_competition, science_phd_stem]
+    layer2:
+      ruler_lengths: [32768, 65536]
+      ruler_tasks: [niah_multikey, vt]
+      ruler_samples_per_task: 2
+      nolima_lengths: [32768]
+      nolima_samples: 4
+      ifeval_count: 10
+      academic_tasks:
+        gpqa_diamond: 15
+        aime: 10
+        math500: 15
+        livecodebench: 10
+        bfcl_v3: 15
+      rt_core_count: 8
+    layer3:
+      canaries: [C1_konbini_3d, C2_kerr_blackhole, C6_kvmem_lrfu_algo]
+      run_cdp_verify: true
+      run_multimodal: false
+    layer4:
+      enabled: true
+      prefill_lengths: [4096, 32768]
+      decode_tokens: 256
+      vram_pressure_len: 57344
+
+  standard:
+    description: "Official release & third-party anti-overfitting quantization audit (~28 min 1x A100 / ~8 min 4x A100)"
+    est_minutes_1xa100: 28
+    layer1:
+      enabled: true
+      profile: standard_chars
+      domains: [en_wiki, self_cot_trace, zh_tech_docs, code_python_cpp, code_frontend_glsl, math_competition, science_phd_stem, tool_call_json, structured_tables_sql, long_ctx_retrieval, multilingual_cjk_eu, adversarial_minified_logs]
+    layer2:
+      ruler_lengths: [32768, 65536]
+      ruler_tasks: [niah_multikey, niah_multivalue, vt, fwe, qa]
+      ruler_samples_per_task: 2
+      nolima_lengths: [32768, 65536]
+      nolima_samples: 4
+      ifeval_count: 25
+      academic_tasks:
+        gpqa_diamond: 25
+        aime: 15
+        math500: 30
+        evalplus_humaneval: 20
+      rt_core_count: 20
+    layer3:
+      canaries:
+        - C1_konbini_3d
+        - C2_kerr_blackhole
+        - C3_hexagon_physics
+        - C4_trading_terminal
+        - C5_pelican_svg
+        - C6_kvmem_lrfu_algo
+        - C7_zh_multi_constraint
+        - C8_multimodal_5img
+      run_cdp_verify: true
+      run_multimodal: true
+    layer4:
+      enabled: true
+      prefill_lengths: [4096, 32768, 65536]
+      decode_tokens: 256
+      vram_pressure_len: 65536
+
+  deep:
+    description: "Paper-grade full evaluation & 100-task Red-Team stress (~45 min 1x A100 / ~12 min 4-10x A100)"
+    est_minutes_1xa100: 45
+    layer1:
+      enabled: true
+      profile: standard_chars
+      domains: [en_wiki, self_cot_trace, zh_tech_docs, code_python_cpp, code_frontend_glsl, math_competition, science_phd_stem, tool_call_json, structured_tables_sql, long_ctx_retrieval, multilingual_cjk_eu, adversarial_minified_logs]
+    layer2:
+      ruler_lengths: [16384, 32768, 65536, 131072]
+      ruler_tasks: [niah_multikey, niah_multivalue, vt, cwe, fwe, qa]
+      ruler_samples_per_task: 8
+      nolima_lengths: [32768, 65536, 131072]
+      nolima_samples: 12
+      ifeval_count: 25
+      academic_tasks:
+        gpqa_diamond: 198
+        aime: 30
+        math500: 500
+        livecodebench: 60
+        evalplus_humaneval: 164
+        longbench_v2: 50
+        bfcl_v3: 100
+        swe_bench_verified_mini: 20
+      rt_core_count: 100
+    layer3:
+      canaries:
+        - C1_konbini_3d
+        - C2_kerr_blackhole
+        - C3_hexagon_physics
+        - C4_trading_terminal
+        - C5_pelican_svg
+        - C6_kvmem_lrfu_algo
+        - C7_zh_multi_constraint
+        - C8_multimodal_5img
+      run_cdp_verify: true
+      run_multimodal: true
+    layer4:
+      enabled: true
+      prefill_lengths: [4096, 16384, 32768, 65536, 131072]
+      decode_tokens: 512
+      vram_pressure_len: 65536

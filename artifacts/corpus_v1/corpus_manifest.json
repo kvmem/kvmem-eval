@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "profile": "standard_chars",
+  "seed": 20261226,
+  "domains": {
+    "en_wiki": {
+      "name": "English General (WikiText-2)",
+      "file": "en_wiki.txt",
+      "source": "hf:Salesforce/wikitext-2-raw-v1",
+      "chars": 24270,
+      "utf8_bytes": 24331,
+      "est_tokens": 8110,
+      "sha256": "834ea26af23535f254c794b7b1c4db58d0784ad49577e2b4e359ddaff81d765c",
+      "bias_signal": "Community baseline comparable to llama.cpp / ExLlamaV3 model cards"
+    },
+    "zh_long": {
+      "name": "Chinese Knowledge & Long-Doc",
+      "file": "zh_long.txt",
+      "source": "builtin_deterministic",
+      "chars": 28000,
+      "utf8_bytes": 73314,
+      "est_tokens": 24438,
+      "sha256": "620d79c770a82305c034325609590b2071f40b2969685707ec7f69c246cf3a87",
+      "bias_signal": "Detects CJK vocabulary & UTF-8 multi-byte quantization drift"
+    },
+    "code_multi": {
+      "name": "Multi-Language Code (Py/C++/TS/GLSL/Rust)",
+      "file": "code_multi.txt",
+      "source": "hf:evalplus/humanevalplus+multilang",
+      "chars": 28000,
+      "utf8_bytes": 28000,
+      "est_tokens": 9333,
+      "sha256": "a92e872789f5405b01f2d9c71f03e006d892e658631aba758e4533af14520c35",
+      "bias_signal": "Detects syntax delimiter, indentation, and symbol-token collapse"
+    },
+    "math_cot": {
+      "name": "Competition Math & Symbolic CoT (MATH-500)",
+      "file": "math_cot.txt",
+      "source": "hf:HuggingFaceH4/MATH-500",
+      "chars": 32000,
+      "utf8_bytes": 32000,
+      "est_tokens": 10666,
+      "sha256": "df1b2e0ce0de5b41a3a5d0c07868be44ca73196d8b20420703b2579b9ef1f2d3",
+      "bias_signal": "Detects numeric digit & LaTeX operator degradation under low-bit quants"
+    },
+    "tool_json": {
+      "name": "Strict Tool-Calling & JSON Schema (BFCL)",
+      "file": "tool_json.txt",
+      "source": "builtin_deterministic",
+      "chars": 28000,
+      "utf8_bytes": 28000,
+      "est_tokens": 9333,
+      "sha256": "c99b5747ba405b437a9985cf09b98eba93e6f85b9df67dfda67dbaf8122a4fd8",
+      "bias_signal": "Detects JSON schema key hallucination & malformed tool-call arguments"
+    },
+    "long_ctx_needle": {
+      "name": "Long-Context Retrieval & Co-Reference (32K)",
+      "file": "long_ctx_needle.txt",
+      "source": "builtin_deterministic",
+      "chars": 48000,
+      "utf8_bytes": 48000,
+      "est_tokens": 16000,
+      "sha256": "15eb6cd15332535048c87a7d3f1dddd15d8b4267ee9731a69caf58a338b5cddb",
+      "bias_signal": "Exposes RoPE/iSWA + weight/KV quantization compounding over long spans"
+    },
+    "reasoning_trace": {
+      "name": "Deep Thinking & Self-Correction Trace",
+      "file": "reasoning_trace.txt",
+      "source": "builtin_deterministic",
+      "chars": 28000,
+      "utf8_bytes": 28100,
+      "est_tokens": 9366,
+      "sha256": "c755c028dbba586424c3f5f1870ce22767ab5980b7d1011468ec4459ade8bd68",
+      "bias_signal": "Mirrors ExLlamaV3 self-gen in-domain trace; catches CoT repetition loops"
+    },
+    "multilingual_i18n": {
+      "name": "Multilingual Technical & Ops (JA/KO/DE/ES/RU)",
+      "file": "multilingual_i18n.txt",
+      "source": "builtin_deterministic",
+      "chars": 28000,
+      "utf8_bytes": 38472,
+      "est_tokens": 12824,
+      "sha256": "47d365a10eeff63b6821982b442c89f55b7f663c4dc1f5e99a6cfb42c8cdd30f",
+      "bias_signal": "Detects tail-vocabulary bit starvation in non-English scripts"
+    }
+  }
+}

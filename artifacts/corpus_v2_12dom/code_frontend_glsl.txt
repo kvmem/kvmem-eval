@@ -1,0 +1,1027 @@
+<!-- === Canary Source: C2_kerr_blackhole.html === -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KERR · 旋转黑洞相对论引力透镜</title>
+<style>
+  :root{
+    --bg:#04060c;
+    --ink:#eaf1ff;
+    --muted:#8b97b3;
+    --faint:#5a6party;
+    --accent:#ffb24d;      /* 吸积盘暖色 */
+    --accent2:#5fd0ff;     /* 蓝移冷色 */
+    --line:rgba(150,180,230,.16);
+    --glass:rgba(12,17,29,.55);
+    --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+  #gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab;touch-action:none}
+  #gl:active{cursor:grabbing}
+
+  /* ---------- HUD 通用 ---------- */
+  .hud{position:fixed;z-index:5;pointer-events:none}
+  .mono{font-family:var(--mono)}
+
+  /* ---------- 标题（左上）---------- */
+  #brand{top:26px;left:30px;max-width:min(46vw,520px);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+  #brand .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.42em;color:var(--accent);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  #brand .kicker::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+  #brand h1{font-size:clamp(34px,5.4vw,68px);line-height:.9;font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(180deg,#fff 0%,#cfe0ff 55%,#7f9bd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #brand h1 span{font-weight:300;letter-spacing:.02em}
+  #brand .sub{margin-top:12px;font-size:14px;color:var(--muted);max-width:38ch;line-height:1.5}
+  #brand .sub b{color:#cdd9f2;font-weight:600}
+
+  /* ---------- 遥测（右上）---------- */
+  #telemetry{top:26px;right:30px;text-align:right;animation:rise .9s .1s cubic-bezier(.2,.8,.2,1) both}
+  #telemetry .row{display:flex;justify-content:flex-end;gap:14px;align-items:baseline;margin-bottom:7px}
+  #telemetry .lab{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--muted)}
+  #telemetry .val{font-family:var(--mono);font-size:15px;font-weight:600;color:#eaf1ff;min-width:74px;text-align:right}
+  #telemetry .val.big{font-size:22px;color:var(--accent)}
+  #telemetry .bar{height:3px;width:120px;margin-left:auto;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+  #telemetry .bar i{display:block;height:100%;width:60%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .12s linear}
+
+  /* ---------- 控制面板（左下，玻璃拟态）---------- */
+  #panel{left:30px;bottom:30px;width:340px;pointer-events:auto;
+    background:var(--glass);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
+    border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);
+    animation:rise .9s .18s cubic-bezier(.2,.8,.2,1) both}
+  #panel::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;pointer-events:none;
+    background:linear-gradient(140deg,rgba(255,178,77,.35),transparent 40%,transparent 60%,rgba(95,208,255,.3));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  #panel .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  #panel .head .t{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:#cdd9f2;text-transform:uppercase}
+  #panel .head .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2.4s ease-in-out infinite}
+
+  .ctl{margin-bottom:15px}
+  .ctl .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .ctl .name{font-size:13px;color:#dbe4f6;font-weight:600}
+  .ctl .name small{color:var(--muted);font-weight:400;font-family:var(--mono);font-size:10px;margin-left:6px;letter-spacing:.05em}
+  .ctl .num{font-family:var(--mono);font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
+
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:3px;
+    background:linear-gradient(90deg,var(--accent) var(--p,50%),rgba(255,255,255,.12) var(--p,50%));outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+    background:#fff;border:3px solid var(--accent);box-shadow:0 0 0 4px rgba(255,178,77,.12),0 2px 8px rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
+  input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18);box-shadow:0 0 0 6px rgba(255,178,77,.18),0 2px 10px rgba(0,0,0,.6)}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 0 0 4px rgba(255,178,77,.12)}
+  input[type=range]::-moz-range-track{height:4px;border-radius:3px;background:rgba(255,255,255,.12)}
+
+  .btns{display:flex;gap:10px;margin-top:6px}
+  button{flex:1;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#eaf1ff;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:11px 8px;cursor:pointer;
+    transition:transform .12s,background .18s,border-color .18s,box-shadow .18s}
+  button:hover{transform:translateY(-2px);background:rgba(255,178,77,.12);border-color:rgba(255,178,77,.4);box-shadow:0 8px 22px -10px rgba(255,178,77,.6)}
+  button:active{transform:translateY(0)}
+  button.primary{background:linear-gradient(180deg,rgba(255,178,77,.22),rgba(255,178,77,.08));border-color:rgba(255,178,77,.4)}
+
+  /* ---------- 提示（右下）---------- */
+  #hint{right:30px;bottom:30px;text-align:right;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.9;animation:rise .9s .26s cubic-bezier(.2,.8,.2,1) both}
+  #hint b{color:#cdd9f2;font-weight:600}
+  #hint .k{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-radius:5px;color:#dbe4f6;margin-right:6px;background:rgba(255,255,255,.03)}
+
+  /* ---------- 载入 ---------- */
+  #loader{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--bg);transition:opacity .6s ease}
+  #loader.hide{opacity:0;pointer-events:none}
+  #loader .ring{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,178,77,.15);border-top-color:var(--accent);animation:spin 1s linear infinite}
+  #loader .txt{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--muted)}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  @media (max-width:720px){
+    #brand h1{font-size:38px}
+    #telemetry{display:none}
+    #panel{left:14px;right:14px;bottom:14px;width:auto}
+    #hint{display:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div class="hud" id="brand">
+  <div class="kicker">Realtime Geodesic Ray-Tracing · WebGL2</div>
+  <h1>KERR<span> / 引力透镜</span></h1>
+  <div class="sub">旋转黑洞的<b>视界阴影</b>、<b>光子环</b>与多普勒不对称吸积盘 —— 由片元着色器逐像素积分测地线实时求解。</div>
+</div>
+
+<div class="hud" id="telemetry">
+  <div class="row"><span class="lab">FPS</span><span class="val big" id="tFps">—</span></div>
+  <div class="row"><span class="lab">RES</span><span class="val" id="tRes">—</span></div>
+  <div class="row"><span class="lab">STEP</span><span class="val" id="tStep">—</span></div>
+  <div class="row"><span class="lab">LOAD</span><span class="bar"><i id="tLoad"></i></span></div>
+</div>
+
+<div class="hud" id="panel">
+  <div class="head"><span class="t">Control · 参数</span><span class="dot"></span></div>
+
+  <div class="ctl">
+    <div class="top"><span class="name">自旋参数 <small>a*</small></span><span class="num" id="vSpin">0.90</span></div>
+    <input type="range" id="sSpin" min="0" max="1" step="0.01" value="0.90">
+  </div>
+  <div class="ctl">
+    <div class="top"><span class="name">倾角 <small>θ</small></span><span class="num" id="vTilt">72°</span></div>
+    <input type="range" id="sTilt" min="0" max="180" step="1" value="72">
+  </div>
+  <div class="ctl">
+    <div class="top"><span class="name">盘温 / 亮度 <small>T</small></span><span class="num" id="vTemp">1.00</span></div>
+    <input type="range" id="sTemp" min="0.2" max="2.5" step="0.01" value="1.0">
+  </div>
+  <div class="ctl">
+    <div class="top"><span class="name">曝光度 <small>EV</small></span><span class="num" id="vExp">1.00</span></div>
+    <input type="range" id="sExp" min="0.2" max="3.0" step="0.01" value="1.0">
+  </div>
+
+  <div class="btns">
+    <button id="bPause" class="primary">暂停</button>
+    <button id="bReset">重置视角</button>
+  </div>
+</div>
+
+<div class="hud" id="hint">
+  <div><span class="k">拖拽</span><b>改变倾角 / 方位</b></div>
+  <div><span class="k">滚轮</span><b>缩放视距</b></div>
+</div>
+
+<div id="loader"><div class="ring"></div><div class="txt">COMPILING GEODESIC SHADER…</div></div>
+
+<script>
+"use strict";
+const canvas = document.getElementById('gl');
+let gl = null;
+try { gl = canvas.getContext('webgl2', {antialias:false, alpha:false, powerPreference:'high-performance'}); } catch(e){}
+if(!gl){
+  document.getElementById('loader').innerHTML = '<div class="txt" style="color:#ff8a6b">WebGL2 不可用 — 请使用支持 WebGL2 的现代浏览器</div>';
+  throw new Error('no webgl2');
+}
+
+/* ============================ GLSL ============================ */
+const VERT = `#version 300 es
+precision highp float;
+layout(location=0) in vec2 aPos;
+out vec2 vUv;
+void main(){ vUv = aPos*0.5+0.5; gl_Position = vec4(aPos,0.0,1.0); }`;
+
+const FRAG = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform vec2  uRes;
+uniform float uTime;
+uniform float uSpin;   // a* in [0,1)
+uniform float uTilt;   // radians
+uniform float uAzim;   // radians
+uniform float uDist;   // camera distance (M)
+uniform float uFov;    // focal length
+uniform float uTemp;   // disk temperature/brightness
+uniform float uExposure;
+
+const int MAX_STEPS = 1500;
+const float PI = 3.141592653589793;
+
+/* ---------- Kerr (G= c = M = 1) ---------- */
+float kSigma(vec3 p, float a){ return dot(p,p)+a*a*cos(cos(PI*p.y)*cos(PI*p.y)); }
+float kDelta(float r, float a){ return r*r - 2.0*r + a*a; }
+
+vec3 kGamma(vec3 p, vec3 v, float a){
+  float x=p.x, y=p.y, z=p.z;
+  float s=kSigma(p,a), d=kDelta(length(p),a);
+  float ax=a*x, az=a*z;
+  float r2=x*x+y*y+z*z;
+  float inv=1.0/s;
+  float A=(r2-2.0)*inv;
+  float B=-2.0*ax*inv;
+  float C=-2.0*az*inv;
+  float D=2.0*a*a*(x*x+z*z)/s;
+  vec3 g;
+  g.x = A*v.x + B*v.y + C*v.z + D*v.x;
+  g.y = B*v.x + A*v.y + C*v.z + D*v.y;
+  g.z = C*v.x + B*v.y + A*v.z + D*v.z;
+  return g;
+}
+
+/* ---------- 程序化星场（逃逸方向采样 → 引力透镜畸变）---------- */
+float hash13(vec3 p){ p=fract(p*0.1031); p+=dot(p,p.yzx+33.33); return fract((p.x+p.y)*p.z); }
+vec3  hash33(vec3 p){ p=fract(p*vec3(0.1031,0.1030,0.0973)); p+=dot(p,p.yxz+33.33); return fract(sin(p)*43758.5453); }
+float vnoise(vec3 p){
+  vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  float n=mix(mix(mix(hash13(i+vec3(0,0,0)),hash13(i+vec3(1,0,0)),f.x),
+                  mix(hash13(i+vec3(0,1,0)),hash13(i+vec3(1,1,0)),f.x),f.y),
+              mix(mix(hash13(i+vec3(0,0,1)),hash13(i+vec3(1,0,1)),f.x),
+                  mix(hash13(i+vec3(0,1,1)),hash13(i+vec3(1,1,1)),f.x),f.y),f.z);
+  return n;
+}
+float fbm(vec3 p){ float a=0.5,s=0.0; for(int i=0;i<4;i++){ s+=a*vnoise(p); p*=2.03; a*=0.5;} return s; }
+
+vec3 starField(vec3 d){
+  vec3 col = vec3(0.0);
+  float n1 = fbm(d*2.6 + 11.0);
+  float n2 = fbm(d*4.1 - 7.0);
+  float band = smoothstep(0.5,0.98,n1) * (0.35+0.65*n2);
+  vec3 nebA = mix(vec3(0.10,0.16,0.34), vec3(0.30,0.14,0.28), n2);
+  col += band * nebA * 0.9;
+  float g = fbm(d*7.0 + 3.0);
+  col += smoothstep(0.62,1.0,g) * vec3(0.05,0.08,0.14) * 0.6;
+
+  // 星点（各向同性，随方向拉伸 → 透镜畸变）
+  vec3 cell = floor(d*90.0);
+  float h = hash13(cell);
+  if(h > 0.985){
+    vec3 c = hash33(cell);
+    float m = (h-0.985)/0.015;
+    float bright = pow(m,2.0)*2.4;
+    vec3 tint = mix(vec3(0.7,0.8,1.0), vec3(1.0,0.85,0.6), c.x);
+    col += tint * bright;
+  }
+  return col;
+}
+
+/* ---------- 吸积盘（多普勒 + 引力红移）---------- */
+vec3 diskColor(float r, float phi, vec3 vel){
+  float inner = 1.0 + uSpin;                 // ISCO ≈ M (示意)
+  float outer = 7.5;
+  if(r < inner || r > outer) return vec3(0.0);
+  float t = clamp((r-inner)/(outer-inner), 0.0, 1.0);
+
+  // 开普勒轨道速度（切向）
+  float vOrb = sqrt(max(1.0/r - 0.5, 0.0));
+  vec3 tang = normalize(vec3(-sin(phi), 0.0, cos(phi)));
+  vec3 velO = tang * vOrb;
+
+  // 多普勒因子（观测者静止于无穷远）
+  float dop = 1.0 / max(1.0 - dot(velO, vel), 0.05);
+  // 引力红移
+  float gred = sqrt(max(1.0 - 2.0/r, 0.0));
+  float shift = dop * gred;
+
+  // 温度随半径下降（内热外冷）
+  float temp = mix(1.0, 0.35, t);
+  vec3 hot  = vec3(1.00, 0.98, 0.92);
+  vec3 mid  = vec3(1.00, 0.62, 0.24);
+  vec3 cool = vec3(0.55, 0.16, 0.05);
+  vec3 base = mix(cool, mix(mid, hot, smoothstep(0.0,0.35,t)), temp);
+
+  // 亮度：内缘更亮 + 多普勒增强（蓝移侧显著增亮）
+  float lum = (1.0 - t*0.7) * pow(shift, 2.6) * uTemp;
+
+  // 径向条纹 / 湍流纹理
+  float ang = phi*3.0 + r*1.5;
+  float streak = 0.85 + 0.15*sin(ang*4.0);
+  return base * lum * streak;
+}
+
+/* ---------- 主程序 ---------- */
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5*uRes) / uRes.y;
+
+  // 相机（球坐标）
+  float ct=cos(uTilt), st=sin(uTilt), ca=cos(uAzim), sa=sin(uAzim);
+  vec3 camPos = uDist*vec3(st*ca, ct, st*sa);
+  vec3 fwd = normalize(-camPos);
+  vec3 up0 = vec3(0.0,1.0,0.0);
+  vec3 right = normalize(cross(up0,fwd));
+  vec3 upv   = cross(fwd,right);
+
+  vec3 dir = normalize(fwd + uFov*(uv.x*right + uv.y*upv));
+
+  // 初始条件：观测者静止于无穷远 → 局部惯性系中光子方向即坐标方向
+  vec3 p = camPos;
+  vec3 v = dir;
+
+  float a = uSpin;
+  bool hitDisk=false, escaped=false, fellIn
+
+<!-- === Canary Source: C1_konbini_3d.html === -->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rainy Night Corner</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#05070d;}
+  canvas{display:block;touch-action:none;}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ============================ helpers ============================ */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rand=(a,b)=>a+Math.random()*(b-a);
+function hexA(h,a){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return`rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;}
+function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+
+/* ============================ renderer / scene ============================ */
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+}catch(e){document.body.innerHTML='<div style="color:#889;font:14px sans-serif;padding:20px">WebGL unavailable</div>';throw e;}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+document.body.appendChild(renderer.domElement);
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0a0e18);
+scene.fog=new THREE.FogExp2(0x0b1020,0.030);
+
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,400);
+camera.position.set(16,13,17);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.dampingFactor=0.08;
+controls.target.set(0,2.2,0);
+controls.minDistance=9;
+controls.maxDistance=42;
+controls.minPolarAngle=0.15;
+controls.maxPolarAngle=1.46;
+controls.enablePan=false;
+
+/* ============================ lights ============================ */
+scene.add(new THREE.HemisphereLight(0x3a4a78,0x0a0c12,0.55));
+const moon=new THREE.DirectionalLight(0x9fb4e6,0.5);
+moon.position.set(-14,22,-10);
+scene.add(moon);
+
+/* ============================ materials ============================ */
+function mat(color,o={}){return new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(color),roughness:0.85,metalness:0.0},o));}
+const M={
+  base:mat(0x14161d,{roughness:0.9}),
+  sidewalk:mat(0x2b303c,{roughness:0.72}),
+  road:mat(0x15181f,{roughness:0.5,metalness:0.05}),
+  wall:mat(0xece6d8,{roughness:0.9}),
+  wallShade:mat(0xd8d0bf,{roughness:0.9}),
+  roof:mat(0x2a3140,{roughness:0.7,metalness:0.15}),
+  frame:mat(0x2b3038,{roughness:0.5,metalness:0.3}),
+  glass:new THREE.MeshPhysicalMaterial({color:0xbfe6ff,transparent:true,opacity:0.14,roughness:0.05,metalness:0,transmission:0,side:THREE.DoubleSide,depthWrite:false}),
+  doorGlass:new THREE.MeshPhysicalMaterial({color:0xcdeeff,transparent:true,opacity:0.2,roughness:0.06,metalness:0,side:THREE.DoubleSide,depthWrite:false}),
+  awning:mat(0x1f7a5e,{roughness:0.85}),
+  matDoor:mat(0x3a4a3a,{roughness:0.95}),
+  shelf:mat(0xcfc6b2,{roughness:0.85}),
+  counter:mat(0x8a5a34,{roughness:0.7}),
+  fridge:mat(0xdfe6ea,{roughness:0.4,metalness:0.1}),
+  machine:mat(0xc23b3b,{roughness:0.5,metalness:0.1}),
+  bike:mat(0x2f6fb0,{roughness:0.5,metalness:0.3}),
+  tire:mat(0x14161a,{roughness:0.9}),
+  pole:mat(0x2b2e34,{roughness:0.7,metalness:0.2}),
+  rail:mat(0x8f959c,{roughness:0.5,metalness:0.6}),
+  trash:mat(0x3a4149,{roughness:0.6,metalness:0.2}),
+  umbrella:mat(0x2b2e34,{roughness:0.7}),
+  white:mat(0xe8ecf2,{roughness:0.5}),
+};
+
+/* ============================ geometry helpers ============================ */
+function box(w,h,d,m,x=0,y=0,z=0,rx=0,ry=0,rz=0){const g=new THREE.BoxGeometry(w,h,d);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);return o;}
+function cyl(rt,rb,h,m,x=0,y=0,z=0,seg=16){const g=new THREE.CylinderGeometry(rt,rb,h,seg);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o;}
+function shadow(o,c=true,r=true){o.castShadow=c;o.receiveShadow=r;return o;}
+
+/* ============================ base / ground ============================ */
+const base=shadow(box(24,0.5,24,M.base,0,-0.25,0),false,true);scene.add(base);
+const sidewalk=shadow(box(16,0.12,16,M.sidewalk,0,0.06,0),false,true);scene.add(sidewalk);
+const roadX=shadow(box(8,0.14,16,M.road,-4,0.07,0),false,true);scene.add(roadX);
+const roadZ=shadow(box(16,0.14,8,M.road,0,0.07,4),false,true);scene.add(roadZ);
+
+/* ============================ store geometry constants ============================ */
+const S={x:-3,z:2,w:9,d:7,h:3.4}; // front faces +z (toward road)
+const frontZ=S.z+S.d/2;           // 5.5
+const rightX=S.x+S.w/2;           // 1.5
+
+/* ============================ store interior ============================ */
+function buildInterior(){
+  const g=new THREE.Group();
+  // floor
+  g.add(shadow(box(S.w-0.4,0.1,S.d-0.4,mat(0x6b5a44,{roughness:0.7}),S.x,0.13,S.z),false,true));
+  // back wall (interior)
+  g.add(shadow(box(S.w-0.2, S.h, 0.15, M.wallShade, S.x, S.h/2+0.1, S.z-S.d/2+0.1)));
+  // shelves along back wall
+  for(let i=0;i<3;i++){
+    const sx=S.x-2.6+i*2.6;
+    g.add(shadow(box(2.2,S.h-0.5,0.7,M.shelf,sx,(S.h-0.5)/2+0.18,S.z-S.d/2+0.5)));
+    // product rows (colored)
+    for(let r=0;r<3;r++){
+      const y=0.6+r*0.9;
+      for(let c=0;c<4;c++){
+        const col=[0xd84b3a,0x3a7bd5,0xe0a13a,0x4aa06a,0xc25aa0][Math.floor(rand(0,5))];
+        g.add(box(0.35,0.5,0.5,mat(col,{roughness:0.6}),sx-0.7+c*0.47,y,S.z-S.d/2+0.5));
+      }
+    }
+  }
+  // beverage fridge (right interior)
+  const fr=shadow(box(1.6,S.h-0.6,1.0,M.fridge,rightX-1.1,(S.h-0.6)/2+0.2,S.z-1.5));g.add(fr);
+  g.add(box(1.4,S.h-0.9,0.05,new THREE.MeshStandardMaterial({color:0x8fd0ff,emissive:0x3a7bd5,emissiveIntensity:0.6,roughness:0.2}),rightX-1.1,(S.h-0.9)/2+0.2,S.z-1.0));
+  // bento / food counter (left interior)
+  g.add(shadow(box(2.4,1.1,1.2,M.counter,S.x-2.6,0.75,S.z-1.8)));
+  for(let i=0;i<3;i++)g.add(box(0.6,0.3,0.6,mat(0xf0e6d0,{roughness:0.6}),S.x-3.2+i*0.7,1.4,S.z-1.8));
+  // register counter (front-left)
+  g.add(shadow(box(2.0,1.0,0.9,M.counter,S.x-2.4,0.7,frontZ-1.6)));
+  g.add(box(0.5,0.3,0.4,mat(0x222,{roughness:0.4}),S.x-2.4,1.3,frontZ-1.6));
+  // coffee machine (front-right)
+  g.add(shadow(box(0.9,1.5,0.8,M.frame,rightX-1.2,0.95,frontZ-1.7)));
+  g.add(box(0.7,0.3,0.6,mat(0x4a3524,{roughness:0.5}),rightX-1.2,1.85,frontZ-1.7));
+  // ceiling light panels (emissive)
+  for(let i=0;i<3;i++){
+    const p=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.06,1.0),new THREE.MeshStandardMaterial({color:0xfff2d8,emissive:0xffe9c0,emissiveIntensity:1.4}));
+    p.position.set(S.x-2.5+i*2.5,S.h-0.15,S.z);g.add(p);
+  }
+  return g;
+}
+scene.add(buildInterior());
+
+/* ============================ store shell (glass + frame) ============================ */
+function buildShell(){
+  const g=new THREE.Group();
+  // roof slab
+  g.add(shadow(box(S.w+0.6,0.3,S.d+0.6,M.roof,S.x,S.h+0.15,S.z)));
+  // top fascia band (front)
+  g.add(shadow(box(S.w+0.4,0.5,0.2,M.frame,S.x,S.h-0.1,frontZ+0.05)));
+  // side walls (solid) - left and back handled by interior; add right solid wall
+  g.add(shadow(box(0.2,S.h,S.d,M.wall,rightX+0.1,S.h/2+0.1,S.z)));
+  // front glass: door opening in middle, windows on sides
+  const winW=3.4, doorW=2.0;
+  // left window
+  g.add(box(winW,S.h-0.6,0.08,M.glass,S.x-S.w/2+winW/2+0.1,(S.h-0.6)/2+0.3,frontZ));
+  // right window
+  g.add(box(winW,S.h-0.6,0.08,M.glass,rightX-winW/2-0.1,(S.h-0.6)/2+0.3,frontZ));
+  // door glass (two sliding panels) - stored for animation
+  const panelW=doorW/2;
+  const dL=new THREE.Mesh(new THREE.BoxGeometry(panelW,S.h-0.7,0.08),M.doorGlass);dL.position.set(S.x-panelW/2,(S.h-0.7)/2+0.3,frontZ);g.add(dL);
+  const dR=new THREE.Mesh(new THREE.BoxGeometry(panelW,S.h-0.7,0.08),M.doorGlass);dR.position.set(S.x+panelW/2,(S.h-0.7)/2+0.3,frontZ);g.add(dR);
+  g.userData={dL,dR};
+  // door frame posts
+  g.add(shadow(box(0.15,S.h,0.15,M.frame,S.x-doorW/2,S.h/2+0.1,frontZ)));
+  g.add(shadow(box(0.15,S.h,0.15,M.frame,S.x+doorW/2,S.h/2+0.1,frontZ)));
+  g.add(shadow(box(doorW+0.3,0.2,0.15,M.frame,S.x,S.h-0.4,frontZ)));
+  // window mullions
+  for(const wx of [S.x-S.w/2+winW/2+0.1,rightX-winW/2-0.1]){
+    g.add(shadow(box(0.1,S.h-0.6,0.1,M.frame,wx,(S.h-0.6)/2+0.3,frontZ)));
+  }
+  // awning (rain canopy) over entrance
+  const aw=shadow(box(S.w*0.7,0.12,1.4,M.awning,S.x,S.h-0.5,frontZ+0.7));g.add(aw);
+  g.add(shadow(cyl(0.06,0.06,1.3,M.frame,S.x-S.w*0.3,S.h-1.1,frontZ+1.2)));
+  g.add(shadow(cyl(0.06,0.06,1.3,M.frame,S.x+S.w*0.3,S.h-1.1,frontZ+1.2)));
+  // door mat
+  g.add(box(1.8,0.04,1.0,M.matDoor,S.x,0.15,frontZ+0.9));
+  return g;
+}
+const shell=buildShell();scene.add(shell);
+
+/* ============================ glowing sign ============================ */
+function makeSignTexture(){
+  const c=makeCanvas(512,160),x=c.getContext('2d');
+  x.fillStyle='#0e2a3a';x.fillRect(0,0,512,160);
+  x.strokeStyle='#7fd8ff';x.lineWidth=8;x.strokeRect(14,14,484,132);
+  x.fillStyle='#ffe9b0';x.font='bold 92px "Hiragino Sans","Yu Gothic",sans-serif';
+  x.textAlign='center';x.textBaseline='middle';
+  x.shadowColor='#ffd27a';x.shadowBlur=24;
+  x.fillText('コンビニ',256,84);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+const signMat=new THREE.MeshStandardMaterial({map:makeSignTexture(),emissive:0xffffff,emissiveMap:null,color:0x111111,roughness:0.5});
+signMat.emissiveMap=signMat.map;signMat.emissiveIntensity=1.2;
+const sign=new THREE.Mesh(new THREE.BoxGeometry(4.6,1.3,0.2),signMat);
+sign.position.set(S.x,S.h+0.9,frontZ+0.15);scene.add(sign);
+
+/* ============================ vending machine ============================ */
+function buildVending(){
+  const g=new THREE.Group();
+  g.add(shadow(box(1.4,2.6,0.9,M.machine,0,1.3,0)));
+  // display window (emissive)
+  const tex=makeCanvas(128,160),x=tex.getContext('2d');
+  x.fillStyle='#0a1a2a';x.fillRect(0,0,128,160);
+  for(let r=0;r<4;r++)for(let c=0;c<3;c++){x.fillStyle=['#e05a4a','#4aa0d8','#e0b04a','#5ac07a'][Math.floor(rand(0,4))];x.fillRect(12+c*38,16+r*36,30,28);}
+  const t=new THREE.CanvasTexture(tex);t.colorSpace=THREE.SRGBColorSpace;
+  g.add(box(1.1,1.9,0.05,new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:0.7,color:0x222}),0,1.4,0.46));
+  // coin slot + buttons
+  g.add(box(0.3,0.5,0.05,M.frame,0.4,1.0,0.46));
+  return g;
+}
+const vending=buildVending();vending.position.set(rightX+1.2,0.12,frontZ-1.5);scene.add(vending);
+
+/* ============================ bicycle ============================ */
+function buildBike(){
+  const g=new THREE.Group();
+  const wheel=(x,z)=>{const w=cyl(0.34,0.34,0.06,M.tire,x,0.34,z,20);w.rotation.x=Math.PI/2;g.add(w);const hub=cyl(0.05,0.05,0.08,M.frame,x,0.34,z,10);hub.rotation.x=Math.PI/2;g.add(hub);};
+  wheel(-0.7,0);wheel(0.7,0);
+  // frame tubes
+  const tube=(a,b,r=0.03)=>{const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];const len=Math.hypot(dx,dy,dz);const m=cyl(r,r,len,M.bike,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,8);m.lookAt(new THREE.Vector3(b[0],b[1],b[2]));m.rotateX(Math.PI/2);g.add(m);};
+  tube([-0.7,0.34,0],[0,0.95,0]);
+  tube([0,0.95,0],[0.7,0.34,0]);
+  tube([-0.7,0.34,0],[0,0.6,0]);
+  tube([0,0.6,0],[0,0.95,0]);
+  // handlebar + seat
+  g.add(cyl(0.02,0.02,0.5,M.frame,0.7,1.0,0,8));g.children[g.children.length-1].rotation.z=Math.PI/2;
+  g.add(box(0.3,0.06,0.2,M.tire,-0.1,1.0,0));
+  return g;
+}
+const bike=buildBike();bike.position.set(-7.5,0.12,frontZ+1.5);bike.rotation.y=0.4;scene.add(bike);
+
+/* ============================ umbrella stand ============================ */
+function buildUmbrellas(){
+  const g=new THREE.Group();
+  g.add(shadow(cyl(0.5,0.55,0.9,M.umbrella,0,0.45,0,20)));
+  for(let i=0;i<6;i++){
+    const a=i/6*Math.PI*2,r=0.28;
+    const u=cyl(0.03,0.03,1.4,M.frame,Math.cos(a)*r,1.1,Math.sin(a)*r,8);g.add(u);
+    const cap=new THREE.Mesh(new THREE.ConeGeometry(0.16,0.25,10),mat([0xc23b3b,0x2f6fb0,0xe0a13a,0x4aa06a][i%4],{roughness:0.7}));
+    cap.position.set(Math.cos(a)*r,1.85,Math.sin(a)*r);g.add(cap);
+  }
+  return g;
+}
+const umb=buildUmbrellas();umb.position.set(rightX+2.6,0.12,frontZ-3.0);scene.add(umb);
+
+/* ============================ trash bin ============================ */
+function buildTrash(){
+  const g=new THREE.Group();
+  g.add(shadow(cyl(0.45,0.4,1.1,M.trash,0,0.55,0,20)));
+  g.add(shadow(cyl(0.5,0.5,0.1,M.frame,0,1.15,0,20)));
+  return g;
+}
+const trash=buildTrash();trash.position.set(-7.5,0.12,frontZ-3.0);scene.add(trash);
+
+/* ============================ street lamp (with light) ============================ */
+function buildLamp(){
+  const g=new THREE.Group();
+  g.add(shadow(cyl(0.12,0.16,4.5,M.pole,0,2.25,0,12)));
+  g.add(shadow(box(1.2,0.12,0.12,M.pole,0.5,4.4,0)));
+  const head=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.3,0.5),new THREE.MeshStandardMaterial({color:0xfff2d0,emissive:0xffe6b0,emissiveIntensity:1.6}));
+  head.position.set(1.0,4.3,0);g.add(head);
+  const light=new THREE.PointLight(0xffd9a0,8,14,2);light.position.set(1.0,4.2,0);g.add(light);
+  return g;
+}
+const lamp=buildLamp();lamp.position.set(-7.5,0.12,-3.5);scene.add(lamp);
+
+/* ============================ utility pole + wires ============================ */
+function buildPole(){
+  const g=new THREE.Group();
+  g.add(shadow(cyl(0.14,0.18,6,M.pole,0,3,0,12)));
+  g.add(shadow(box(1.6,0.1,0.1,M.pole,0,5.4,0)));
+  g.add(shadow(box(1.2,0.1,0.1,M.pole,0,5.0,0)));
+  for(let i=0;i<3;i++){const t=cyl(0.06,0.06,0.3,M.frame,-0.6+i*0.6,5.55,0,8);t.rotation.z=Math.PI/2;g.add(t);}
+  return g;
+}
+const pole=buildPole();pole.position.set(7.5,0.12,-3.5);scene.add(pole);
+// wires (curved) to lamp
+func
+
+<!-- === Canary Source: C3_hexagon_physics.html === -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旋转六边形 · 多球重力弹性碰撞</title>
+<style>
+:root{
+  --bg:#0a0e15; --panel:#0f1622; --line:rgba(148,178,214,.13);
+  --ink:#eaf1fb; --dim:#93a4bd; --faint:#5c6d86;
+  --amber:#ffb454; --cyan:#5fd0ff; --green:#7ee787; --red:#ff6b6b;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+.app{display:flex;height:100vh;width:100vw}
+
+/* ---------- Panel ---------- */
+.panel{width:342px;flex:0 0 342px;background:linear-gradient(180deg,#101a29,#0b111c);
+  border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;z-index:5}
+.panel::-webkit-scrollbar{width:9px}
+.panel::-webkit-scrollbar-thumb{background:#243247;border-radius:6px}
+.brand{padding:22px 22px 18px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.brand::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 15% -10%,rgba(255,180,84,.10),transparent 60%);pointer-events:none}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:var(--amber);text-transform:uppercase;margin-bottom:9px}
+.brand h1{font-size:27px;font-weight:800;letter-spacing:-.01em;line-height:1.05}
+.brand p{margin-top:9px;font-size:12.5px;color:var(--dim);line-height:1.55}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.stat{background:#0d1420;padding:13px 16px;display:flex;flex-direction:column;gap:5px}
+.stat .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.stat .v{font-family:var(--mono);font-size:23px;font-weight:600;line-height:1;display:flex;align-items:baseline;gap:4px}
+.stat .v small{font-size:11px;color:var(--dim);font-weight:500}
+#angleVal{color:var(--cyan)} #collideVal{color:var(--amber)} #speedVal{color:var(--green)}
+
+.controls{padding:6px 22px 8px;flex:1}
+.ctl{padding:15px 0;border-bottom:1px solid rgba(148,178,214,.07)}
+.ctl:last-child{border-bottom:none}
+.ctl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px}
+.ctl-head label{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.ctl-head .val{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--amber)}
+.hint{margin-top:9px;font-size:11px;color:var(--faint);line-height:1.5}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--amber) var(--p,50%),#21304a var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#21304a}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--amber)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-5.5px;
+  border-radius:50%;background:#fff;border:3px solid var(--amber);box-shadow:0 2px 8px rgba(0,0,0,.55);transition:transform .12s}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--amber);box-shadow:0 2px 8px rgba(0,0,0,.55)}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.05)}
+
+.btns{display:flex;gap:10px;padding:18px 22px;border-top:1px solid var(--line)}
+button{flex:1;font-family:var(--sans);font-size:13px;font-weight:600;padding:12px 14px;border-radius:9px;cursor:pointer;
+  border:1px solid transparent;transition:transform .1s,box-shadow .2s,background .2s,border-color .2s}
+button:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(180deg,#ffc46b,#ff9f3c);color:#2a1704;box-shadow:0 5px 18px rgba(255,159,60,.28)}
+.btn-primary:hover{box-shadow:0 8px 26px rgba(255,159,60,.42);transform:translateY(-1px)}
+.btn-ghost{background:#131d2c;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:#1a2740;border-color:rgba(148,178,214,.3)}
+
+.legend{padding:16px 22px 20px;border-top:1px solid var(--line)}
+.legend .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase;margin-bottom:9px}
+.legend-bar{height:11px;border-radius:6px;background:linear-gradient(90deg,#2b3a5c,#4d7fd6 22%,#3fb0e0 40%,#5fe08a 58%,#ffd24a 76%,#ff8a3c 90%,#ff5a4d)}
+.legend-scale{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--dim)}
+
+/* ---------- Stage ---------- */
+.stage{flex:1;position:relative;overflow:hidden;background:radial-gradient(125% 125% at 50% 42%,#131d2e 0%,#0a0f18 62%,#070b12 100%)}
+canvas{position:absolute;inset:0;display:block}
+.hud{position:absolute;top:16px;left:18px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.05em;pointer-events:none;line-height:1.7}
+.hud b{color:var(--ink)}
+.hud .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:720px){.app{flex-direction:column}.panel{width:100%;flex:0 0 auto;max-height:46vh;border-right:none;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <div class="brand">
+      <div class="kicker">Canvas2D · 零依赖物理引擎</div>
+      <h1>旋转六边形<br>多球重力弹性碰撞</h1>
+      <p>动态边法向反射 + 切向摩擦 + 球间弹性碰撞，逐帧子步积分，绝不穿墙卡死。</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="k">旋转角度</span><span class="v" id="angleVal">0°</span></div>
+      <div class="stat"><span class="k">总碰撞次数</span><span class="v" id="collideVal">0</span></div>
+      <div class="stat"><span class="k">平均速率</span><span class="v" id="speedVal">0<small>px/s</small></span></div>
+    </div>
+
+    <div class="controls">
+      <div class="ctl">
+        <div class="ctl-head"><label for="gravity">重力加速度</label><span class="val" id="gravityVal"></span></div>
+        <input type="range" id="gravity" min="0" max="2500" step="10" value="900">
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label for="omega">旋转角速度</label><span class="val" id="omegaVal"></span></div>
+        <input type="range" id="omega" min="-3" max="3" step="0.05" value="1.2">
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label for="rest">恢复系数 e</label><span class="val" id="restVal"></span></div>
+        <input type="range" id="rest" min="0.3" max="1" step="0.01" value="0.85">
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label for="count">小球数量</label><span class="val" id="countVal"></span></div>
+        <input type="range" id="count" min="1" max="40" step="1" value="12">
+      </div>
+    </div>
+
+    <div class="btns">
+      <button class="btn-primary" id="resetBtn">重置</button>
+      <button class="btn-ghost" id="pauseBtn">暂停</button>
+    </div>
+
+    <div class="legend">
+      <div class="k">能量色温映射 · 速率 → 颜色</div>
+      <div class="legend-bar"></div>
+      <div class="legend-scale"><span>慢 / 冷</span><span>快 / 热</span></div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <canvas id="c"></canvas>
+    <div class="hud"><span class="dot"></span><b>LIVE</b> · 子步积分 ×8<br>拖拽滑块实时改变物理参数</div>
+  </main>
+</div>
+
+<script>
+"use strict";
+const canvas=document.getElementById('c');
+const ctx=canvas.getContext('2d');
+const stage=document.querySelector('.stage');
+const TAU=Math.PI*2;
+
+/* ---------- state ---------- */
+let W=0,H=0,cx=0,cy=0,R=0,dpr=1;
+let balls=[],trails=[];
+let angle=0, collisionCount=0, paused=false;
+const params={gravity:900,omega:1.2,rest:0.85,count:12};
+const FRICTION=0.03, MAXV=4200, SUBSTEPS=8;
+
+/* ---------- color (energy → temperature) ---------- */
+const STOPS=[[0,[43,58,92]],[0.22,[77,127,214]],[0.40,[63,176,224]],
+             [0.58,[95,224,138]],[0.76,[255,210,74]],[0.90,[255,138,60]],[1,[255,90,77]]];
+function colorFor(t){
+  t=t<0?0:t>1?1:t;
+  for(let i=1;i<STOPS.length;i++){
+    if(t<=STOPS[i][0]){
+      const a=STOPS[i-1],b=STOPS[i],f=(t-a[0])/(b[0]-a[0]||1);
+      return [Math.round(a[1][0]+(b[1][0]-a[1][0])*f),
+              Math.round(a[1][1]+(b[1][1]-a[1][1])*f),
+              Math.round(a[1][2]+(b[1][2]-a[1][2])*f)];
+    }
+  }
+  return STOPS[STOPS.length-1][1];
+}
+
+/* ---------- geometry ---------- */
+function hexVerts(){
+  const v=[];
+  for(let i=0;i<6;i++){const a=angle+i*Math.PI/3;v.push({x:cx+R*Math.cos(a),y:cy+R*Math.sin(a)});}
+  return v;
+}
+
+/* ---------- balls ---------- */
+function makeBall(){
+  const r=9+Math.random()*7;
+  let x=cx,y=cy,ok=false,tries=0;
+  while(!ok&&tries<60){
+    const a=Math.random()*TAU,d=Math.random()*(R*0.5);
+    x=cx+d*Math.cos(a);y=cy+d*Math.sin(a);ok=true;
+    for(const b of balls){const dx=x-b.x,dy=y-b.y;if(dx*dx+dy*dy<(r+b.r+2)**2){ok=false;break;}}
+    tries++;
+  }
+  const sp=120+Math.random()*360,sa=Math.random()*TAU;
+  return {x,y,vx:Math.cos(sa)*sp,vy:Math.sin(sa)*sp,r,m:r*r,trail:[]};
+}
+function setCount(n){
+  while(balls.length<n)balls.push(makeBall());
+  while(balls.length>n)balls.pop();
+}
+function reset(){
+  balls=[];trails=[];collisionCount=0;angle=0;
+  for(let i=0;i<params.count;i++)balls.push(makeBall());
+}
+
+/* ---------- physics ---------- */
+function collideWalls(dt){
+  const v=hexVerts();
+  for(const b of balls){
+    for(let i=0;i<6;i++){
+      const A=v[i],B=v[(i+1)%6];
+      let nx=-(B.y-A.y),ny=(B.x-A.x);const L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;
+      if((cx-A.x)*nx+(cy-A.y)*ny<0){nx=-nx;ny=-ny;} // ensure inward
+      const d=(b.x-A.x)*nx+(b.y-A.y)*ny-b.r;
+      if(d<0){
+        b.x+=nx*(-d);b.y+=ny*(-d);
+        const wx=A.x+nx*R,wy=A.y+ny*R;
+        const wvx=-params.omega*(wy-cy),wvy=params.omega*(wx-cx); // wall velocity (rotation)
+        let rvn=(b.vx-wvx)*nx+(b.vy-wvy)*ny;
+        if(rvn<0){
+          const e=params.rest;
+          b.vx-=(1+e)*rvn*nx;b.vy-=(1+e)*rvn*ny;
+          // tangential friction (relative to moving wall)
+          let tx=b.vx-wvx,ty=b.vy-wvy;const tn=tx*nx+ty*ny;
+          const ttx=tx-tn*nx,tty=ty-tn*ny;
+          b.vx=wvx+ttx*(1-FRICTION);b.vy=wvy+tty*(1-FRICTION);
+          collisionCount++;
+        }
+      }
+    }
+  }
+}
+function collideBalls(){
+  for(let i=0;i<balls.length;i++){
+    const a=balls[i];
+    for(let j=i+1;j<balls.length;j++){
+      const b=balls[j];
+      let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy,min=a.r+b.r;
+      if(d2<min*min){
+        let d=Math.sqrt(d2);if(d<1e-6){d=1e-6;dx=min;dy=0;}
+        const nx=dx/d,ny=dy/d,overlap=min-d,invA=1/a.m,invB=1/b.m,tot=invA+invB;
+        a.x-=nx*overlap*(invA/tot);a.y-=ny*overlap*(invA/tot);
+        b.x+=nx*overlap*(invB/tot);b.y+=ny*overlap*(invB/tot);
+        const rvn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+        if(rvn<0){
+          const e=params.rest,jimp=-(1+e)*rvn/tot;
+          a.vx-=jimp*invA*nx;a.vy-=jimp*invA*ny;
+          b.vx+=jimp*invB*nx;b.vy+=jimp*invB*ny;
+          collisionCount++;
+        }
+      }
+    }
+  }
+}
+function step(dt){
+  angle=(angle+params.omega*dt)%TAU;
+  const h=dt/SUBSTEPS;
+  for(let s=0;s<SUBSTEPS;s++){
+    for(const b of balls){b.vy+=params.gravity*h;b.x+=b.vx*h;b.y+=b.vy*h;}
+    collideWalls(h);collideBalls();
+  }
+  for(const b of balls){
+    const sp=Math.hypot(b.vx,b.vy);
+    if(sp>MAXV){const k=MAXV/sp;b.vx*=k;b.vy*=k;}
+    b.trail.push({x:b.x,y:b.y});if(b.trail.length>16)b.trail.shift();
+  }
+}
+
+/* ---------- render ---------- */
+function drawGrid(){
+  ctx.save();ctx.translate(cx,cy);
+  ctx.strokeStyle='rgba(120,150,190,.05)';ctx.lineWidth=1;
+  for(let r=R*0.3;r<=R*1.02;r+=R*0.24){ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.stroke();}
+  ctx.strokeStyle='rgba(120,150,190,.04)';
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(R*1.02*Math.cos(a),R*1.02*Math.sin(a));ctx.stroke();}
+  ctx.restore();
+}
+function drawHex(){
+  const v=hexVerts();
+  // interior glow
+  const g=ctx.createRadialGradient(cx,cy,R*0.1,cx,cy,R);
+  g.addColorStop(0,'rgba(90,140,200,.10)');g.addColorStop(.7,'rgba(60,100,160,.05)');g.addColorStop(1,'rgba(30,50,90,0)');
+  ctx.beginPath();v.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+  ctx.fillStyle=g;ctx.fill();
+  // edges (glow + core)
+  ctx.lineJoin='round';ctx.lineCap='round';
+  for(const pass of [[10,'rgba(95,208,255,.10)'],[4,'rgba(120,215,255,.35)'],[1.6,'#cdeeff']]){
+    ctx.beginPath();v.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+    ctx.lineWidth=pass[0];ctx.strokeStyle=pass[1];ctx.stroke();
+  }
+  // vertices
+  for(const p of v){
+    ctx.beginPath();ctx.arc(p.x,p.y,3.2,0,TAU);ctx.fillStyle='#eaf6ff';ctx.fill();
+    ctx.beginPath();ctx.arc(p.x,p.y,7,0,TAU);ctx.strokeStyle='rgba(150,220,255,.4)';ctx.lineWidth=1.5;ctx.stroke();
+  }
+}
+function drawTrails(){
+  for(const b of balls){
+    const t=b.trail;if(t.length<2)continue;
+    const c=colorFor(Math.min(1,Math.hypot(b.vx,b.vy)/900));
+    ctx.lineCap='round';
+    for(let i=1;i<t.length;i++){
+      const f=i/t.length;
+      ctx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${f*0.5})`;
+      ctx.lineWidth=b.r*f*1.3;
+      ctx.beginPath();ctx.moveTo(t[i-1].x,t[i-1].y);ctx.lineTo(t[i].x,t[i].y);ctx.stroke();
+    }
+  }
+}
+function drawBalls(){
+  for(const b of balls){
+    const sp=Math.hypot(b.vx,b.vy),c=colorFor(Math.min(1,sp/900));
+    ctx.save();
+    ctx.shadowColor=`rgba(${c[0]},${c[1]},${c[2]},.85)`;ctx.shadowBlur=16+Math.min(30,sp*0.02);
+    const g=ctx.createRadialGradient(b.x-b.r*0.35,b.y-b.r*0.4,b.r*0.1,b.x,b.y,b.r);
+    g.addColorStop(0,'#ffffff');g.addColorStop(.28,`rgb(${c[0]
+
+<!-- === Canary Source: C4_kvmem_qsa_sim.html === -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KVMem · QSA 页级召回 × Live Compact L1 协同流水线</title>
+<style>
+:root{
+  --bg:#05070d; --panel:#0a0f18; --panel2:#0c1320;
+  --line:rgba(120,160,210,.14); --line2:rgba(120,160,210,.28);
+  --ink:#e9f0fb; --dim:#8ea3c0; --faint:#5a6d88;
+  --cyan:#37e0ff; --amber:#ffb454; --green:#5cf2b0; --violet:#b18cff; --red:#ff5d73;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans); color:var(--ink); background:var(--bg);
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+/* ---------- ambient background ---------- */
+.bg{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(1200px 700px at 78% -10%, rgba(55,224,255,.10), transparent 60%),
+  radial-gradient(900px 600px at 8% 110%, rgba(177,140,255,.10), transparent 60%),
+  linear-gradient(180deg,#05070d,#070b13 60%,#05070d);}
+.bg::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:46px 46px;opacity:.35;mask:radial-gradient(circle at 50% 40%,#000 0%,transparent 85%);}
+.bg::after{content:"";position:absolute;inset:-20%;
+  background:conic-gradient(from 0deg,transparent,rgba(55,224,255,.05),transparent 30%,rgba(177,140,255,.05),transparent 60%);
+  animation:spin 60s linear infinite;opacity:.5}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- layout ---------- */
+.app{height:100vh;display:flex;flex-direction:column;padding:14px 18px 12px;gap:12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-weight:800;font-size:15px;
+  color:#04121a;background:linear-gradient(135deg,var(--cyan),#7ff0d6);box-shadow:0 0 22px rgba(55,224,255,.45);letter-spacing:-.5px}
+.brand h1{font-size:19px;font-weight:800;letter-spacing:.3px;line-height:1}
+.brand h1 b{color:var(--cyan)}
+.brand .sub{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:4px;letter-spacing:.4px}
+.status{display:flex;align-items:center;gap:18px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.pill{display:flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line2);border-radius:999px;background:rgba(10,15,24,.6)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+#clock{color:var(--ink)}
+
+/* ---------- telemetry ---------- */
+.telemetry{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+  border-radius:12px;padding:13px 15px 12px;overflow:hidden;transition:border-color .3s,transform .3s}
+.tile:hover{border-color:var(--line2);transform:translateY(-2px)}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 14px var(--c)}
+.tile .k{font-family:var(--mono);font-size:10px;letter-spacing:1.4px;color:var(--dim);text-transform:uppercase}
+.tile .v{font-family:var(--mono);font-weight:800;font-size:34px;line-height:1;margin-top:9px;letter-spacing:-1px;color:var(--ink)}
+.tile .u{font-family:var(--mono);font-size:12px;color:var(--faint);margin-left:5px;font-weight:600}
+.tile .bar{height:4px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:11px;overflow:hidden}
+.tile .bar i{display:block;height:100%;width:0;background:var(--c);box-shadow:0 0 10px var(--c);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.tile .foot{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:7px;letter-spacing:.4px}
+
+/* ---------- stage ---------- */
+.stage{flex:1;display:flex;gap:14px;min-height:0}
+.flow{flex:1;position:relative;border:1px solid var(--line);border-radius:14px;background:rgba(8,12,20,.5);overflow:hidden;min-width:0}
+.flow .grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;opacity:.25}
+.flow .scan{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(180deg,transparent,rgba(55,224,255,.06),transparent);animation:scan 7s linear infinite}
+@keyframes scan{to{top:100%}}
+.flow .corner{position:absolute;width:16px;height:16px;border:2px solid var(--line2)}
+.corner.tl{top:8px;left:8px;border-right:0;border-bottom:0}
+.corner.tr{top:8px;right:8px;border-left:0;border-bottom:0}
+.corner.bl{bottom:8px;left:8px;border-right:0;border-top:0}
+.corner.br{bottom:8px;right:8px;border-left:0;border-top:0}
+
+/* ---------- modules ---------- */
+.modules{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:26px 30px 24px;z-index:2}
+.mod{position:relative;background:linear-gradient(180deg,rgba(12,19,32,.92),rgba(9,14,24,.92));border:1px solid var(--line);
+  border-radius:11px;padding:11px 15px;transition:border-color .3s,box-shadow .3s}
+.mod::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.mod:hover{border-color:var(--line2)}
+.mod .head{display:flex;align-items:center;gap:9px}
+.mod .idx{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:1px}
+.mod .name{font-weight:700;font-size:14.5px;letter-spacing:.2px}
+.mod .tag{margin-left:auto;font-family:var(--mono);font-size:9.5px;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.05);color:var(--dim);border:1px solid var(--line)}
+.mod .desc{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:6px;letter-spacing:.3px}
+.mod .stat{display:flex;gap:20px;margin-top:9px;font-family:var(--mono);font-size:11px}
+.mod .stat b{color:var(--ink);font-weight:700}
+.mod .stat span{color:var(--faint)}
+.mod.active{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 26px -4px var(--c)}
+.mod .ring{position:absolute;inset:-3px;border-radius:13px;border:1px solid var(--c);opacity:0}
+.mod.active .ring{animation:ring 1.1s ease-out}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+
+/* GPU module */
+.gpu{padding:12px 15px 13px}
+.gpu .head{align-items:flex-start}
+.gpu .cap{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:3px;letter-spacing:.4px}
+.pagediv{display:flex;gap:8px;margin-top:10px}
+.pg{flex:1;border-radius:8px;padding:8px 9px;border:1px solid var(--line);position:relative;overflow:hidden;background:rgba(255,255,255,.02)}
+.pg .plabel{font-family:var(--mono);font-size:9px;letter-spacing:.6px;color:var(--dim);display:flex;justify-content:space-between}
+.pg .pval{font-family:var(--mono);font-weight:800;font-size:17px;margin-top:5px;letter-spacing:-.5px}
+.pg .pbar{height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.pg .pbar i{display:block;height:100%;width:0;transition:width .3s}
+.pg.active-pg{border-color:var(--cyan);box-shadow:inset 0 0 20px -8px var(--cyan)}
+.pg.qsa-pg{border-color:var(--violet);box-shadow:inset 0 0 20px -8px var(--violet)}
+.pg.sink-pg{border-color:var(--amber);box-shadow:inset 0 0 20px -8px var(--amber)}
+
+/* Host RAM */
+.ram .cells{display:flex;gap:3px;margin-top:9px;height:16px}
+.ram .cell{flex:1;border-radius:2px;background:rgba(255,255,255,.05);transition:background .4s,box-shadow .4s}
+.ram .cell.on{background:var(--violet);box-shadow:0 0 8px var(--violet)}
+
+/* ---------- connectors + particles ---------- */
+.wires{position:absolute;inset:0;z-index:1;pointer-events:none}
+.wire{fill:none;stroke:var(--line2);stroke-width:1.4;opacity:.55}
+.wire.hot{stroke:var(--cyan);opacity:.9;filter:drop-shadow(0 0 4px var(--cyan))}
+.particles{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pt{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);will-change:left,top}
+
+/* ---------- side panel ---------- */
+.side{width:322px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.panel h3{font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.panel h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+
+/* controls */
+.btns{display:flex;flex-direction:column;gap:9px}
+.btn{position:relative;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.4px;color:var(--ink);
+  background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:9px;padding:12px 14px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;transition:transform .12s,background .2s,border-color .2s,box-shadow .2s;text-align:left}
+.btn:hover{transform:translateX(3px);border-color:var(--c);box-shadow:-4px 0 0 -1px var(--c),0 0 20px -8px var(--c)}
+.btn:active{transform:translateX(3px) scale(.985)}
+.btn .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);flex:none}

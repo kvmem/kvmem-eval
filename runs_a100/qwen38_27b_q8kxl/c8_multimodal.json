@@ -1,0 +1,54 @@
+{
+  "passed": 0,
+  "evaluated": 1,
+  "pass_rate_pct": 0.0,
+  "canaries": {
+    "C8_multimodal_5img": {
+      "title": "多模态视觉标杆 5 图集（仪表盘 OCR / 几何空间 / 报错截图 / 架构图 / UI 找茬）",
+      "passed": false,
+      "score": "4/5",
+      "cases": [
+        {
+          "id": "mm_01_dashboard_ocr",
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "wall_ms": 3928.2,
+          "reply_preview": "Based on the KVMem 16GB Inference Telemetry Dashboard image, here are the exact metrics shown:  *   **Peak VRAM:** 13.61 GiB *   **KV Budget:** 32768 / 4096 *   **64K Decode (DF5):"
+        },
+        {
+          "id": "mm_02_spatial_shapes",
+          "hits": 7,
+          "total": 7,
+          "passed": true,
+          "wall_ms": 2143.2,
+          "reply_preview": "Based on the image provided, here are the 4 geometric shapes and their colors in order from left to right:  1.  **Red Circle** 2.  **Blue Square** 3.  **Green Triangle** 4.  **Yell"
+        },
+        {
+          "id": "mm_03_cuda_trace",
+          "hits": 3,
+          "total": 4,
+          "passed": false,
+          "wall_ms": 4166.6,
+          "reply_preview": "Based on the terminal screenshot provided, here is the requested information:  1.  **Python file name and exact line number:**     *   File name: `src/ggml_trellis_decode.py`     *"
+        },
+        {
+          "id": "mm_04_arch_flowchart",
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "wall_ms": 8118.3,
+          "reply_preview": "Based on the provided \"Inference Pipeline Latency Breakdown\" diagram, we can analyze the latency of each stage:  - **Tokenizer**: 1.2 ms   - **L1 Ingress**: 0.8 ms   - **ViT (CPU)*"
+        },
+        {
+          "id": "mm_05_ui_defect",
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "wall_ms": 2073.0,
+          "reply_preview": "Based on a comparison of the two panels:  **Panel B (Broken UI)** has the UI overlapping defect.  The red alert text that is overlapping the blue button in Panel B is: `OVERLAP_ALE"
+        }
+      ]
+    }
+  }
+}

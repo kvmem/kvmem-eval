@@ -1,0 +1,106 @@
+{
+  "glimmer_3.0bpw_solo": {
+    "status": "ok",
+    "load_vram_gib": 10.71,
+    "peak_vram_gib": 10.91,
+    "win_16gb_safe": true,
+    "linux_16gb_safe": true,
+    "short_ctx": {
+      "wall_s": 5.36,
+      "prompt_tokens": 182,
+      "completion_tokens": 256,
+      "prefill_tok_s": 559.96,
+      "decode_tok_s": 51.06,
+      "draft_n": null,
+      "draft_n_accepted": null
+    },
+    "ctx_48k_kvmem": {
+      "wall_s": 35.99,
+      "prompt_tokens": 50583,
+      "completion_tokens": 256,
+      "prefill_tok_s": 1710.24,
+      "decode_tok_s": 43.36,
+      "draft_n": null,
+      "draft_n_accepted": null
+    },
+    "draft_log_hints": []
+  },
+  "glimmer_3.0bpw_df2_exl3_2.8": {
+    "status": "ok",
+    "load_vram_gib": 12.91,
+    "peak_vram_gib": 13.28,
+    "win_16gb_safe": true,
+    "linux_16gb_safe": true,
+    "short_ctx": {
+      "wall_s": 3.63,
+      "prompt_tokens": 182,
+      "completion_tokens": 256,
+      "prefill_tok_s": 297.59,
+      "decode_tok_s": 85.32,
+      "draft_n": 487,
+      "draft_n_accepted": 158
+    },
+    "ctx_48k_kvmem": {
+      "wall_s": 34.83,
+      "prompt_tokens": 50583,
+      "completion_tokens": 256,
+      "prefill_tok_s": 1642.77,
+      "decode_tok_s": 73.52,
+      "draft_n": 517,
+      "draft_n_accepted": 151
+    },
+    "draft_log_hints": []
+  },
+  "glimmer_3.35kfc_solo": {
+    "status": "ok",
+    "load_vram_gib": 11.76,
+    "peak_vram_gib": 11.96,
+    "win_16gb_safe": true,
+    "linux_16gb_safe": true,
+    "short_ctx": {
+      "wall_s": 5.36,
+      "prompt_tokens": 182,
+      "completion_tokens": 256,
+      "prefill_tok_s": 774.44,
+      "decode_tok_s": 50.14,
+      "draft_n": null,
+      "draft_n_accepted": null
+    },
+    "ctx_48k_kvmem": {
+      "wall_s": 36.48,
+      "prompt_tokens": 50583,
+      "completion_tokens": 256,
+      "prefill_tok_s": 1685.49,
+      "decode_tok_s": 42.87,
+      "draft_n": null,
+      "draft_n_accepted": null
+    },
+    "draft_log_hints": []
+  },
+  "glimmer_3.35kfc_df2_exl3_2.8": {
+    "status": "ok",
+    "load_vram_gib": 13.96,
+    "peak_vram_gib": 14.33,
+    "win_16gb_safe": true,
+    "linux_16gb_safe": true,
+    "short_ctx": {
+      "wall_s": 3.74,
+      "prompt_tokens": 182,
+      "completion_tokens": 256,
+      "prefill_tok_s": 382.79,
+      "decode_tok_s": 78.83,
+      "draft_n": 519,
+      "draft_n_accepted": 151
+    },
+    "ctx_48k_kvmem": {
+      "wall_s": 34.72,
+      "prompt_tokens": 50583,
+      "completion_tokens": 256,
+      "prefill_tok_s": 1643.73,
+      "decode_tok_s": 75.66,
+      "draft_n": 488,
+      "draft_n_accepted": 157
+    },
+    "draft_log_hints": []
+  }
+}

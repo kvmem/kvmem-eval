@@ -1,0 +1,58 @@
+[
+  {
+    "id": "mm_01_dashboard_ocr",
+    "image": "mm_01_dashboard_ocr.png",
+    "prompt": "Read all 4 exact metrics shown in this KVMem dashboard image: Peak VRAM, KV Budget, 64K Decode (DF5), and QSA Cache Hit.",
+    "expected": [
+      "13.61",
+      "32768",
+      "118.4",
+      "92.7"
+    ]
+  },
+  {
+    "id": "mm_02_spatial_shapes",
+    "image": "mm_02_spatial_shapes.png",
+    "prompt": "List all 4 geometric shapes and their colors strictly in order from LEFT to RIGHT.",
+    "expected": [
+      "red",
+      "circle",
+      "blue",
+      "square",
+      "green",
+      "triangle",
+      "yellow"
+    ]
+  },
+  {
+    "id": "mm_03_cuda_trace",
+    "image": "mm_03_cuda_trace.png",
+    "prompt": "From this terminal screenshot, report: (1) the Python file name and exact line number, (2) the failed function name, and (3) the error tag (ERR_...).",
+    "expected": [
+      "ggml_trellis_decode.py",
+      "247",
+      "unpack_exl3_tile",
+      "ERR_TRELLIS_BAD_DESC"
+    ]
+  },
+  {
+    "id": "mm_04_arch_flowchart",
+    "image": "mm_04_arch_flowchart.png",
+    "prompt": "Which stage in this pipeline diagram is the overwhelming latency bottleneck, and what is its exact latency in ms?",
+    "expected": [
+      "ViT",
+      "CPU",
+      "71400"
+    ]
+  },
+  {
+    "id": "mm_05_ui_defect",
+    "image": "mm_05_ui_defect.png",
+    "prompt": "Compare Panel A and Panel B. Which panel has a UI overlapping defect, and what red alert text is overlapping the blue button?",
+    "expected": [
+      "Panel B",
+      "OVERLAP_ALERT",
+      "Canvas 0%"
+    ]
+  }
+]

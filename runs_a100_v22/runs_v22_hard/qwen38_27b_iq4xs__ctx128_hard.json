@@ -1,0 +1,18 @@
+{
+  "tag": "qwen38_27b_iq4xs",
+  "shard": "ctx128_hard",
+  "model": "Qwen3_5ForCausalLM",
+  "longctx_hard_128k": {
+    "suite": "LongCtx-Hard-128K",
+    "samples": 20,
+    "exact_pass_pct": 100.0,
+    "recall_pct": 100.0,
+    "by_task_exact_pct": {
+      "mk12_q4": 100.0,
+      "vt_10hop": 100.0,
+      "nolima_hard": 100.0
+    },
+    "avg_wall_s": 68.9
+  },
+  "elapsed_s": 1377.8
+}

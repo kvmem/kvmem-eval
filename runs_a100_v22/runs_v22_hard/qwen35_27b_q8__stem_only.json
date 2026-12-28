@@ -1,0 +1,17 @@
+{
+  "tag": "qwen35_27b_q8",
+  "shard": "stem_only",
+  "model": "Qwen3.5-27B-Q8_0.gguf",
+  "stem_phd_80": {
+    "suite": "MMLU-Pro-STEM-10Choice-80",
+    "passed": 67,
+    "total": 80,
+    "truncated": 10,
+    "accuracy_pct": 83.75,
+    "by_category_pct": {
+      "chemistry": 77.1,
+      "math": 93.8
+    }
+  },
+  "elapsed_s": 2098.7
+}

@@ -1,0 +1,167 @@
+{
+  "version": "2.0.0",
+  "profile": "standard_chars_real_v2",
+  "seed": 20261226,
+  "anchor_domains": [
+    "en_wiki",
+    "self_cot_trace"
+  ],
+  "heldout_domains": [
+    "zh_tech_docs",
+    "code_python_cpp",
+    "code_frontend_glsl",
+    "math_competition",
+    "science_phd_stem",
+    "tool_call_json",
+    "structured_tables_sql",
+    "long_ctx_retrieval",
+    "multilingual_cjk_eu",
+    "adversarial_minified_logs"
+  ],
+  "domains": {
+    "en_wiki": {
+      "name": "English General (WikiText-2 Anchor)",
+      "bucket": "anchor",
+      "file": "en_wiki.txt",
+      "source": "hf:Salesforce/wikitext/wikitext-2-raw-v1/test",
+      "chars": 51256,
+      "utf8_bytes": 51432,
+      "est_tokens": 17144,
+      "unique_line_ratio": 1.0,
+      "sha256": "35bb0811c9e961f0ff0b883325dc6792d2387d3114f53c8411cf3727bc023458",
+      "bias_signal": "Legacy community anchor — compared against held-out 10 domains to expose WikiText-2 calibration overfitting"
+    },
+    "self_cot_trace": {
+      "name": "Deep Thinking & Self-Correction Trace",
+      "bucket": "anchor",
+      "file": "self_cot_trace.txt",
+      "source": "real:MATH500_slice250_350+runs_a100_traces",
+      "chars": 51698,
+      "utf8_bytes": 51698,
+      "est_tokens": 17232,
+      "unique_line_ratio": 0.7699,
+      "sha256": "b5cb3d822aed30022fb640b456c0b4d46c218fb18352ca5bc81c5852aeefce09",
+      "bias_signal": "Mirrors EXL3 self-gen in-domain trace; detects CoT repetition/collapse"
+    },
+    "zh_tech_docs": {
+      "name": "Chinese Systems & Long-Doc Prose",
+      "bucket": "heldout",
+      "file": "zh_tech_docs.txt",
+      "source": "real_2026_unseen:KVmem_zh_docs+wikimedia/wikipedia.zh",
+      "chars": 47932,
+      "utf8_bytes": 102292,
+      "est_tokens": 34097,
+      "unique_line_ratio": 0.95,
+      "sha256": "163db7751ae76845ca6fc8123cceba3de502de9a461031f760d6254dd5d0677a",
+      "bias_signal": "Detects CJK vocabulary & UTF-8 multi-byte quantization drift"
+    },
+    "code_python_cpp": {
+      "name": "Systems Code (Python/C++/CUDA/Rust)",
+      "bucket": "heldout",
+      "file": "code_python_cpp.txt",
+      "source": "real_2026_unseen:kvmem_py+exl3_cuda_cpp+evalplus",
+      "chars": 51962,
+      "utf8_bytes": 52572,
+      "est_tokens": 17524,
+      "unique_line_ratio": 0.7816,
+      "sha256": "d0ddba50ffb3164612c88672af443dc32c09a29ac8e9f37104a0584b731f0c84",
+      "bias_signal": "Detects syntax delimiter, indentation, and memory-kernel precision drift"
+    },
+    "code_frontend_glsl": {
+      "name": "Frontend 3D / WebGL2 GLSL Shaders",
+      "bucket": "heldout",
+      "file": "code_frontend_glsl.txt",
+      "source": "real_2026_unseen:verified_cdp_threejs_webgl2_glsl_svg",
+      "chars": 51926,
+      "utf8_bytes": 52877,
+      "est_tokens": 17625,
+      "unique_line_ratio": 0.8529,
+      "sha256": "6485045a376b67bfabd2f793b0d574dafd357636bbf1a6003c2db446a8834f63",
+      "bias_signal": "Directly tracks Three.js/GLSL/DOM token stability (correlates with C1/C2 visual collapse)"
+    },
+    "math_competition": {
+      "name": "Competition Math & LaTeX (MATH-500/AIME)",
+      "bucket": "heldout",
+      "file": "math_competition.txt",
+      "source": "hf:HuggingFaceH4/MATH-500[0:100]+AIME24",
+      "chars": 51984,
+      "utf8_bytes": 51984,
+      "est_tokens": 17328,
+      "unique_line_ratio": 0.7997,
+      "sha256": "cfd22dc6956f295f9fde26cac17a9fef45484f42896dc892f73c593f0e0a3298",
+      "bias_signal": "Detects numeric digit & symbolic LaTeX collapse under low-bit quants"
+    },
+    "science_phd_stem": {
+      "name": "PhD Science STEM (GPQA-Diamond)",
+      "bucket": "heldout",
+      "file": "science_phd_stem.txt",
+      "source": "hf:TIGER-Lab/MMLU-Pro(STEM)+GPQA-Diamond",
+      "chars": 51944,
+      "utf8_bytes": 52071,
+      "est_tokens": 17357,
+      "unique_line_ratio": 0.8889,
+      "sha256": "e285a1093b564bf7d7a470e099c366fdcbb13f6b5ac222ae343a4059b7e85081",
+      "bias_signal": "Measures specialist scientific reasoning vocabulary fidelity (highest 3-bit sensitivity)"
+    },
+    "tool_call_json": {
+      "name": "Strict Multi-Turn Tool-Calling JSON",
+      "bucket": "heldout",
+      "file": "tool_call_json.txt",
+      "source": "hf:glaiveai/glaive-function-calling-v2+real_2026_dsh_traces",
+      "chars": 45865,
+      "utf8_bytes": 45865,
+      "est_tokens": 15288,
+      "unique_line_ratio": 0.4798,
+      "sha256": "72ced5e401f755cc6f05d964319c9e192b53ed96eef57fd171578b4950da6ae2",
+      "bias_signal": "Detects JSON schema key hallucination & malformed tool arguments"
+    },
+    "structured_tables_sql": {
+      "name": "SQL DDL / Query Plans / CSV / Infra YAML",
+      "bucket": "heldout",
+      "file": "structured_tables_sql.txt",
+      "source": "hf:gretelai/synthetic_text_to_sql(test)+kvmem_yaml",
+      "chars": 51983,
+      "utf8_bytes": 51983,
+      "est_tokens": 17327,
+      "unique_line_ratio": 0.973,
+      "sha256": "4a21a9d57e3d55b24215c293beb4a4e410b020c52c937284c0b0ce1de1b57bd1",
+      "bias_signal": "Tests tabular, SQL, K8s/Terraform structured token preservation"
+    },
+    "long_ctx_retrieval": {
+      "name": "Long-Context Archival Co-Reference",
+      "bucket": "heldout",
+      "file": "long_ctx_retrieval.txt",
+      "source": "hf:ccdv/arxiv-summarization(document/test)",
+      "chars": 64000,
+      "utf8_bytes": 64000,
+      "est_tokens": 21333,
+      "unique_line_ratio": 0.8095,
+      "sha256": "5906de8dc63759d655a3b3b8177bfbad3f5af5e203a199657592c2bdc1fb0e00",
+      "bias_signal": "Exposes RoPE/iSWA + weight quantization compounding on sparse facts"
+    },
+    "multilingual_cjk_eu": {
+      "name": "Multilingual Ops (JA/KO/DE/ES/RU)",
+      "bucket": "heldout",
+      "file": "multilingual_cjk_eu.txt",
+      "source": "hf:wikimedia/wikipedia(ja,ko,de,es,ru)",
+      "chars": 47581,
+      "utf8_bytes": 83902,
+      "est_tokens": 27967,
+      "unique_line_ratio": 0.9498,
+      "sha256": "16c88d5c9b71c37780dd760349a43c1cf546d9f4f1ee81d8e9435190b4cbd455",
+      "bias_signal": "Detects tail-vocabulary bit starvation in non-English scripts"
+    },
+    "adversarial_minified_logs": {
+      "name": "Minified XML/JSON, Stack Traces & Hex",
+      "bucket": "heldout",
+      "file": "adversarial_minified_logs.txt",
+      "source": "real_2026_unseen:minified_json_svg_cdp_git_diffs",
+      "chars": 50730,
+      "utf8_bytes": 50738,
+      "est_tokens": 16912,
+      "unique_line_ratio": 1.0,
+      "sha256": "692cbf543a3cdeef12a127d038d625c4142a0c41f0dcf70d160c9726b9a52e7e",
+      "bias_signal": "Stress-tests rare-token & non-prose distribution fidelity under aggressive quantization"
+    }
+  }
+}

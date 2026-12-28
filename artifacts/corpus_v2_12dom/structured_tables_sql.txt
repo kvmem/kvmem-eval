@@ -1,0 +1,399 @@
+-- Domain: artificial intelligence | Complexity: basic SQL
+CREATE TABLE creative_ai (application_id INT, name TEXT, region TEXT, explainability_score FLOAT); INSERT INTO creative_ai (application_id, name, region, explainability_score) VALUES (1, 'ApplicationX', 'Europe', 0.87), (2, 'ApplicationY', 'North America', 0.91), (3, 'ApplicationZ', 'Europe', 0.84), (4, 'ApplicationAA', 'North America', 0.93), (5, 'ApplicationAB', 'Europe', 0.89);
+-- Question: What is the average explainability score of creative AI applications in 'Europe' and 'North America' in the 'creative_ai' table?
+SELECT AVG(explainability_score) FROM creative_ai WHERE region IN ('Europe', 'North America');
+-- Note: This SQL query calculates the average explainability score of creative AI applications in 'Europe' and 'North America' in the 'creative_ai' table by using the AVG() function on the 'explainability_score' column, and the WHERE clause to filter records based on the 'region' column.
+
+-- Domain: rural development | Complexity: basic SQL
+CREATE TABLE rural_infrastructure (id INT, project_name TEXT, sector TEXT, country TEXT, completion_date DATE); INSERT INTO rural_infrastructure (id, project_name, sector, country, completion_date) VALUES (1, 'Water Supply Expansion', 'Infrastructure', 'Indonesia', '2008-05-15'), (2, 'Rural Electrification', 'Infrastructure', 'Indonesia', '2012-08-28'), (3, 'Transportation Improvement', 'Infrastructure', 'Indonesia', '2009-12-31');
+-- Question: Delete all records of rural infrastructure projects in Indonesia that have a completion date before 2010.
+DELETE FROM rural_infrastructure WHERE country = 'Indonesia' AND completion_date < '2010-01-01';
+-- Note: This SQL query deletes all records of rural infrastructure projects in Indonesia that have a completion date before 2010. It does this by filtering the rural_infrastructure table for records where the country is Indonesia and the completion date is before January 1, 2010. It then deletes these records from the table.
+
+-- Domain: aerospace | Complexity: aggregation
+CREATE TABLE Accidents (id INT, launch_provider VARCHAR(255), year INT, description TEXT); INSERT INTO Accidents (id, launch_provider, year, description) VALUES (1, 'SpaceX', 2015, 'Falcon 9 explosion'), (2, 'Blue Origin', 2011, 'Propulsion system failure'), (3, 'SpaceX', 2016, 'Falcon 9 explosion');
+-- Question: How many accidents have been recorded for SpaceX and Blue Origin rocket launches?
+SELECT launch_provider, COUNT(*) FROM Accidents GROUP BY launch_provider;
+-- Note: This query groups the Accidents table by the launch_provider column and counts the number of rows in each group.
+
+-- Domain: aquaculture | Complexity: basic SQL
+CREATE TABLE sales (id INT, location VARCHAR(20), quantity INT, price DECIMAL(5,2)); INSERT INTO sales (id, location, quantity, price) VALUES (1, 'Northeast', 50, 12.99), (2, 'Midwest', 75, 19.99), (3, 'West', 120, 14.49);
+-- Question: What is the maximum quantity of seafood sold in a single transaction?
+SELECT MAX(quantity) FROM sales;
+-- Note: Find the maximum quantity of seafood sold in a single transaction by using the MAX function on the quantity column.
+
+-- Domain: entertainment industry | Complexity: basic SQL
+CREATE TABLE Movies_Release_Year (id INT, title VARCHAR(100), release_year INT, budget DECIMAL(10,2)); INSERT INTO Movies_Release_Year (id, title, release_year, budget) VALUES (1, 'The Matrix', 1999, 63000000.00), (2, 'Titanic', 1997, 200000000.00), (3, 'The Lord of the Rings: The Fellowship of the Ring', 2001, 93000000.00);
+-- Question: What is the total budget for movies released before 2010?
+SELECT SUM(budget) FROM Movies_Release_Year WHERE release_year < 2010;
+-- Note: This query calculates the total budget for movies that were released before 2010.
+
+-- Domain: legal services | Complexity: basic SQL
+CREATE TABLE attorneys (attorney_id INT, attorney_name VARCHAR(50), attorney_email VARCHAR(50), attorney_phone VARCHAR(15));
+-- Question: Add a new attorney named 'Oliver Martinez' with email 'oliver.martinez@lawfirm.com' and phone '555-555-5678' to the 'attorneys' table
+INSERT INTO attorneys (attorney_name, attorney_email, attorney_phone) VALUES ('Oliver Martinez', 'oliver.martinez@lawfirm.com', '555-555-5678');
+-- Note: This query inserts a new record into the 'attorneys' table with the specified data for the new attorney.
+
+-- Domain: chemicals | Complexity: aggregation
+CREATE TABLE co2_emissions (id INT PRIMARY KEY, plant_name VARCHAR(255), chemical_name VARCHAR(255), co2_emission_per_ton_produced DECIMAL(5,2)); INSERT INTO co2_emissions (id, plant_name, chemical_name, co2_emission_per_ton_produced) VALUES (1, 'Plant A', 'Nitric Acid', 2.3); INSERT INTO co2_emissions (id, plant_name, chemical_name, co2_emission_per_ton_produced) VALUES (2, 'Plant B', 'Acetic Acid', 1.8);
+-- Question: Identify the top 2 plants with the highest CO2 emissions per ton produced.
+SELECT plant_name, SUM(co2_emission_per_ton_produced) AS total_co2_emission FROM co2_emissions GROUP BY plant_name ORDER BY total_co2_emission DESC LIMIT 2;
+-- Note: This query calculates the total CO2 emissions for each plant by summing the co2_emission_per_ton_produced column and orders the results in descending order. It then returns the top 2 rows using the LIMIT clause.
+
+-- Domain: climate change | Complexity: basic SQL
+CREATE TABLE climate_communication (project_id INT, project_name VARCHAR(255), location VARCHAR(255), start_date DATE, end_date DATE, total_cost DECIMAL(10,2));
+-- Question: What is the total cost of all climate communication projects that ended after 2010 in 'Antarctica'?
+SELECT SUM(total_cost) FROM climate_communication WHERE location = 'Antarctica' AND end_date >= '2010-12-31';
+-- Note: This SQL query sums the 'total_cost' column in the 'climate_communication' table for records with location 'Antarctica' and end_date greater than or equal to '2010-12-31' by using the SUM() function and WHERE clause.
+
+-- Domain: marine biology | Complexity: basic SQL
+CREATE TABLE marine_species (name TEXT, conservation_status TEXT);
+-- Question: List all marine species with their conservation status.
+SELECT name, conservation_status FROM marine_species;
+-- Note: This query retrieves the name and conservation status of all marine species in the 'marine_species' table.
+
+-- Domain: marine biology | Complexity: basic SQL
+CREATE TABLE researchers (id INT, name VARCHAR(255), organization VARCHAR(255), publications INT); INSERT INTO researchers (id, name, organization, publications) VALUES (1, 'Alice Johnson', 'NOAA', 25); INSERT INTO researchers (id, name, organization, publications) VALUES (2, 'Bob Smith', 'University of Miami', 30); INSERT INTO researchers (id, name, organization, publications) VALUES (3, 'Charlie Brown', 'National Geographic', 50);
+-- Question: What is the average number of publications per researcher for researchers working at the 'National Geographic' organization?
+SELECT organization, AVG(publications) as avg_publications FROM researchers WHERE organization = 'National Geographic';
+-- Note: Find the average number of publications per researcher for researchers working at the 'National Geographic' organization by using the AVG function and filtering by the organization.
+
+-- Domain: blockchain | Complexity: basic SQL
+CREATE TABLE dapp_ranking (dapp_id INT, dapp_name VARCHAR(50), dapp_category VARCHAR(30), dapp_rating DECIMAL(3,2), dapp_downloads INT, dapp_region VARCHAR(30)); INSERT INTO dapp_ranking (dapp_id, dapp_name, dapp_category, dapp_rating, dapp_downloads, dapp_region) VALUES (1, 'AsiaPacificDapp', 'Social', 4.3, 2000000, 'Asia-Pacific');
+-- Question: How many decentralized applications have been downloaded from the 'Asia-Pacific' region?
+SELECT SUM(dapp_downloads) FROM dapp_ranking WHERE dapp_region = 'Asia-Pacific';
+-- Note: The SQL query calculates the total number of downloads for all decentralized applications from the 'Asia-Pacific' region by summing the 'dapp_downloads' values for all records with the 'dapp_region' value of 'Asia-Pacific'.
+
+-- Domain: forestry | Complexity: basic SQL
+CREATE TABLE forests (id INT, name VARCHAR(255), hectares FLOAT, country VARCHAR(255)); INSERT INTO forests (id, name, hectares, country) VALUES (1, 'Amazon Rainforest', 5500000.0, 'Brazil'), (2, 'Daintree Rainforest', 120000.0, 'Australia'), (3, 'Yellowstone', 894000.0, 'USA'), (4, 'Banff National Park', 664000.0, 'Canada');
+-- Question: Identify forests in Canada or the United States with an area larger than 1 million hectares?
+SELECT forests.name FROM forests WHERE (forests.country = 'Canada' OR forests.country = 'USA') AND forests.hectares > 1000000;
+-- Note: The SQL query filters forests by country and area larger than 1 million hectares.
+
+-- Domain: public safety | Complexity: basic SQL
+CREATE TABLE emergency_calls (id INT, city VARCHAR(20), response_time INT);
+-- Question: What is the maximum response time for emergency calls in the city of Los Angeles?
+SELECT MAX(response_time) FROM emergency_calls WHERE city = 'Los Angeles';
+-- Note: This SQL query calculates the maximum response time for emergency calls in the city of Los Angeles by using the MAX function on the response_time column and filtering for rows where the city is Los Angeles.
+
+-- Domain: public safety | Complexity: single join
+CREATE TABLE patrols (id INT, district_id INT, date DATE, type TEXT); INSERT INTO patrols (id, district_id, date, type) VALUES (1, 1, '2021-01-01', 'Patrol'), (2, 1, '2021-01-02', 'Community'), (3, 2, '2021-01-01', 'Patrol'), (4, 2, '2021-01-03', 'Community'), (5, 3, '2021-01-04', 'Patrol'), (6, 3, '2021-01-05', 'Community');
+-- Question: What is the total number of police patrols and community engagement events in each district in January 2021?
+SELECT d.name, SUM(IF(p.type = 'Patrol', 1, 0)) as num_patrols, SUM(IF(p.type = 'Community', 1, 0)) as num_community FROM districts d JOIN patrols p ON d.id = p.district_id WHERE p.date >= '2021-01-01' AND p.date < '2021-02-01' GROUP BY d.id;
+-- Note: This SQL query calculates the total number of police patrols and community engagement events for each district in January 2021 by joining the districts table with the patrols table, filtering by date, and using the IF and SUM aggregation functions.
+
+-- Domain: defense industry | Complexity: basic SQL
+CREATE TABLE contracts (id INT, category VARCHAR(255), value DECIMAL(10,2));INSERT INTO contracts (id, category, value) VALUES (1, 'Aircraft', 5000000.00), (2, 'Missiles', 2000000.00), (3, 'Shipbuilding', 8000000.00), (4, 'Cybersecurity', 3000000.00), (5, 'Aircraft', 6000000.00), (6, 'Shipbuilding', 9000000.00);
+-- Question: What is the average cybersecurity contract value?
+SELECT AVG(value) as avg_value FROM contracts WHERE category = 'Cybersecurity';
+-- Note: The SQL query calculates the average contract value for the 'Cybersecurity' category. It uses the WHERE clause to filter records where the 'category' column is equal to 'Cybersecurity', and the AVG function to find the average 'value' for those records.
+
+-- Domain: defense operations | Complexity: basic SQL
+CREATE TABLE arms_imports (id INT PRIMARY KEY, country VARCHAR(100), year INT, quantity INT); INSERT INTO arms_imports (id, country, year, quantity) VALUES (1, 'China', 1999, 5000);
+-- Question: Delete arms_imports table records where year is before 2000
+DELETE FROM arms_imports WHERE year < 2000;
+-- Note: * This query deletes all records from the arms_imports table where the year is before 2000.
+
+-- Domain: defense operations | Complexity: basic SQL
+CREATE TABLE Peacekeeping_Operations (id INT, country VARCHAR(50), military_personnel INT); INSERT INTO Peacekeeping_Operations (id, country, military_personnel) VALUES (1, 'United States', 500), (2, 'United Kingdom', 300), (3, 'Canada', 250);
+-- Question: What is the average number of military personnel per country involved in peacekeeping operations?
+SELECT AVG(military_personnel) FROM Peacekeeping_Operations;
+-- Note: This query calculates the average number of military personnel involved in peacekeeping operations. It does this by using the AVG function on the 'military_personnel' column, which adds up all the values and divides by the count of non-null values.
+
+-- Domain: financial services | Complexity: window functions
+CREATE TABLE daily_investments (client_id INT, date DATE, investment FLOAT); INSERT INTO daily_investments (client_id, date, investment) VALUES (1, '2022-01-01', 1000.00), (1, '2022-01-02', 2000.00), (2, '2022-01-01', 3000.00), (2, '2022-01-02', 4000.00);
+-- Question: What is the maximum daily investment for each client?
+SELECT client_id, MAX(investment) OVER (PARTITION BY client_id ORDER BY client_id) as max_daily_investment FROM daily_investments;
+-- Note: The SQL query calculates the maximum daily investment for each client using the MAX window function, which accesses the maximum of the investment column for each client. It orders the result set by client_id.
+
+-- Domain: ocean shipping | Complexity: single join
+CREATE TABLE PORTS (ID INT, PortName VARCHAR(30)); CREATE TABLE CARGO_HANDLING (ID INT, PortID INT, CargoType VARCHAR(10), Weight INT); INSERT INTO PORTS (ID, PortName) VALUES (1, 'PortA'), (2, 'PortB'), (3, 'PortC'); INSERT INTO CARGO_HANDLING (ID, PortID, CargoType, Weight) VALUES (1, 1, 'Fruit', 100), (2, 1, 'Fruit', 200), (3, 2, 'Fruit', 300);
+-- Question: List the ports with their total cargo weight for 'Fruit' type from the 'CARGO_HANDLING' table.
+SELECT P.PortName, SUM(CH.Weight) FROM PORTS P JOIN CARGO_HANDLING CH ON P.ID = CH.PortID WHERE CH.CargoType = 'Fruit' GROUP BY P.PortName;
+-- Note: This query lists ports with their total cargo weight for 'Fruit' type by joining 'PORTS' and 'CARGO_HANDLING' tables on 'ID' and filtering 'CargoType' as 'Fruit'. Then it sums the 'Weight' column grouped by 'PortName'.
+
+-- Domain: ocean shipping | Complexity: aggregation
+CREATE TABLE container_ships (ship_id INT, ship_name VARCHAR(255), ship_builder VARCHAR(255), year INT, container_type VARCHAR(255), fuel_consumption INT);INSERT INTO container_ships (ship_id, ship_name, ship_builder, year, container_type, fuel_consumption) VALUES (1, 'Ever Golden', 'Imabari Shipbuilding', 2016, 'dry', 230), (2, 'HMM Oslo', 'Hyundai Heavy Industries', 2016, 'refrigerated', 250);
+-- Question: What is the minimum fuel consumption of container ships built in 2016, grouped by container type?
+SELECT container_type, MIN(fuel_consumption) FROM container_ships WHERE year = 2016 GROUP BY container_type;
+-- Note: This SQL query calculates the minimum fuel consumption of container ships built in 2016, grouped by container type by filtering the data for ships built in 2016, grouping by container type and finding the minimum fuel consumption for each container type.
+
+-- Domain: rural health | Complexity: aggregation
+CREATE TABLE asthma (id INTEGER, county VARCHAR(255), state VARCHAR(255), age INTEGER, prevalence FLOAT);
+-- Question: Which rural areas have the highest prevalence of asthma in children?
+SELECT county, state, AVG(prevalence) AS avg_prevalence FROM asthma WHERE age < 18 AND county LIKE '%rural%' GROUP BY county, state ORDER BY avg_prevalence DESC LIMIT 10;
+-- Note: This query calculates the average asthma prevalence in children for each rural county and orders the results by prevalence in descending order, returning the top 10 rural counties with the highest prevalence.
+
+-- Domain: social impact investing | Complexity: aggregation
+CREATE TABLE investments (id INT, sector VARCHAR(20), amount DECIMAL(10,2), region VARCHAR(30)); INSERT INTO investments (id, sector, amount, region) VALUES (1, 'Education', 5000.00, 'North America'), (2, 'Healthcare', 7000.00, 'Europe'), (3, 'Education', 6000.00, 'Asia'), (4, 'Healthcare', 8000.00, 'North America'), (5, 'Healthcare', 9000.00, 'Europe');
+-- Question: What is the sum of investments in healthcare for each region?
+SELECT i.region, SUM(i.amount) FROM investments i WHERE i.sector = 'Healthcare' GROUP BY i.region;
+-- Note: This query calculates the sum of investments in the healthcare sector for each region by filtering the investments table for the healthcare sector and grouping the results by region.
+
+-- Domain: defense security | Complexity: aggregation
+CREATE TABLE intelligence_operations (id INT PRIMARY KEY, operation_name VARCHAR(255), operation_date DATE, primary_objective VARCHAR(255), personnel_count INT);
+-- Question: Identify the intelligence operations that have been conducted in the last 5 years, their primary objectives, and the number of personnel involved in each operation.
+SELECT primary_objective, COUNT(*) as num_personnel FROM intelligence_operations WHERE operation_date >= DATEADD(year, -5, GETDATE()) GROUP BY primary_objective;
+-- Note: The SQL query filters intelligence operations within the past 5 years using the WHERE clause and the GETDATE() function, then groups the results by primary_objective and counts the number of records for each objective.
+
+-- Domain: nonprofit operations | Complexity: basic SQL
+CREATE TABLE Donors (id INT, name TEXT, region TEXT); INSERT INTO Donors (id, name, region) VALUES (1, 'Carol', 'South West'), (2, 'Dave', 'South East'), (3, 'Eva', 'South West');
+-- Question: How many donors are there in the 'South West' region?
+SELECT COUNT(*) FROM Donors WHERE region = 'South West';
+-- Note: The SQL query counts the number of rows in the 'Donors' table where the 'region' is 'South West'.
+
+-- Domain: nonprofit operations | Complexity: multiple_joins
+CREATE TABLE Programs (ProgramID INT, ProgramName VARCHAR(255)); INSERT INTO Programs (ProgramID, ProgramName) VALUES (1, 'Education'), (2, 'Health'), (3, 'Environment'); CREATE TABLE DonorsPrograms (DonorID INT, ProgramID INT); INSERT INTO DonorsPrograms (DonorID, ProgramID) VALUES (1, 1), (2, 1), (3, 2), (4, 2), (5, 3), (6, 1); CREATE TABLE Donations (DonationID INT, DonorID INT, DonationAmount DECIMAL(10, 2)); INSERT INTO Donations (DonationID, DonorID, DonationAmount) VALUES (1, 1, 100), (2, 1, 200), (3, 2, 50), (4, 3, 75), (5, 4, 300), (6, 6, 50);
+-- Question: What is the total amount donated to each program?
+SELECT Programs.ProgramName, SUM(Donations.DonationAmount) AS TotalDonatedAmount FROM Programs INNER JOIN DonorsPrograms ON Programs.ProgramID = DonorsPrograms.ProgramID INNER JOIN Donations ON DonorsPrograms.DonorID = Donations.DonorID GROUP BY Programs.ProgramName;
+-- Note: The SQL query joins the 'Programs', 'DonorsPrograms', and 'Donations' tables based on their ProgramID and DonorID. It then calculates the total amount donated to each program and groups them by ProgramName.
+
+-- Domain: nonprofit operations | Complexity: aggregation
+CREATE TABLE Donations (DonationID int, DonationAmount decimal(10,2), DonationDate date); INSERT INTO Donations VALUES (1, 50, '2022-01-01'), (2, 100, '2022-02-01'), (3, 75, '2022-03-01'), (4, 125, '2022-04-01'), (5, 200, '2022-05-01');
+-- Question: What was the average donation amount for each quarter in 2022?
+SELECT DATE_FORMAT(DonationDate, '%Y-%m') as Quarter, AVG(DonationAmount) as AvgDonation FROM Donations GROUP BY Quarter ORDER BY Quarter;
+-- Note: This query calculates the average donation amount for each quarter in 2022. It uses the DATE_FORMAT function to extract the year and month from the DonationDate column, then groups the data by Quarter and calculates the average of the DonationAmount column within each group.
+
+-- Domain: education | Complexity: subqueries
+CREATE TABLE school_districts (district_id INT, district_name TEXT, average_mental_health_score DECIMAL(5,2)); CREATE TABLE students (student_id INT, district_id INT, mental_health_score INT);
+-- Question: Insert a new student with a unique student_id, district_id, and mental_health_score, and update the district's average mental health score accordingly.
+INSERT INTO students (student_id, district_id, mental_health_score) VALUES (12345, 6789, 75); UPDATE school_districts sd SET sd.average_mental_health_score = (SELECT AVG(s.mental_health_score) FROM students s WHERE s.district_id = sd.district_id) WHERE sd.district_id = 6789;
+-- Note: First, we insert a new student record with a unique student_id, district_id, and mental_health_score. Then, we update the average_mental_health_score for the corresponding district by calculating the average mental_health_score for all students in that district.
+
+-- Domain: education | Complexity: subqueries
+CREATE TABLE Courses (CourseID INT, Name VARCHAR(50), OpenPedagogy BOOLEAN); INSERT INTO Courses (CourseID, Name, OpenPedagogy) VALUES (5, 'English Literature', FALSE); INSERT INTO Courses (CourseID, Name, OpenPedagogy) VALUES (6, 'History', FALSE); INSERT INTO Students (StudentID, Name, MentalHealthScore, GradeLevel) VALUES (8, 'Quinn Purple', 75, 11);
+-- Question: Which are the courses that are not taken by any students in grade 12 and do not use open pedagogy?
+SELECT Name FROM Courses WHERE NOT EXISTS (SELECT 1 FROM Students WHERE GradeLevel = 12 AND Courses.CourseID = Students.StudentID) AND OpenPedagogy = FALSE;
+-- Note: This query returns the names of courses that are not taken by any students in grade 12 and do not use open pedagogy. It uses the NOT EXISTS operator to check if there are no records in the Students table that meet the specified conditions and the AND operator to combine the conditions in the WHERE clause.
+
+-- Domain: human resources | Complexity: aggregation
+CREATE TABLE Employees (EmployeeID INT, Gender VARCHAR(10), Department VARCHAR(20), Salary FLOAT, HireDate DATE); INSERT INTO Employees (EmployeeID, Gender, Department, Salary, HireDate) VALUES (1, 'Male', 'IT', 70000, '2022-01-01'), (2, 'Female', 'IT', 65000, '2022-01-01'), (3, 'Male', 'HR', 60000, '2022-01-01'), (4, 'Female', 'Marketing', 80000, '2022-01-01');
+-- Question: What is the average salary for each department in 2022?
+SELECT Department, AVG(Salary) FROM Employees WHERE YEAR(HireDate) = 2022 GROUP BY Department;
+-- Note: The SQL query calculates the average salary for each department in 2022 by filtering the Employees table based on the HireDate in the year 2022, and then grouping the results by Department and calculating the average salary using the AVG function.
+
+-- Domain: energy | Complexity: basic SQL
+CREATE TABLE wind_farms (id INT, name TEXT, country TEXT, installation_year INT);
+-- Question: How many wind farms were installed in Canada between 2015 and 2018?
+SELECT COUNT(*) FROM wind_farms WHERE country = 'Canada' AND installation_year BETWEEN 2015 AND 2018;
+-- Note: The SQL query counts the number of wind farms installed in Canada between 2015 and 2018. It does this by selecting the count of all rows with 'country' equal to 'Canada' and 'installation_year' between 2015 and 2018.
+
+-- Domain: energy | Complexity: basic SQL
+CREATE TABLE renewable_project (id INT, name VARCHAR(50), country VARCHAR(20), budget FLOAT); INSERT INTO renewable_project (id, name, country, budget) VALUES (1, 'Project 1', 'India', 150.0), (2, 'Project 2', 'India', 75.5), (3, 'Project 3', 'India', 120.0);
+-- Question: List renewable energy projects in India with a budget between $50 million and $200 million.
+SELECT name FROM renewable_project WHERE country = 'India' AND budget BETWEEN 50.0 AND 200.0;
+-- Note: This query lists renewable energy projects in India with a budget between $50 million and $200 million by selecting the names of projects in the renewable_project table where the country is India and the budget is between $50 million and $200 million.
+
+-- Domain: energy | Complexity: aggregation
+CREATE TABLE carbon_prices (id INT, market VARCHAR(50), date DATE, price FLOAT); INSERT INTO carbon_prices (id, market, date, price) VALUES (1, 'EU ETS', '2022-01-01', 25.0), (2, 'EU ETS', '2022-02-01', 27.0), (3, 'EU ETS', '2022-03-01', 30.0);
+-- Question: What is the average carbon price in USD per metric ton, for the last 6 months, in the EU ETS market?
+SELECT AVG(price) FROM carbon_prices WHERE market = 'EU ETS' AND date >= DATE_SUB(CURRENT_DATE, INTERVAL 6 MONTH) GROUP BY market;
+-- Note: The SQL query calculates the average carbon price (AVG(price)) in the EU ETS (market) market for the last 6 months (WHERE market = 'EU ETS' AND date >= DATE_SUB(CURRENT_DATE, INTERVAL 6 MONTH)) by filtering the records with the WHERE clause and grouping them by the market (GROUP BY market) with the GROUP BY clause.
+
+-- Domain: energy | Complexity: basic SQL
+CREATE TABLE energy_efficiency (id INT PRIMARY KEY, building_type VARCHAR(255), energy_rating FLOAT, location VARCHAR(255)); INSERT INTO energy_efficiency (id, building_type, energy_rating, location) VALUES (1, 'Residential', 80.0, 'California'); INSERT INTO energy_efficiency (id, building_type, energy_rating, location) VALUES (2, 'Commercial', 70.0, 'Texas');
+-- Question: What is the average energy rating for commercial buildings in Texas?
+SELECT building_type, AVG(energy_rating) FROM energy_efficiency WHERE building_type = 'Commercial' AND location = 'Texas';
+-- Note: This query calculates the average energy rating (a score representing energy efficiency) for commercial buildings in Texas.
+
+-- Domain: oil and gas | Complexity: basic SQL
+CREATE TABLE oil_rig (id INT, company VARCHAR(255), location VARCHAR(255), status VARCHAR(255));
+-- Question: Delete all records in the 'oil_rig' table where the 'company' is 'XYZ Inc.'
+DELETE FROM oil_rig WHERE company = 'XYZ Inc.';
+-- Note: This SQL query deletes all records in the 'oil_rig' table where the 'company' is 'XYZ Inc.'
+
+-- Domain: sports | Complexity: aggregation
+CREATE TABLE world_cup (player VARCHAR(255), match_id INT, running_speed FLOAT); INSERT INTO world_cup (player, match_id, running_speed) VALUES ('Messi', 1, 25), ('Messi', 2, 26), ('Ronaldo', 1, 24), ('Ronaldo', 2, 27);
+-- Question: What is the average running speed for each player in the 2020 World Cup?
+SELECT player, AVG(running_speed) FROM world_cup GROUP BY player;
+-- Note: Join the world_cup and teams tables, group by player, and calculate the average running speed for each player in the 2020 World Cup.
+
+-- Domain: sports | Complexity: subqueries
+CREATE TABLE season_stats (season_id INT, player_id INT, assists INT);
+-- Question: What is the maximum number of assists provided in a single season by players from European countries?
+SELECT MAX(assists) FROM season_stats WHERE country IN (SELECT country FROM players WHERE players.country = season_stats.country AND country LIKE 'Europe%');
+-- Note: This query calculates the maximum number of assists provided in a single season by players from European countries. It uses a subquery to get the countries from the players table where the country starts with 'Europe'. Then, it joins the season_stats table with the players table to filter the results to only European countries. Lastly, it calculates the maximum number of assists using the MAX function.
+
+-- Domain: sports | Complexity: basic SQL
+CREATE TABLE players (id INT, name TEXT, country TEXT, points INT);
+-- Question: What is the total number of points scored by players from Brazil in the NBA?
+SELECT SUM(points) FROM players WHERE country = 'Brazil';
+-- Note: This query calculates the total number of points scored by players from Brazil in the NBA. It does this by summing the points column, but only for rows where the country column is 'Brazil'.
+
+-- Domain: humanitarian aid | Complexity: aggregation
+CREATE TABLE medical_supplies (supply_id INT, organization_id INT, location VARCHAR(255), supply_type VARCHAR(255), supply_cost DECIMAL(10,2), distribution_date DATE); INSERT INTO medical_supplies VALUES (1, 1, 'Country A', 'Medicine', 5000, '2020-01-01'); INSERT INTO medical_supplies VALUES (2, 1, 'Country A', 'Medical Equipment', 7000, '2021-01-01'); INSERT INTO medical_supplies VALUES (3, 2, 'Country B', 'Vaccines', 10000, '2021-01-01'); INSERT INTO medical_supplies VALUES (4, 2, 'Country B', 'First Aid Kits', 8000, '2020-01-01');
+-- Question: What is the number of medical supplies distributed by each organization, in East Africa, for the last 3 years, and the total cost of the supplies?
+SELECT organization_id, location as region, COUNT(*) as number_of_supplies, SUM(supply_cost) as total_supply_cost FROM medical_supplies WHERE location = 'East Africa' AND distribution_date >= DATE_SUB(CURRENT_DATE, INTERVAL 3 YEAR) GROUP BY organization_id, location;
+-- Note: This query first groups the data by organization_id and location, calculates the number of medical supplies and total cost of the supplies for each organization. It then filters the data for East Africa region and distributions made in the last 3 years.
+
+-- Domain: humanitarian aid | Complexity: aggregation
+CREATE TABLE ngos (id INT, country VARCHAR(255), name VARCHAR(255), project_count INT); INSERT INTO ngos (id, country, name, project_count) VALUES (1, 'Yemen', 'NGO 1', 3), (2, 'Yemen', 'NGO 2', 4);
+-- Question: What is the total number of NGOs operating in Yemen and how many projects do they have?
+SELECT country, SUM(project_count) FROM ngos GROUP BY country;
+-- Note: This query groups rows by country and then sums the project_count column for each group.
+
+-- Domain: ethical fashion | Complexity: single join
+CREATE TABLE certifications (certification_id INT, brand_id INT, certification_name VARCHAR(255)); INSERT INTO certifications (certification_id, brand_id, certification_name) VALUES (1, 1, 'Fair trade'), (2, 1, 'GOTS'), (3, 2, 'Fair trade'), (4, 2, 'B Corp');
+-- Question: How many fair trade certified products does each brand have, ordered from the most to least?
+SELECT brand_name, COUNT(*) as fair_trade_products FROM certifications JOIN brands ON certifications.brand_id = brands.brand_id WHERE certification_name = 'Fair trade' GROUP BY brand_name ORDER BY fair_trade_products DESC;
+-- Note: The SQL query calculates how many fair trade certified products each brand has, ordered from the most to least. It does this by joining the 'certifications' and 'brands' table on the brand_id column. Then, it filters the records where the certification_name is 'Fair trade'. Finally, it groups the records by brand_name and calculates the count of fair trade certified products. Then, it sorts the results by the fair_trade_products column in descending order.
+
+-- Domain: fashion retail | Complexity: basic SQL
+CREATE TABLE Sales (id INT, item_name VARCHAR(50), material VARCHAR(50), revenue INT); INSERT INTO Sales (id, item_name, material, revenue) VALUES (1, 'Shirt', 'Organic Cotton', 25), (2, 'Pants', 'Hemp', 30), (3, 'Jacket', 'Recycled Polyester', 50), (4, 'Shirt', 'Tencel', 20), (5, 'Skirt', 'Bamboo', 35);
+-- Question: What is the total revenue generated by sales of eco-friendly materials?
+SELECT SUM(revenue) FROM Sales WHERE material IN ('Organic Cotton', 'Hemp', 'Recycled Polyester', 'Tencel', 'Bamboo');
+-- Note: The SQL query calculates the total revenue generated by sales of eco-friendly materials, including Organic Cotton, Hemp, Recycled Polyester, Tencel, and Bamboo.
+
+-- Domain: finance | Complexity: basic SQL
+CREATE TABLE shariah_compliant_institutions (name VARCHAR(255), total_transactions INT); INSERT INTO shariah_compliant_institutions (name, total_transactions) VALUES ('Institution A', 3000), ('Institution B', 5000);
+-- Question: What are the names and total transactions of all Shariah-compliant financial institutions from the finance database?
+SELECT name, SUM(total_transactions) FROM shariah_compliant_institutions;
+-- Note: This query calculates the total transactions for each Shariah-compliant financial institution by summing the total_transactions column. The result is then displayed alongside the name of the institution.
+
+-- Domain: biotechnology | Complexity: basic SQL
+CREATE TABLE genetic_research (id INT, study_name VARCHAR(100), location VARCHAR(100), start_date DATE, end_date DATE);
+-- Question: How many genetic research studies were conducted in the United Kingdom in 2019?
+SELECT COUNT(*) FROM genetic_research WHERE location = 'United Kingdom' AND start_date <= '2019-12-31' AND end_date >= '2019-01-01';
+-- Note: This SQL query counts the number of genetic research studies conducted in the United Kingdom in 2019 by selecting rows from the 'genetic_research' table with the specified conditions and counting the number of rows.
+
+-- Domain: higher education | Complexity: subqueries
+CREATE TABLE faculty (id INT, name VARCHAR(50), department VARCHAR(50), gender VARCHAR(10)); INSERT INTO faculty (id, name, department, gender) VALUES (1, 'Alice', 'Physics', 'Female'); INSERT INTO faculty (id, name, department, gender) VALUES (2, 'Bob', 'Physics', 'Male'); CREATE TABLE research_grants (id INT, faculty_id INT, amount DECIMAL(10,2)); INSERT INTO research_grants (id, faculty_id, amount) VALUES (1, 2, 10000.00);
+-- Question: What is the number of female faculty members in the Physics department who have not been awarded any research grants?
+SELECT COUNT(*) FROM faculty f1 WHERE f1.department = 'Physics' AND f1.gender = 'Female' AND NOT EXISTS (SELECT 1 FROM research_grants rg WHERE rg.faculty_id = f1.id);
+-- Note: This SQL query counts the number of female faculty members in the Physics department who have not been awarded any research grants. It uses a subquery to check if there are any research grants awarded to each female faculty member in the Physics department. If there are no research grants awarded to a female faculty member, she is included in the count.
+
+-- Domain: hospitality | Complexity: single join
+CREATE TABLE Hotels (HotelID INT, HotelName VARCHAR(50)); INSERT INTO Hotels (HotelID, HotelName) VALUES (1, 'HotelA'), (2, 'HotelB'), (3, 'HotelC'); CREATE TABLE Bookings (BookingID INT, HotelID INT, Guests INT, Revenue DECIMAL(10,2)); INSERT INTO Bookings (BookingID, HotelID, Guests, Revenue) VALUES (1, 1, 2, 150.00), (2, 1, 4, 300.00), (3, 2, 3, 225.00), (4, 2, 1, 75.00), (5, 3, 5, 450.00), (6, 3, 2, 100.00);
+-- Question: What was the average revenue per guest for each hotel in Q2 2022?
+SELECT H.HotelName, AVG(B.Revenue/B.Guests) as AvgRevenuePerGuest FROM Hotels H INNER JOIN Bookings B ON H.HotelID = B.HotelID WHERE MONTH(B.BookingDate) BETWEEN 5 AND 8 GROUP BY H.HotelName;
+-- Note: The SQL query calculates the average revenue per guest for each hotel in Q2 2022 by joining the Hotels and Bookings tables on HotelID. It then groups the results by HotelName and filters the data based on BookingDate.
+
+-- Domain: arctic research | Complexity: aggregation
+CREATE TABLE arctic_weather (id INT, date DATE, temperature FLOAT, species VARCHAR(50));
+-- Question: What is the maximum temperature recorded in the 'arctic_weather' table for each month in the year 2020, broken down by species ('species' column in the 'arctic_weather' table)?
+SELECT MONTH(date) AS month, species, MAX(temperature) AS max_temp FROM arctic_weather WHERE YEAR(date) = 2020 GROUP BY month, species;
+-- Note: The SQL query groups the data by month and species using the MONTH() and GROUP BY functions, and calculates the maximum temperature for each month and species using the MAX() function.
+
+-- Domain: cultural preservation | Complexity: window functions
+CREATE TABLE HeritageSitesReviews (ID INT, SiteName VARCHAR(100), Category VARCHAR(50), Reviews INT); INSERT INTO HeritageSitesReviews (ID, SiteName, Category, Reviews) VALUES (1, 'Machu Picchu', 'Archaeological', 5000); INSERT INTO HeritageSitesReviews (ID, SiteName, Category, Reviews) VALUES (2, 'Taj Mahal', 'Architectural', 8000);
+-- Question: What is the average number of visitor reviews for heritage sites in each category?
+SELECT Category, AVG(Reviews) OVER (PARTITION BY Category) AS AvgReviews FROM HeritageSitesReviews;
+-- Note: This SQL query calculates the average number of visitor reviews for heritage sites in each category by partitioning the data using the 'Category' column and then calculating the average number of reviews within each partition.
+
+-- Domain: cultural preservation | Complexity: basic SQL
+CREATE TABLE language_preservation (id INT, language VARCHAR(255), initiative VARCHAR(255), country VARCHAR(255)); INSERT INTO language_preservation (id, language, initiative, country) VALUES (1, 'Quechua', 'Quechua Education', 'Peru'), (2, 'Gaelic', 'Gaelic Language Revitalization', 'Scotland'); CREATE VIEW language_preservation_by_initiative AS SELECT initiative, COUNT(*) as initiative_count FROM language_preservation GROUP BY initiative;
+-- Question: What is the distribution of language preservation initiatives by initiative type?
+SELECT initiative, initiative_count FROM language_preservation_by_initiative;
+-- Note: First, the view language_preservation_by_initiative is created, which groups language preservation initiatives by initiative type and calculates the count of initiatives for each initiative type. Then, the query selects all records from the view, showing the distribution of language preservation initiatives by initiative type.
+
+-- Domain: mental health | Complexity: single join
+CREATE TABLE patients (patient_id INT PRIMARY KEY, patient_name TEXT, date_of_birth DATE); CREATE TABLE therapy_sessions (session_id INT PRIMARY KEY, patient_id INT, therapist_id INT, session_date DATE, session_duration TIME);
+-- Question: List all patient_id's from the 'patients' table who have attended therapy sessions in the month of June 2021
+SELECT patients.patient_id FROM patients INNER JOIN therapy_sessions ON patients.patient_id = therapy_sessions.patient_id WHERE MONTH(therapy_sessions.session_date) = 6 AND YEAR(therapy_sessions.session_date) = 2021;
+-- Note: The SQL query performs an INNER JOIN between the 'patients' and 'therapy_sessions' tables on patient_id, then filters session_date for June 2021, returning the patient_id's that match the criteria.
+
+-- Domain: mental health | Complexity: subqueries
+CREATE TABLE therapists (therapist_id INT, name VARCHAR(255), age INT, gender VARCHAR(10)); CREATE TABLE patients (patient_id INT, name VARCHAR(255), age INT, gender VARCHAR(10), condition VARCHAR(255)); CREATE TABLE therapy_sessions (session_id INT, patient_id INT, therapist_id INT, session_date DATE);
+-- Question: List the names and treatment approaches of therapists who have treated more than 50 patients with depression?
+SELECT therapists.name, therapists.treatment_approach FROM therapists JOIN (SELECT therapist_id, COUNT(*) AS patient_count FROM patients WHERE condition = 'depression' GROUP BY therapist_id HAVING patient_count > 50) AS patient_counts ON therapists.therapist_id = patient_counts.therapist_id;
+-- Note: The SQL query lists the names and treatment approaches of therapists who have treated more than 50 patients with depression. It first calculates the number of patients with depression for each therapist using a subquery with the GROUP BY and HAVING clauses. Then, it performs a join between therapists and the subquery to get the names and treatment approaches of therapists who meet the condition.
+
+-- Domain: mental health | Complexity: single join
+CREATE TABLE patients (id INT, country VARCHAR(20)); INSERT INTO patients (id, country) VALUES (1, 'India'), (2, 'USA'); CREATE TABLE treatments (id INT, patient_id INT, treatment VARCHAR(20)); INSERT INTO treatments (id, patient_id, treatment) VALUES (1, 1, 'Group Therapy'), (2, 2, 'Individual Therapy');
+-- Question: What is the number of patients in India who received group therapy?
+SELECT COUNT(*) FROM patients INNER JOIN treatments ON patients.id = treatments.patient_id WHERE treatments.treatment = 'Group Therapy' AND patients.country = 'India';
+-- Note: First, we join the patients and treatments tables on the id and patient_id columns, respectively. Then, we filter the results to only include rows where the treatment is group therapy and the country is India. Lastly, we calculate the number of rows in this filtered dataset.
+
+-- Domain: civil engineering | Complexity: basic SQL
+CREATE TABLE Infrastructure (id INT, name VARCHAR(255), type VARCHAR(255), location VARCHAR(255), is_public_works BOOLEAN, resilience_score INT); INSERT INTO Infrastructure (id, name, type, location, is_public_works, resilience_score) VALUES (1, 'Road A', 'Road', 'California', TRUE, 85); INSERT INTO Infrastructure (id, name, type, location, is_public_works, resilience_score) VALUES (2, 'Bridge B', 'Bridge', 'California', FALSE, 70);
+-- Question: Show the number of public works projects in California and their average resilience score
+SELECT COUNT(*) as num_projects, AVG(resilience_score) as avg_resilience FROM Infrastructure WHERE location = 'California' AND is_public_works = TRUE;
+-- Note: This SQL query retrieves the number of public works projects in California (num_projects) and their average resilience score (avg_resilience) by filtering the Infrastructure table based on the location and is_public_works columns, and then computing the average resilience_score and count of projects.
+
+-- Domain: civil engineering | Complexity: window functions
+CREATE TABLE public_works (id INT, name VARCHAR(50), location VARCHAR(50), start_date DATE, completion_date DATE);
+-- Question: calculate the average completion time of projects in the 'public_works' table, partitioned by the project's location and ordered by the average completion time.
+SELECT location, AVG(DATEDIFF(day, start_date, completion_date)) as avg_completion_time, ROW_NUMBER() OVER (PARTITION BY location ORDER BY AVG(DATEDIFF(day, start_date, completion_date)) DESC) as rn FROM public_works GROUP BY location ORDER BY avg_completion_time DESC;
+-- Note: This SQL query calculates the average completion time of projects in the 'public_works' table, partitioned by the project's location and ordered by the average completion time. It uses the AVG() function to calculate the average completion time for each location, and the ROW_NUMBER() window function to rank the results by the average completion time in descending order. The query then groups the data by location and calculates the average completion time by subtracting the start date from the completion date. Finally, the results are ordered by the average completion time.
+
+-- Domain: justice | Complexity: aggregation
+CREATE TABLE parolee (parolee_id INT, year INT, gender TEXT, race TEXT, reoffender BOOLEAN); INSERT INTO parolee (parolee_id, year, gender, race, reoffender) VALUES (1, 2017, 'Male', 'White', TRUE); INSERT INTO parolee (parolee_id, year, gender, race, reoffender) VALUES (2, 2017, 'Female', 'Black', FALSE); INSERT INTO parolee (parolee_id, year, gender, race, reoffender) VALUES (3, 2018, 'Male', 'Hispanic', TRUE); INSERT INTO parolee (parolee_id, year, gender, race, reoffender) VALUES (4, 2018, 'Female', 'Asian', FALSE);
+-- Question: What is the percentage of parolees who have reoffended in Texas, broken down by gender and race, for the years 2017 and 2018?
+SELECT c.year, c.gender, c.race, COUNT(c.parolee_id) AS parolees, AVG(CAST(c.reoffender AS FLOAT)) * 100 AS reoffender_percentage FROM parolee c WHERE c.year IN (2017, 2018) GROUP BY c.year, c.gender, c.race;
+-- Note: This query filters for parolees released in 2017 and 2018, and then groups the results by year, gender, and race. It uses the COUNT and AVG functions to calculate the number of parolees and the percentage who have reoffended, respectively. The AVG function casts the reoffender column to a float, and then multiplies it by 100 to convert it to a percentage.
+
+-- Domain: justice | Complexity: aggregation
+CREATE TABLE district (id INT, name VARCHAR(50)); INSERT INTO district (id, name) VALUES (1, 'Downtown'), (2, 'Uptown'), (3, 'Suburbs'); CREATE TABLE restorative_justice (id INT, district_id INT, cases INT); INSERT INTO restorative_justice (id, district_id, cases) VALUES (1, 1, 10), (2, 1, 15), (3, 2, 8), (4, 3, 12);
+-- Question: What is the total number of restorative justice cases per district?
+SELECT rj.district_id, SUM(rj.cases) AS total_cases FROM restorative_justice rj GROUP BY rj.district_id;
+-- Note: This SQL query calculates the total number of restorative justice cases per district by grouping the records based on the district_id and summing the cases column.
+
+-- Domain: oceanography | Complexity: aggregation
+CREATE TABLE biomass (id INT, species TEXT, type TEXT, biomass FLOAT); INSERT INTO biomass (id, species, type, biomass) VALUES (1, 'Anglerfish', 'Trench', 0.5), (2, 'Goblin shark', 'Abyssal', 1.2), (3, 'Hatchetfish', 'Trench', 0.3);
+-- Question: What is the total biomass of marine species in ascending order of depth?
+SELECT type, SUM(biomass) total_biomass FROM biomass GROUP BY type ORDER BY total_biomass ASC;
+-- Note: Calculate the total biomass of marine species, grouped by type, and order the result by ascending total biomass.
+
+-- Domain: media | Complexity: aggregation
+CREATE TABLE DirectorMoviesRating (MovieTitle VARCHAR(50), Director VARCHAR(50), Rating DECIMAL(3,2)); INSERT INTO DirectorMoviesRating (MovieTitle, Director, Rating) VALUES ('The Godfather', 'Francis Ford Coppola', 9.2), ('The Shawshank Redemption', 'Frank Darabont', 9.3), ('The Godfather: Part II', 'Francis Ford Coppola', 9.0), ('The Dark Knight', 'Christopher Nolan', 9.0), ('Star Wars: Episode IV - A New Hope', 'George Lucas', 8.7);
+-- Question: What is the average rating of movies by director in the Media database?
+SELECT Director, AVG(Rating) as AverageRating FROM DirectorMoviesRating GROUP BY Director;
+-- Note: This SQL query selects the Director column and the AVG of the Rating column from the DirectorMoviesRating table, groups the results by the Director column, and returns the average rating of movies for each distinct Director value, showing the average rating of movies by director in the Media database.
+
+-- Domain: media | Complexity: basic SQL
+CREATE TABLE movies (id INT, title VARCHAR(255), rating FLOAT, production_year INT, country VARCHAR(50)); INSERT INTO movies (id, title, rating, production_year, country) VALUES (1, 'Movie1', 7.5, 2015, 'USA'), (2, 'Movie2', 8.2, 2018, 'USA'), (3, 'Movie3', 6.9, 2012, 'USA');
+-- Question: What is the average rating of movies produced in the US between 2010 and 2020?
+SELECT AVG(rating) FROM movies WHERE production_year BETWEEN 2010 AND 2020 AND country = 'USA';
+-- Note: This query calculates the average rating of movies by filtering the 'movies' table for productions between 2010 and 2020 in the USA, and then taking the average of the 'rating' column.
+
+-- Domain: defense contractors | Complexity: basic SQL
+CREATE TABLE GlobalDefense.AircraftSales (id INT, manufacturer VARCHAR(255), model VARCHAR(255), quantity INT, price DECIMAL(10,2), buyer_country VARCHAR(255), sale_date DATE);
+-- Question: What is the total number of military aircraft sold by GlobalDefense to the Canadian government?
+SELECT SUM(quantity) FROM GlobalDefense.AircraftSales WHERE buyer_country = 'Canada' AND manufacturer = 'GlobalDefense';
+-- Note: This query calculates the total number of military aircraft sold by GlobalDefense to the Canadian government by summing the quantity of aircraft where the buyer_country is Canada and the manufacturer is GlobalDefense.
+
+-- Domain: mining operations | Complexity: basic SQL
+CREATE TABLE resource_depletion (mine_id INT, year INT, resource_depletion_rate FLOAT);
+-- Question: Update the resource depletion metrics for the 'Aquamarine Arch' mine in Himachal Pradesh, India
+UPDATE resource_depletion SET resource_depletion_rate = 0.08 WHERE mine_id = 9 AND year = 2021;
+-- Note: This query updates the resource depletion metrics for the 'Aquamarine Arch' mine in Himachal Pradesh, India by setting the resource depletion rate to 8% for the year 2021 in the "resource_depletion" table.
+
+-- Domain: telecommunications | Complexity: subqueries
+CREATE TABLE mobile_plans (id INT, plan_name VARCHAR(50), data_limit INT);
+-- Question: Which mobile plans have a higher data limit than the average data limit for all mobile plans?
+SELECT plan_name FROM mobile_plans WHERE data_limit > (SELECT AVG(data_limit) FROM mobile_plans);
+-- Note: This query identifies mobile plans with a higher data limit than the average data limit for all mobile plans by selecting the plan_name from the mobile_plans table where the data_limit is greater than the average data_limit (calculated using a subquery).
+
+-- Domain: journalism | Complexity: basic SQL
+CREATE TABLE news (id INT, title VARCHAR(50), region VARCHAR(20)); INSERT INTO news (id, title, region) VALUES (1, 'News1', 'region1'), (2, 'News2', 'region2');
+-- Question: How many news items have been published in 'region1'?
+SELECT COUNT(*) FROM news WHERE region = 'region1';
+-- Note: This query counts the number of news items in the 'region1'. It does so by using the COUNT function with an asterisk, which represents all columns, while filtering the records to only include rows where the 'region' column is equal to 'region1'.
+
+-- Domain: journalism | Complexity: basic SQL
+CREATE TABLE news (title VARCHAR(255), author VARCHAR(255), word_count INT, category VARCHAR(255)); INSERT INTO news (title, author, word_count, category) VALUES ('Sample News', 'Jane Smith', 500, 'Opinion');
+-- Question: What is the average word count for articles in the 'opinion' category?
+SELECT AVG(word_count) FROM news WHERE category = 'Opinion';
+-- Note: This query calculates the average value of the 'word_count' column in the 'news' table where the 'category' column is equal to 'Opinion'.
+
+-- Domain: philanthropy | Complexity: aggregation
+CREATE TABLE Organizations (org_id INT, name VARCHAR(50), mission_area VARCHAR(20));
+-- Question: What is the total number of donations for each mission_area in the 'Organizations' table?
+SELECT mission_area, COUNT(*) FROM Organizations GROUP BY mission_area;
+-- Note: The SQL query groups the 'Organizations' table by mission_area and calculates the count of organizations for each group.
+
+-- Domain: gaming technology | Complexity: single join
+CREATE TABLE EsportsEvents (EventID INT PRIMARY KEY, EventName VARCHAR(50), GameName VARCHAR(50), PrizeMoney DECIMAL(10,2), EventDate DATE); INSERT INTO EsportsEvents (EventID, EventName, GameName, PrizeMoney, EventDate) VALUES (1, 'EventA', 'GameA', 10000, '2018-06-01'), (2, 'EventB', 'GameB', 15000, '2019-06-15'), (4, 'EventD', 'GameC', 25000, '2020-01-01'); CREATE TABLE Games (GameID INT PRIMARY KEY, GameName VARCHAR(50), Genre VARCHAR(30), ReleaseDate DATE); INSERT INTO Games (GameID, GameName, Genre, ReleaseDate) VALUES (1, 'GameA', 'Action', '2018-01-01'), (2, 'GameB', 'Adventure', '2019-05-15'), (3, 'GameC', 'Simulation', '2020-01-01');
+-- Question: What is the total prize money for esports events of the 'Simulation' genre?
+SELECT SUM(PrizeMoney) FROM EsportsEvents JOIN Games ON EsportsEvents.GameName = Games.GameName WHERE Games.Genre = 'Simulation';
+-- Note: Calculate the total prize money for esports events of the 'Simulation' genre.
+
+-- Domain: precision agriculture | Complexity: basic SQL
+CREATE TABLE farm_automation (id INT, farm_id INT, automation_date DATE); INSERT INTO farm_automation (id, farm_id, automation_date) VALUES (1, 1, '2021-05-01'), (2, 2, '2021-06-15'), (3, 3, '2021-08-01'), (4, 4, '2021-10-01'), (5, 5, '2021-11-01'), (6, 6, '2021-12-15'), (7, 7, '2022-01-01'), (8, 8, '2022-02-01'), (9, 9, '2022-03-01'), (10, 10, '2022-04-15');
+-- Question: What is the count of farms in Nigeria that have implemented automation in the last year?
+SELECT COUNT(*) FROM farm_automation WHERE automation_date >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR);
+-- Note: This query calculates the count of farms in Nigeria that have implemented automation in the last year by filtering the farm_automation table for automation_date dates in the last year.
+
+-- Domain: government services | Complexity: window functions
+CREATE TABLE HealthcareServices (Region VARCHAR(255), Service VARCHAR(255)); INSERT INTO HealthcareServices (Region, Service) VALUES ('North', 'Hospital A'), ('South', 'Hospital B'), ('East', 'Clinic C'), ('West', 'Hospital D'), ('North', 'Clinic E'), ('South', 'Hospital F');
+-- Question: How many healthcare services are available in each region, and what is their ranking based on availability?

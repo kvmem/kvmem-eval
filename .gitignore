@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Internal cluster orchestration scripts (contain cluster-specific mount paths)
+scripts/remote_*
+scripts/run_multigpu_fanout.sh
+
+# Large local raw run outputs & binaries (keep summary JSONs/charts/HTML)
+*.bin
+*.gguf
+*.safetensors
+runs_a100/*/layer3_canaries/
+runs_a100_v2/**/logs/
+*.log

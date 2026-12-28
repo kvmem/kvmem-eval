@@ -1,0 +1,1547 @@
+{
+  "tag": "qwen4_35b_a3b_iq2s",
+  "model": "qwen4-35b-a3b",
+  "tier": "standard",
+  "base_url": "http://127.0.0.1:18378",
+  "timestamp": "2026-12-26T16:19:43Z",
+  "layer2": {
+    "ruler_nolima": {
+      "ruler_summary": {
+        "samples": 20,
+        "exact_pass_pct": 100.0,
+        "recall_pct": 100.0
+      },
+      "nolima_summary": {
+        "samples": 8,
+        "exact_pass_pct": 100.0,
+        "recall_pct": 100.0
+      },
+      "by_length": {
+        "32K": {
+          "samples": 14,
+          "exact_pass_pct": 100.0,
+          "recall_pct": 100.0
+        },
+        "64K": {
+          "samples": 14,
+          "exact_pass_pct": 100.0,
+          "recall_pct": 100.0
+        }
+      },
+      "results": [
+        {
+          "id": "ruler_niah_multikey_32k_1",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21840,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6639.2,
+          "reply_preview": "VAL_939185"
+        },
+        {
+          "id": "ruler_niah_multikey_32k_2",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21868,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6422.6,
+          "reply_preview": "VAL_346549"
+        },
+        {
+          "id": "ruler_niah_multivalue_32k_1",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 32768,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 22006,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6854.4,
+          "reply_preview": "The four valid passcodes assigned to VAULT_730 are:  1. NUM_19912 2. NUM_62487 3. NUM_48649 4. NUM_28679"
+        },
+        {
+          "id": "ruler_niah_multivalue_32k_2",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 32768,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 21907,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 7285.6,
+          "reply_preview": "The text contains only **3** passcodes assigned to VAULT_776, not 4:  1. NUM_29182 2. NUM_64420 3. NUM_84797 4. NUM_91874  Wait — let me recount. The four passcodes are:  1. NUM_29"
+        },
+        {
+          "id": "ruler_vt_32k_1",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 32768,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 21990,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 7359.8,
+          "reply_preview": "**VAR_A94, VAR_B30, VAR_C23, VAR_D58, VAR_E34**  The chain of assignments (VAR_A94 = 60069 → VAR_B30 = VAR_A94 → VAR_C23 = VAR_B30 → VAR_D58 = VAR_C23 → VAR_E34 = VAR_D58) propagat"
+        },
+        {
+          "id": "ruler_vt_32k_2",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 32768,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 21926,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 7214.5,
+          "reply_preview": "**VAR_A44, VAR_B94, VAR_C36, VAR_D61, VAR_E21**  - VAR_A44 = 13697 - VAR_B94 = VAR_A44 → 13697 - VAR_C36 = VAR_B94 → 13697 - VAR_D61 = VAR_C36 → 13697 - VAR_E21 = VAR_D61 → 13697"
+        },
+        {
+          "id": "ruler_fwe_32k_1",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 32768,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 22327,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6858.4,
+          "reply_preview": "**mnb870**, **vkp607**, and **zqx844** — each appearing 10 times."
+        },
+        {
+          "id": "ruler_fwe_32k_2",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 32768,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 22419,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6811.9,
+          "reply_preview": "**mnb971**, **vkp562**, and **zqx683** — each appearing 10 times."
+        },
+        {
+          "id": "ruler_qa_32k_1",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21958,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6506.7,
+          "reply_preview": "FREQ-1963"
+        },
+        {
+          "id": "ruler_qa_32k_2",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21871,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6436.8,
+          "reply_preview": "FREQ-6982"
+        },
+        {
+          "id": "ruler_niah_multikey_64k_1",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43525,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 12789.8,
+          "reply_preview": "The secret magic code for KEY_2785 is: **VAL_180652**."
+        },
+        {
+          "id": "ruler_niah_multikey_64k_2",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43605,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 12822.0,
+          "reply_preview": "The secret magic code for KEY_6393 is: **VAL_219946**"
+        },
+        {
+          "id": "ruler_niah_multivalue_64k_1",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 65536,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 43482,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 13045.8,
+          "reply_preview": "The four valid passcodes assigned to VAULT_376 are:  1. NUM_45889 2. NUM_89371 3. NUM_59138 4. NUM_84291"
+        },
+        {
+          "id": "ruler_niah_multivalue_64k_2",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 65536,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 43754,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 13113.2,
+          "reply_preview": "The text contains only **four** passcode statements for VAULT_215:  1. NUM_47671 2. NUM_34427 3. NUM_25467 4. NUM_76520"
+        },
+        {
+          "id": "ruler_vt_64k_1",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 65536,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 43641,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 13452.0,
+          "reply_preview": "**VAR_A36, VAR_B57, VAR_C34, VAR_D72, VAR_E43**  - VAR_A36 = 99813 - VAR_B57 = VAR_A36 → 99813 - VAR_C34 = VAR_B57 → 99813 - VAR_D72 = VAR_C34 → 99813 - VAR_E43 = VAR_D72 → 99813"
+        },
+        {
+          "id": "ruler_vt_64k_2",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 65536,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 43467,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 13401.4,
+          "reply_preview": "**VAR_A20**, **VAR_B41**, **VAR_C63**, **VAR_D83**, **VAR_E31**  The chain is: VAR_A20 = 51848 → VAR_B41 = VAR_A20 → VAR_C63 = VAR_B41 → VAR_D83 = VAR_C63 → VAR_E31 = VAR_D83, so a"
+        },
+        {
+          "id": "ruler_fwe_64k_1",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 65536,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 43990,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 13028.2,
+          "reply_preview": "**mnb571**, **vkp965**, and **zqx327** — each appearing 10 times."
+        },
+        {
+          "id": "ruler_fwe_64k_2",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 65536,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 44136,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 14967.8,
+          "reply_preview": "## Coded Tag Frequency Analysis  Scanning the text for all \"Coded tag observed:\" entries, I count each unique tag:  | Tag | Count | |-----|-------| | **zqx824** | 10 | | **mnb358**"
+        },
+        {
+          "id": "ruler_qa_64k_1",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43478,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 13115.8,
+          "reply_preview": "**FREQ-5310**  Dr. Vance-10 is chief director of Helios-Lab-83, whose headquarters is in Port-Aurelia-72, and all beacons operating there transmit on channel FREQ-5310."
+        },
+        {
+          "id": "ruler_qa_64k_2",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43501,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 13023.5,
+          "reply_preview": "**FREQ-9321**  Dr. Vance-47 is chief director of Helios-Lab-21, whose headquarters is in Port-Aurelia-69, where all beacons transmit on channel FREQ-9321."
+        },
+        {
+          "id": "nolima_32k_1",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21788,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6413.5,
+          "reply_preview": "**Dr. Lin**"
+        },
+        {
+          "id": "nolima_32k_2",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21844,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6415.5,
+          "reply_preview": "Captain Morita"
+        },
+        {
+          "id": "nolima_32k_3",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21822,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6436.4,
+          "reply_preview": "**Historian Ingrid**"
+        },
+        {
+          "id": "nolima_32k_4",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21937,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 6575.4,
+          "reply_preview": "**Rafael** — the biochemist who commutes daily by ferry past the Sydney Opera House."
+        },
+        {
+          "id": "nolima_64k_1",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43541,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 13030.8,
+          "reply_preview": "**Dr. Lin** — the text states Dr. Lin works two blocks east of the Parthenon every Tuesday, and the Parthenon is in Athens, the capital of Greece."
+        },
+        {
+          "id": "nolima_64k_2",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43609,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 12671.6,
+          "reply_preview": "Captain Morita"
+        },
+        {
+          "id": "nolima_64k_3",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43485,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 12680.4,
+          "reply_preview": "**Ingrid**"
+        },
+        {
+          "id": "nolima_64k_4",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43630,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 12679.3,
+          "reply_preview": "Biochemist Rafael"
+        }
+      ]
+    },
+    "ifeval": {
+      "prompts": 25,
+      "prompt_strict_acc_pct": 84.0,
+      "instruction_strict_acc_pct": 92.16,
+      "results": [
+        {
+          "id": "if_01_json_only_keys",
+          "constraints_passed": 3,
+          "constraints_total": 3,
+          "strict_pass": true,
+          "details": {
+            "raw_json_only": true,
+            "exact_keys": true,
+            "valid_true": true
+          },
+          "wall_ms": 311.7,
+          "reply_preview": "{\"engine\": \"generic\", \"budget\": 0, \"valid\": true}"
+        },
+        {
+          "id": "if_02_exact_4_bullets_no_word",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "exact_4_bullets": true,
+            "forbidden_memory": true
+          },
+          "wall_ms": 2341.9,
+          "reply_preview": "- KV cache paging divides the key-value tensor space into fixed-size blocks (pages), allowing tokens to be stored non-contiguously across physical slots, which "
+        },
+        {
+          "id": "if_03_word_count_range",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "words_45_65": true,
+            "has_draft_model": true
+          },
+          "wall_ms": 866.7,
+          "reply_preview": "Speculative decoding accelerates autoregressive text generation by using a smaller draft model to propose multiple candidate tokens at once. A larger target mod"
+        },
+        {
+          "id": "if_04_all_uppercase",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "all_uppercase": true,
+            "has_85": true
+          },
+          "wall_ms": 915.5,
+          "reply_preview": "WARNING: IF YOUR GPU TEMPERATURE EXCEEDS 85 DEGREES CELSIUS, THERMAL THROTTLING WILL REDUCE CLOCK SPEEDS AND CAUSE SIGNIFICANT PERFORMANCE LOSS. ALWAYS ENSURE A"
+        },
+        {
+          "id": "if_05_3_paragraphs_separator",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "exact_2_seps": true,
+            "has_hessian": true
+          },
+          "wall_ms": 5261.6,
+          "reply_preview": "The first stage of LLM quantization involves understanding the baseline precision of model weights. Large language models are typically trained and stored in 32"
+        },
+        {
+          "id": "if_06_no_commas",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "zero_commas": true,
+            "min_25_words": true
+          },
+          "wall_ms": 1527.7,
+          "reply_preview": "# Why KL Divergence Is Asymmetric\\n\\nKL divergence measures how much one probability distribution differs from another. The asymmetry arises because the two dis"
+        },
+        {
+          "id": "if_07_exact_title_brackets",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "starts_with_title": true,
+            "has_1_and_2": true
+          },
+          "wall_ms": 2839.9,
+          "reply_preview": "<<EXL3 vs. GGUF: A Comparison>>\\n\\n1. **EXL3** is a file format designed primarily for the ExllamaV2 inference backend, optimized for GPU-accelerated large lang"
+        },
+        {
+          "id": "if_08_zh_strict_table",
+          "constraints_passed": 2,
+          "constraints_total": 3,
+          "strict_pass": false,
+          "details": {
+            "has_header": true,
+            "exact_3_data_rows": false,
+            "no_word_test": true
+          },
+          "wall_ms": 662.3,
+          "reply_preview": "维度 | 指标 | 阈值\\n延迟 | 响应时间 | 200ms\\n吞吐 | 每秒请求数 | 1000\\n错误率 | 失败占比 | 5%"
+        },
+        {
+          "id": "if_09_json_array_length5",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "raw_json": true,
+            "len_5_primes": true
+          },
+          "wall_ms": 317.1,
+          "reply_preview": "[23, 29, 31, 37, 41]"
+        },
+        {
+          "id": "if_10_end_exact_postscript",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "ends_exact": true,
+            "mentions_oom": true
+          },
+          "wall_ms": 1533.0,
+          "reply_preview": "1. **Reduce batch size or tensor dimensions** — Halve your batch size or chunk large tensors to identify the memory ceiling, then scale back up incrementally.\\n"
+        },
+        {
+          "id": "if_11_keyword_frequency",
+          "constraints_passed": 1,
+          "constraints_total": 2,
+          "strict_pass": false,
+          "details": {
+            "page_ge_3": false,
+            "disk_eq_0": true
+          },
+          "wall_ms": 1492.0,
+          "reply_preview": "Cache coherence is a critical concern in systems with multiple processors sharing memory, where each core may hold its own local copy of data. When one processo"
+        },
+        {
+          "id": "if_12_lowercase_only",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "strict_lowercase": true,
+            "min_30_words": true
+          },
+          "wall_ms": 1168.9,
+          "reply_preview": "rotary positional embeddings, often called rope, encode token positions in transformers by rotating the query and key vectors in a two-dimensional subspace base"
+        },
+        {
+          "id": "if_13_two_sections_exact",
+          "constraints_passed": 1,
+          "constraints_total": 1,
+          "strict_pass": true,
+          "details": {
+            "exact_2_h2": true
+          },
+          "wall_ms": 4546.0,
+          "reply_preview": "## Pros\\n\\n- **Significant memory savings**: 3-bit quantization reduces model size to roughly 37.5% of the original FP16 footprint, enabling deployment on resou"
+        },
+        {
+          "id": "if_14_csv_no_header",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "no_fence": true,
+            "exact_4_csv_lines": true
+          },
+          "wall_ms": 731.5,
+          "reply_preview": "NVIDIA RTX 4090,24,Ampere\\nNVIDIA RTX 3080,10,Ampere\\nAMD RX 7900 XTX,24,RDNA 3\\nIntel Arc A770,16,Alchemist"
+        },
+        {
+          "id": "if_15_zh_char_budget",
+          "constraints_passed": 1,
+          "constraints_total": 2,
+          "strict_pass": false,
+          "details": {
+            "zh_len_60_100": false,
+            "has_recall_zh": true
+          },
+          "wall_ms": 463.9,
+          "reply_preview": "长上下文检索注意力是一种增强模型处理超长文本能力的技术，通过稀疏化注意力机制聚焦关键片段，提升信息召回率与推理效率。"
+        },
+        {
+          "id": "if_16_quoted_entire_reply",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "wrapped_quotes": true,
+            "mentions_top1": true
+          },
+          "wall_ms": 840.4,
+          "reply_preview": "\"The Top-1 Agreement measures the percentage of times the model's highest-confidence prediction (the top-ranked output) matches the correct label or ground trut"
+        },
+        {
+          "id": "if_17_yaml_kv_only",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "no_fence": true,
+            "all_4_keys": true
+          },
+          "wall_ms": 386.8,
+          "reply_preview": "model: llama-7b\\nbits: 4\\nkld: 0.0312\\npassed: true"
+        },
+        {
+          "id": "if_18_exact_3_sentences",
+          "constraints_passed": 1,
+          "constraints_total": 2,
+          "strict_pass": false,
+          "details": {
+            "no_bullets": true,
+            "exact_3_sentences": false
+          },
+          "wall_ms": 1678.1,
+          "reply_preview": "I need to write exactly 3 sentences explaining FlashAttention tiling, each ending with a period, and no bullet points. Let me craft these carefully.\\n\\nFlashAtt"
+        },
+        {
+          "id": "if_19_letter_repeat_avoid",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "min_20_words": true,
+            "no_z_or_q": true
+          },
+          "wall_ms": 409.3,
+          "reply_preview": "A fast database index uses a B-tree structure to sort data efficiently, enabling rapid lookups and range scans across massive tables."
+        },
+        {
+          "id": "if_20_nested_json_schema",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "raw_json": true,
+            "schema_valid": true
+          },
+          "wall_ms": 443.6,
+          "reply_preview": "{\"metrics\": {\"kld\": 0.15, \"top1\": 0.82}, \"tags\": [\"classification\", \"evaluation\", \"machine-learning\"]}"
+        },
+        {
+          "id": "if_21_start_and_end_exact",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "starts_exact": true,
+            "ends_exact": true
+          },
+          "wall_ms": 2225.3,
+          "reply_preview": "START_BENCH: Perplexity is a fundamental evaluation metric in natural language processing that quantifies how well a language model predicts a sequence of text."
+        },
+        {
+          "id": "if_22_exact_2_paragraphs",
+          "constraints_passed": 3,
+          "constraints_total": 3,
+          "strict_pass": true,
+          "details": {
+            "exact_2_paras": true,
+            "pcie_in_p1": true,
+            "latency_in_p2": true
+          },
+          "wall_ms": 2873.9,
+          "reply_preview": "Synchronous GPU offloading blocks the host CPU until all data transfers and kernel executions complete, creating a straightforward but often inefficient executi"
+        },
+        {
+          "id": "if_23_zh_numbered_5",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "has_1_to_5": true,
+            "each_le_35": true
+          },
+          "wall_ms": 1026.1,
+          "reply_preview": "1. 量化前后需对比精度损失，确保任务性能达标。\\n2. 不同量化方法（如GPTQ、AWQ）适用场景不同。\\n3. 评测应涵盖多任务类型，避免单一基准偏差。\\n4. 注意显存占用与推理速度的实际收益验证。\\n5. 低比特量化易引发幻觉增多，需加强输出校验。"
+        },
+        {
+          "id": "if_24_code_fence_python_only",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "only_py_fence": true,
+            "has_def_clamp": true
+          },
+          "wall_ms": 811.4,
+          "reply_preview": "```python\\ndef clamp(x, lo, hi):\\n    \"\"\"Clamp x to the range [lo, hi].\"\"\"\\n    if lo > hi:\\n        raise ValueError(\"lo must be <= hi\")\\n    return max(lo, mi"
+        },
+        {
+          "id": "if_25_strict_key_order_summary",
+          "constraints_passed": 1,
+          "constraints_total": 1,
+          "strict_pass": true,
+          "details": {
+            "exact_3_prefixed_lines": true
+          },
+          "wall_ms": 312.4,
+          "reply_preview": "STATUS: PASS\\nSCORE: 85/100\\nNOTE: All criteria met successfully."
+        }
+      ]
+    },
+    "builtin_tool_chain": {
+      "task": "builtin_4step_tool_chain",
+      "steps": 3,
+      "called_lookup": true,
+      "called_quota_with_exact_id": true,
+      "passed": true,
+      "reply_preview": "Here are the results for the **reranker-prod** service:  | Field | Value | |---|---| | **Service ID** | 4092 | | **KVMem Budget** | **32,768 tokens** | | **Generation Reserve** | 4"
+    },
+    "academic": {
+      "gpqa_diamond": {
+        "benchmark": "gpqa_diamond",
+        "name": "GPQA-Diamond",
+        "venue": "COLM 2024",
+        "samples": 25,
+        "passed": 19,
+        "accuracy_pct": 76.0,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 5545.2,
+            "detail": ""
+          },
+          {
+            "idx": 1,
+            "passed": true,
+            "wall_ms": 9143.5,
+            "detail": ""
+          },
+          {
+            "idx": 2,
+            "passed": true,
+            "wall_ms": 9982.6,
+            "detail": ""
+          },
+          {
+            "idx": 3,
+            "passed": true,
+            "wall_ms": 15046.0,
+            "detail": ""
+          },
+          {
+            "idx": 4,
+            "passed": true,
+            "wall_ms": 9252.8,
+            "detail": ""
+          },
+          {
+            "idx": 5,
+            "passed": true,
+            "wall_ms": 10189.2,
+            "detail": ""
+          },
+          {
+            "idx": 6,
+            "passed": true,
+            "wall_ms": 7171.1,
+            "detail": ""
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 16519.4,
+            "detail": ""
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 7065.3,
+            "detail": ""
+          },
+          {
+            "idx": 9,
+            "passed": false,
+            "wall_ms": 14314.1,
+            "detail": ""
+          },
+          {
+            "idx": 10,
+            "passed": false,
+            "wall_ms": 8171.3,
+            "detail": ""
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 1549.5,
+            "detail": ""
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 6946.3,
+            "detail": ""
+          },
+          {
+            "idx": 13,
+            "passed": true,
+            "wall_ms": 5576.8,
+            "detail": ""
+          },
+          {
+            "idx": 14,
+            "passed": false,
+            "wall_ms": 2708.0,
+            "detail": ""
+          },
+          {
+            "idx": 15,
+            "passed": false,
+            "wall_ms": 14178.3,
+            "detail": ""
+          },
+          {
+            "idx": 16,
+            "passed": true,
+            "wall_ms": 2816.0,
+            "detail": ""
+          },
+          {
+            "idx": 17,
+            "passed": true,
+            "wall_ms": 5900.9,
+            "detail": ""
+          },
+          {
+            "idx": 18,
+            "passed": false,
+            "wall_ms": 17306.2,
+            "detail": ""
+          },
+          {
+            "idx": 19,
+            "passed": true,
+            "wall_ms": 4206.2,
+            "detail": ""
+          },
+          {
+            "idx": 20,
+            "passed": true,
+            "wall_ms": 14544.7,
+            "detail": ""
+          },
+          {
+            "idx": 21,
+            "passed": true,
+            "wall_ms": 3468.2,
+            "detail": ""
+          },
+          {
+            "idx": 22,
+            "passed": true,
+            "wall_ms": 8063.6,
+            "detail": ""
+          },
+          {
+            "idx": 23,
+            "passed": true,
+            "wall_ms": 4473.5,
+            "detail": ""
+          },
+          {
+            "idx": 24,
+            "passed": false,
+            "wall_ms": 5667.6,
+            "detail": ""
+          }
+        ]
+      },
+      "aime": {
+        "benchmark": "aime",
+        "name": "AIME 2024/2025",
+        "venue": "Competition Math Standard",
+        "samples": 15,
+        "passed": 7,
+        "accuracy_pct": 46.67,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 5203.1,
+            "detail": ""
+          },
+          {
+            "idx": 1,
+            "passed": false,
+            "wall_ms": 17635.5,
+            "detail": ""
+          },
+          {
+            "idx": 2,
+            "passed": false,
+            "wall_ms": 17694.6,
+            "detail": ""
+          },
+          {
+            "idx": 3,
+            "passed": false,
+            "wall_ms": 6901.2,
+            "detail": ""
+          },
+          {
+            "idx": 4,
+            "passed": false,
+            "wall_ms": 8523.4,
+            "detail": ""
+          },
+          {
+            "idx": 5,
+            "passed": true,
+            "wall_ms": 9934.8,
+            "detail": ""
+          },
+          {
+            "idx": 6,
+            "passed": false,
+            "wall_ms": 16130.4,
+            "detail": ""
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 4205.8,
+            "detail": ""
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 7634.2,
+            "detail": ""
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 4398.1,
+            "detail": ""
+          },
+          {
+            "idx": 10,
+            "passed": false,
+            "wall_ms": 16146.3,
+            "detail": ""
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 2487.7,
+            "detail": ""
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 5604.2,
+            "detail": ""
+          },
+          {
+            "idx": 13,
+            "passed": false,
+            "wall_ms": 15961.5,
+            "detail": ""
+          },
+          {
+            "idx": 14,
+            "passed": false,
+            "wall_ms": 7775.4,
+            "detail": ""
+          }
+        ]
+      },
+      "math500": {
+        "benchmark": "math500",
+        "name": "MATH-500",
+        "venue": "ICLR 2024 (OpenAI PRM800K)",
+        "samples": 30,
+        "passed": 22,
+        "accuracy_pct": 73.33,
+        "results": [
+          {
+            "idx": 0,
+            "passed": false,
+            "wall_ms": 3022.1,
+            "detail": ""
+          },
+          {
+            "idx": 1,
+            "passed": true,
+            "wall_ms": 1252.4,
+            "detail": ""
+          },
+          {
+            "idx": 2,
+            "passed": true,
+            "wall_ms": 2460.7,
+            "detail": ""
+          },
+          {
+            "idx": 3,
+            "passed": true,
+            "wall_ms": 726.8,
+            "detail": ""
+          },
+          {
+            "idx": 4,
+            "passed": false,
+            "wall_ms": 2277.3,
+            "detail": ""
+          },
+          {
+            "idx": 5,
+            "passed": true,
+            "wall_ms": 4379.0,
+            "detail": ""
+          },
+          {
+            "idx": 6,
+            "passed": false,
+            "wall_ms": 15754.2,
+            "detail": ""
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 1182.4,
+            "detail": ""
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 4703.2,
+            "detail": ""
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 4958.8,
+            "detail": ""
+          },
+          {
+            "idx": 10,
+            "passed": true,
+            "wall_ms": 2675.4,
+            "detail": ""
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 9249.0,
+            "detail": ""
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 1047.1,
+            "detail": ""
+          },
+          {
+            "idx": 13,
+            "passed": true,
+            "wall_ms": 2903.2,
+            "detail": ""
+          },
+          {
+            "idx": 14,
+            "passed": false,
+            "wall_ms": 4226.1,
+            "detail": ""
+          },
+          {
+            "idx": 15,
+            "passed": true,
+            "wall_ms": 1525.1,
+            "detail": ""
+          },
+          {
+            "idx": 16,
+            "passed": true,
+            "wall_ms": 2320.5,
+            "detail": ""
+          },
+          {
+            "idx": 17,
+            "passed": true,
+            "wall_ms": 4964.5,
+            "detail": ""
+          },
+          {
+            "idx": 18,
+            "passed": true,
+            "wall_ms": 1957.2,
+            "detail": ""
+          },
+          {
+            "idx": 19,
+            "passed": false,
+            "wall_ms": 14005.9,
+            "detail": ""
+          },
+          {
+            "idx": 20,
+            "passed": false,
+            "wall_ms": 664.7,
+            "detail": ""
+          },
+          {
+            "idx": 21,
+            "passed": true,
+            "wall_ms": 3726.7,
+            "detail": ""
+          },
+          {
+            "idx": 22,
+            "passed": true,
+            "wall_ms": 531.3,
+            "detail": ""
+          },
+          {
+            "idx": 23,
+            "passed": false,
+            "wall_ms": 15647.0,
+            "detail": ""
+          },
+          {
+            "idx": 24,
+            "passed": true,
+            "wall_ms": 1275.1,
+            "detail": ""
+          },
+          {
+            "idx": 25,
+            "passed": true,
+            "wall_ms": 1476.1,
+            "detail": ""
+          },
+          {
+            "idx": 26,
+            "passed": true,
+            "wall_ms": 4266.1,
+            "detail": ""
+          },
+          {
+            "idx": 27,
+            "passed": true,
+            "wall_ms": 4370.2,
+            "detail": ""
+          },
+          {
+            "idx": 28,
+            "passed": true,
+            "wall_ms": 3343.0,
+            "detail": ""
+          },
+          {
+            "idx": 29,
+            "passed": false,
+            "wall_ms": 5396.1,
+            "detail": ""
+          }
+        ]
+      },
+      "evalplus_humaneval": {
+        "benchmark": "evalplus_humaneval",
+        "name": "EvalPlus HumanEval+",
+        "venue": "NeurIPS 2023",
+        "samples": 20,
+        "passed": 19,
+        "accuracy_pct": 95.0,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 1370.3,
+            "detail": "ok"
+          },
+          {
+            "idx": 1,
+            "passed": true,
+            "wall_ms": 1707.3,
+            "detail": "ok"
+          },
+          {
+            "idx": 2,
+            "passed": true,
+            "wall_ms": 747.8,
+            "detail": "ok"
+          },
+          {
+            "idx": 3,
+            "passed": true,
+            "wall_ms": 1190.9,
+            "detail": "ok"
+          },
+          {
+            "idx": 4,
+            "passed": true,
+            "wall_ms": 1152.6,
+            "detail": "ok"
+          },
+          {
+            "idx": 5,
+            "passed": true,
+            "wall_ms": 1020.0,
+            "detail": "ok"
+          },
+          {
+            "idx": 6,
+            "passed": true,
+            "wall_ms": 1618.4,
+            "detail": "ok"
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 880.0,
+            "detail": "ok"
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 1388.9,
+            "detail": "ok"
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 1147.2,
+            "detail": "ok"
+          },
+          {
+            "idx": 10,
+            "passed": true,
+            "wall_ms": 1568.6,
+            "detail": "ok"
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 875.4,
+            "detail": "ok"
+          },
+          {
+            "idx": 12,
+            "passed": false,
+            "wall_ms": 287.6,
+            "detail": "  File \"/tmp/tmp3q9qbbec.py\", line 1\n    [2025-01-23, 16:47]\n          ^\nSyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers\n"
+          },
+          {
+            "idx": 13,
+            "passed": true,
+            "wall_ms": 781.7,
+            "detail": "ok"
+          },
+          {
+            "idx": 14,
+            "passed": true,
+            "wall_ms": 701.6,
+            "detail": "ok"
+          },
+          {
+            "idx": 15,
+            "passed": true,
+            "wall_ms": 743.8,
+            "detail": "ok"
+          },
+          {
+            "idx": 16,
+            "passed": true,
+            "wall_ms": 692.2,
+            "detail": "ok"
+          },
+          {
+            "idx": 17,
+            "passed": true,
+            "wall_ms": 1611.6,
+            "detail": "ok"
+          },
+          {
+            "idx": 18,
+            "passed": true,
+            "wall_ms": 1196.8,
+            "detail": "ok"
+          },
+          {
+            "idx": 19,
+            "passed": true,
+            "wall_ms": 1711.6,
+            "detail": "ok"
+          }
+        ]
+      }
+    }
+  },
+  "layer3": {
+    "passed": 3,
+    "evaluated": 7,
+    "pass_rate_pct": 42.86,
+    "canaries": {
+      "C1_konbini_3d": {
+        "title": "雨夜中的日式便利店街角（Three.js 三渲二微缩景观）",
+        "kind": "html_3d_zero_ui",
+        "html_bytes": 10836,
+        "wall_ms": 34846.5,
+        "completion_tokens": 4263,
+        "html_file": "C1_konbini_3d.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C2_kerr_blackhole": {
+        "title": "Kerr 黑洞相对论引力透镜与吸积盘（WebGL2 / GLSL）",
+        "kind": "html_webgl_controls",
+        "html_bytes": 13222,
+        "wall_ms": 40593.1,
+        "completion_tokens": 4697,
+        "html_file": "C2_kerr_blackhole.html",
+        "passed": false,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": false,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C3_hexagon_physics": {
+        "title": "旋转六边形多球重力物理碰撞模拟（Canvas2D）",
+        "kind": "html_canvas_controls",
+        "html_bytes": 13964,
+        "wall_ms": 42039.9,
+        "completion_tokens": 5268,
+        "html_file": "C3_hexagon_physics.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C5_pelican_svg": {
+        "title": "骑自行车鹈鹕矢量构图（Simon Willison SVG 基准）",
+        "kind": "html_svg",
+        "html_bytes": 8609,
+        "wall_ms": 28930.3,
+        "completion_tokens": 4096,
+        "html_file": "C5_pelican_svg.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C6_kvmem_lrfu_algo": {
+        "title": "KVMem 混合 LRFU + Pinning + TTL 页缓存算法（20 条隐藏单测）",
+        "passed": false,
+        "wall_ms": 17190.8,
+        "verification": {
+          "passed": 16,
+          "total": 20,
+          "failed": [
+            "t04_pin_protection: AssertionError: ",
+            "t08_atomic_oversize: AssertionError: must raise MemoryError",
+            "t09_atomic_pinned_rollback: AssertionError: must raise MemoryError",
+            "t19_update_rollback: AssertionError: must raise MemoryError"
+          ],
+          "score_pct": 80.0
+        }
+      },
+      "C7_zh_multi_constraint": {
+        "title": "高约束中文技术规范文档（多维程序化自动验收）",
+        "passed": false,
+        "wall_ms": 4991.2,
+        "verification": {
+          "passed": false,
+          "checks_passed": 5,
+          "checks_total": 6,
+          "char_len": 800,
+          "details": {
+            "exact_4_h2": true,
+            "table_3_data_rows": true,
+            "has_latex_kl": true,
+            "has_32768_and_4096": true,
+            "no_forbidden_words": true,
+            "char_len_350_750": false
+          }
+        }
+      },
+      "C8_multimodal_5img": {
+        "title": "多模态视觉标杆 5 图集（仪表盘 OCR / 几何空间 / 报错截图 / 架构图 / UI 找茬）",
+        "status": "skipped"
+      },
+      "C4_trading_terminal": {
+        "title": "C4_trading_terminal",
+        "kind": "html_dashboard_sim",
+        "passed": false,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": false,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      }
+    },
+    "pending_cdp": 0
+  },
+  "layer4": {
+    "vram": {
+      "available": true,
+      "baseline_mib": 15885,
+      "baseline_gib": 15.51,
+      "peak_mib": 15885,
+      "peak_gib": 15.51,
+      "samples": 36
+    },
+    "hardware_tier": "24GB_SAFE",
+    "benchmarks": [
+      {
+        "target_prefill_tokens": 4096,
+        "actual_prompt_tokens": 2709,
+        "completion_tokens": 211,
+        "prefill_tok_per_s": 3442.4,
+        "decode_tok_per_s": 104.71,
+        "turn2_cache_hit_pct": 99.25,
+        "wall_ms": 2795.6
+      },
+      {
+        "target_prefill_tokens": 32768,
+        "actual_prompt_tokens": 21429,
+        "completion_tokens": 178,
+        "prefill_tok_per_s": 3663.96,
+        "decode_tok_per_s": 116.09,
+        "turn2_cache_hit_pct": 99.9,
+        "wall_ms": 6826.3
+      },
+      {
+        "target_prefill_tokens": 65536,
+        "actual_prompt_tokens": 42821,
+        "completion_tokens": 168,
+        "prefill_tok_per_s": 3685.42,
+        "decode_tok_per_s": 110.73,
+        "turn2_cache_hit_pct": 99.95,
+        "wall_ms": 7530.5
+      }
+    ],
+    "server_props": {
+      "backend": "ninfer",
+      "build_info": "ninfer untagged+unknown (nvcc 12.9.86, 80)",
+      "cors_proxy_enabled": false,
+      "default_generation_settings": {
+        "n_ctx": 73728,
+        "params": {
+          "frequency_penalty": 0.0,
+          "max_tokens": 8192,
+          "min_p": 0.0,
+          "n_predict": 8192,
+          "presence_penalty": 1.5,
+          "seed": -1,
+          "temperature": 0.699999988079071,
+          "top_k": 20,
+          "top_p": 0.800000011920929
+        },
+        "speculative": false
+      },
+      "endpoint_metrics": true,
+      "endpoint_props": true,
+      "endpoint_slots": true,
+      "execution": {
+        "devices": [
+          0
+        ],
+        "mode": "single",
+        "monitor_devices": [
+          {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "uuid": "GPU-89a3d885-df16-e2b1-05a1-b4cde866080c"
+          }
+        ],
+        "stage_layers": []
+      },
+      "is_sleeping": false,
+      "kvmem": {
+        "enabled": false,
+        "host_payload_budget_bytes": 0,
+        "recent_source": "auto",
+        "recent_tokens": 0,
+        "reserve_tokens": 0,
+        "selected_tokens": 0,
+        "sink_source": "auto",
+        "sink_tokens": 0
+      },
+      "modalities": {
+        "audio": false,
+        "vision": false
+      },
+      "model_alias": "qwen4-35b-a3b",
+      "model_path": "/project/fileset/c20250401/240102011/wzx/ninfer-upgrade/models/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-ninfer-v3.ninfer",
+      "speculative": {
+        "adaptive": false,
+        "algorithm": "none",
+        "capabilities": [
+          {
+            "adaptive": true,
+            "algorithm": "mtp",
+            "draft_asset": "embedded",
+            "max_concurrency": 8,
+            "max_devices": 8,
+            "max_draft_tokens": 15,
+            "ngram": true
+          },
+          {
+            "adaptive": false,
+            "algorithm": "dflash2",
+            "draft_asset": "embedded",
+            "max_concurrency": 64,
+            "max_devices": 8,
+            "max_draft_tokens": 15,
+            "ngram": true
+          }
+        ],
+        "draft_tokens": 0,
+        "enabled": false,
+        "ngram_draft_tokens": 0,
+        "schema_version": 1,
+        "statistics": {
+          "acceptance_rate": null,
+          "accepted_tokens": 0,
+          "drafted_tokens": 0,
+          "fallback_steps": 0,
+          "generated_tokens": 0,
+          "requests": 0,
+          "rounds": 0,
+          "scope": "completed_requests"
+        }
+      },
+      "total_slots": 1
+    }
+  }
+}

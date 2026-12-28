@@ -1,0 +1,109 @@
+{
+  "mode": "solo",
+  "kvmem_budget": "32768/4096",
+  "ctx": 131072,
+  "kv_dtype": "q8_0",
+  "drafter": null,
+  "models": {
+    "q8_0": {
+      "status": "ok",
+      "disk_gib": 27.58,
+      "load_vram_gib": 27.17,
+      "peak_vram_gib": 27.33,
+      "short_decode_tok_s": 39.87,
+      "ctx50k_prefill_tok_s": 1247.92,
+      "ctx50k_decode_tok_s": 35.34,
+      "ctx50k_prompt_tokens": 39161
+    },
+    "meta_q4k": {
+      "status": "ok",
+      "disk_gib": 14.61,
+      "load_vram_gib": 14.83,
+      "peak_vram_gib": 14.99,
+      "short_decode_tok_s": 52.75,
+      "ctx50k_prefill_tok_s": 1253.01,
+      "ctx50k_decode_tok_s": 44.96,
+      "ctx50k_prompt_tokens": 39161
+    },
+    "exl3_3.5bpw": {
+      "status": "ok",
+      "disk_gib": 14.05,
+      "load_vram_gib": 12.49,
+      "peak_vram_gib": 12.68,
+      "short_decode_tok_s": 50.66,
+      "ctx50k_prefill_tok_s": 1808.78,
+      "ctx50k_decode_tok_s": 43.18,
+      "ctx50k_prompt_tokens": 39161
+    },
+    "exl3_3.35bpw_kfc": {
+      "status": "ok",
+      "disk_gib": 13.33,
+      "load_vram_gib": 11.76,
+      "peak_vram_gib": 11.95,
+      "short_decode_tok_s": 50.31,
+      "ctx50k_prefill_tok_s": 1737.52,
+      "ctx50k_decode_tok_s": 43.35,
+      "ctx50k_prompt_tokens": 39161
+    },
+    "exl3_3.0bpw": {
+      "status": "ok",
+      "disk_gib": 12.28,
+      "load_vram_gib": 10.71,
+      "peak_vram_gib": 10.91,
+      "short_decode_tok_s": 51.45,
+      "ctx50k_prefill_tok_s": 1677.28,
+      "ctx50k_decode_tok_s": 43.92,
+      "ctx50k_prompt_tokens": 39161
+    },
+    "exl3_2.5bpw": {
+      "status": "ok",
+      "disk_gib": 10.81,
+      "load_vram_gib": 9.25,
+      "peak_vram_gib": 9.44,
+      "short_decode_tok_s": 52.17,
+      "ctx50k_prefill_tok_s": 1814.13,
+      "ctx50k_decode_tok_s": 44.49,
+      "ctx50k_prompt_tokens": 39161
+    },
+    "ora_3.1bpw": {
+      "status": "ok",
+      "disk_gib": 10.0,
+      "load_vram_gib": 10.45,
+      "peak_vram_gib": 10.62,
+      "short_decode_tok_s": 47.84,
+      "ctx50k_prefill_tok_s": 1034.8,
+      "ctx50k_decode_tok_s": 41.35,
+      "ctx50k_prompt_tokens": 39161
+    },
+    "ora_2.5bpw": {
+      "status": "ok",
+      "disk_gib": 8.27,
+      "load_vram_gib": 8.78,
+      "peak_vram_gib": 8.96,
+      "short_decode_tok_s": 49.91,
+      "ctx50k_prefill_tok_s": 1055.81,
+      "ctx50k_decode_tok_s": 42.89,
+      "ctx50k_prompt_tokens": 39161
+    },
+    "coder393_q3_lynn": {
+      "status": "ok",
+      "disk_gib": 12.87,
+      "load_vram_gib": 13.09,
+      "peak_vram_gib": 13.25,
+      "short_decode_tok_s": 50.15,
+      "ctx50k_prefill_tok_s": 1089.14,
+      "ctx50k_decode_tok_s": 43.08,
+      "ctx50k_prompt_tokens": 39161
+    },
+    "gsq_rco_iq3s": {
+      "status": "ok",
+      "disk_gib": 12.52,
+      "load_vram_gib": 10.94,
+      "peak_vram_gib": 11.39,
+      "short_decode_tok_s": 49.68,
+      "ctx50k_prefill_tok_s": 1041.03,
+      "ctx50k_decode_tok_s": 42.82,
+      "ctx50k_prompt_tokens": 39161
+    }
+  }
+}

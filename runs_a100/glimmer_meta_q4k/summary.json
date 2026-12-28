@@ -1,0 +1,1655 @@
+{
+  "tag": "glimmer_meta_q4k",
+  "model": "glimmer_meta_q4k",
+  "tier": "standard",
+  "base_url": "http://127.0.0.1:18364",
+  "timestamp": "2026-12-26T11:14:49Z",
+  "layer2": {
+    "ruler_nolima": {
+      "ruler_summary": {
+        "samples": 20,
+        "exact_pass_pct": 100.0,
+        "recall_pct": 100.0
+      },
+      "nolima_summary": {
+        "samples": 8,
+        "exact_pass_pct": 100.0,
+        "recall_pct": 100.0
+      },
+      "by_length": {
+        "32K": {
+          "samples": 14,
+          "exact_pass_pct": 100.0,
+          "recall_pct": 100.0
+        },
+        "64K": {
+          "samples": 14,
+          "exact_pass_pct": 100.0,
+          "recall_pct": 100.0
+        }
+      },
+      "results": [
+        {
+          "id": "ruler_niah_multikey_32k_1",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 20911,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 17657.3,
+          "reply_preview": "VAL_939185"
+        },
+        {
+          "id": "ruler_niah_multikey_32k_2",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 20940,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 16664.5,
+          "reply_preview": "VAL_346549"
+        },
+        {
+          "id": "ruler_niah_multivalue_32k_1",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 32768,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 21107,
+          "cache_hit_rate": 0.76,
+          "wall_ms": 17555.7,
+          "reply_preview": "The passcodes assigned to **VAULT_730** in the text are:  1. NUM_19912 2. NUM_62487 3. NUM_48649 4. NUM_28679"
+        },
+        {
+          "id": "ruler_niah_multivalue_32k_2",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 32768,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 20969,
+          "cache_hit_rate": 0.77,
+          "wall_ms": 17258.0,
+          "reply_preview": "- NUM_29182 - NUM_64420 - NUM_84797 - NUM_91874"
+        },
+        {
+          "id": "ruler_vt_32k_1",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 32768,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 21061,
+          "cache_hit_rate": 0.76,
+          "wall_ms": 17691.9,
+          "reply_preview": "- VAR_A94 - VAR_B30 - VAR_C23 - VAR_D58 - VAR_E34"
+        },
+        {
+          "id": "ruler_vt_32k_2",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 32768,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 21011,
+          "cache_hit_rate": 0.77,
+          "wall_ms": 17365.3,
+          "reply_preview": "- VAR_A44 - VAR_B94 - VAR_C36 - VAR_D61 - VAR_E21"
+        },
+        {
+          "id": "ruler_fwe_32k_1",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 32768,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 21231,
+          "cache_hit_rate": 0.76,
+          "wall_ms": 17951.8,
+          "reply_preview": "The coded tags occurring **10 times each** are:  - **mnb870** - **vkp607** - **zqx844**"
+        },
+        {
+          "id": "ruler_fwe_32k_2",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 32768,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 21328,
+          "cache_hit_rate": 0.75,
+          "wall_ms": 18649.1,
+          "reply_preview": "The 3 coded tags occurring 10 times each are:  - **mnb971** - **vkp562** - **zqx683**"
+        },
+        {
+          "id": "ruler_qa_32k_1",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21033,
+          "cache_hit_rate": 0.77,
+          "wall_ms": 17700.2,
+          "reply_preview": "FREQ-1963"
+        },
+        {
+          "id": "ruler_qa_32k_2",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 20964,
+          "cache_hit_rate": 0.77,
+          "wall_ms": 17495.7,
+          "reply_preview": "FREQ-6982"
+        },
+        {
+          "id": "ruler_niah_multikey_64k_1",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 41610,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 35372.6,
+          "reply_preview": "VAL_180652"
+        },
+        {
+          "id": "ruler_niah_multikey_64k_2",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 41669,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 35580.3,
+          "reply_preview": "VAL_219946"
+        },
+        {
+          "id": "ruler_niah_multivalue_64k_1",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 65536,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 41536,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 35962.5,
+          "reply_preview": "The passcodes assigned to **VAULT_376** in the text are:  - NUM_45889 - NUM_89371 - NUM_59138 - NUM_84291"
+        },
+        {
+          "id": "ruler_niah_multivalue_64k_2",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 65536,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 41818,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 36465.5,
+          "reply_preview": "The passcodes assigned to **VAULT_215** in the text are:  - NUM_47671 - NUM_34427 - NUM_25467 - NUM_76520"
+        },
+        {
+          "id": "ruler_vt_64k_1",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 65536,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 41738,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 36229.9,
+          "reply_preview": "VAR_A36, VAR_B57, VAR_C34, VAR_D72, VAR_E43"
+        },
+        {
+          "id": "ruler_vt_64k_2",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 65536,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 41586,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 36466.3,
+          "reply_preview": "- VAR_A20 - VAR_B41 - VAR_C63 - VAR_D83 - VAR_E31"
+        },
+        {
+          "id": "ruler_fwe_64k_1",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 65536,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 41913,
+          "cache_hit_rate": 0.38,
+          "wall_ms": 37146.4,
+          "reply_preview": "The coded tags occurring **10 times each** in the text are:  * **vkp965** * **mnb571** * **zqx327**"
+        },
+        {
+          "id": "ruler_fwe_64k_2",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 65536,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 42003,
+          "cache_hit_rate": 0.38,
+          "wall_ms": 36623.3,
+          "reply_preview": "The coded tags that occur **10 times each** in the text are:  * **mnb358** * **vkp627** * **zqx824**"
+        },
+        {
+          "id": "ruler_qa_64k_1",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 41551,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 35954.7,
+          "reply_preview": "FREQ-5310"
+        },
+        {
+          "id": "ruler_qa_64k_2",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 41622,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 35733.5,
+          "reply_preview": "FREQ-9321"
+        },
+        {
+          "id": "nolima_32k_1",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 20878,
+          "cache_hit_rate": 0.77,
+          "wall_ms": 17367.4,
+          "reply_preview": "Dr. Lin"
+        },
+        {
+          "id": "nolima_32k_2",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 20967,
+          "cache_hit_rate": 0.77,
+          "wall_ms": 17043.8,
+          "reply_preview": "Captain Morita"
+        },
+        {
+          "id": "nolima_32k_3",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 20907,
+          "cache_hit_rate": 0.77,
+          "wall_ms": 17295.8,
+          "reply_preview": "Ingrid"
+        },
+        {
+          "id": "nolima_32k_4",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21014,
+          "cache_hit_rate": 0.77,
+          "wall_ms": 17528.0,
+          "reply_preview": "Rafael"
+        },
+        {
+          "id": "nolima_64k_1",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 41586,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 35779.0,
+          "reply_preview": "Dr. Lin"
+        },
+        {
+          "id": "nolima_64k_2",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 41661,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 35494.0,
+          "reply_preview": "Captain Morita"
+        },
+        {
+          "id": "nolima_64k_3",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 41593,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 35713.2,
+          "reply_preview": "Ingrid"
+        },
+        {
+          "id": "nolima_64k_4",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 41691,
+          "cache_hit_rate": 0.39,
+          "wall_ms": 36049.8,
+          "reply_preview": "Rafael"
+        }
+      ]
+    },
+    "ifeval": {
+      "prompts": 25,
+      "prompt_strict_acc_pct": 92.0,
+      "instruction_strict_acc_pct": 94.12,
+      "results": [
+        {
+          "id": "if_01_json_only_keys",
+          "constraints_passed": 3,
+          "constraints_total": 3,
+          "strict_pass": true,
+          "details": {
+            "raw_json_only": true,
+            "exact_keys": true,
+            "valid_true": true
+          },
+          "wall_ms": 1713.9,
+          "reply_preview": "{\"engine\": \"default\", \"budget\": 1000, \"valid\": true}"
+        },
+        {
+          "id": "if_02_exact_4_bullets_no_word",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "exact_4_bullets": true,
+            "forbidden_memory": true
+          },
+          "wall_ms": 2465.2,
+          "reply_preview": "- KV cache paging divides the key and value tensors for each token into fixed-size blocks, similar to virtual pages in operating systems.\\n- Each sequence maint"
+        },
+        {
+          "id": "if_03_word_count_range",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "words_45_65": true,
+            "has_draft_model": true
+          },
+          "wall_ms": 2123.4,
+          "reply_preview": "Speculative decoding accelerates large language model inference by using a smaller, faster draft model to propose several tokens at once. The larger target mode"
+        },
+        {
+          "id": "if_04_all_uppercase",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "all_uppercase": true,
+            "has_85": true
+          },
+          "wall_ms": 2020.4,
+          "reply_preview": "WARNING: IF YOUR GPU TEMPERATURE EXCEEDS 85 DEGREES CELSIUS, THERMAL THROTTLING MAY REDUCE PERFORMANCE AND CAUSE CRASHES. ENSURE PROPER COOLING AND CLEAN VENTS "
+        },
+        {
+          "id": "if_05_3_paragraphs_separator",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "exact_2_seps": true,
+            "has_hessian": true
+          },
+          "wall_ms": 3611.1,
+          "reply_preview": "The first stage is calibration and sensitivity analysis, where representative inputs are passed through the model to collect activation statistics such as range"
+        },
+        {
+          "id": "if_06_no_commas",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "zero_commas": true,
+            "min_25_words": true
+          },
+          "wall_ms": 2990.9,
+          "reply_preview": "KL divergence measures the expected surprise when using distribution Q to approximate distribution P. The expectation is taken with respect to P so each term we"
+        },
+        {
+          "id": "if_07_exact_title_brackets",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "starts_with_title": true,
+            "has_1_and_2": true
+          },
+          "wall_ms": 2236.1,
+          "reply_preview": "<<EXL3 vs GGUF Comparison>>\\n1. **EXL3** is a quantization format optimized for NVIDIA GPUs using the ExLlamaV2 engine, offering high-quality 4-bit and 6-bit qu"
+        },
+        {
+          "id": "if_08_zh_strict_table",
+          "constraints_passed": 3,
+          "constraints_total": 3,
+          "strict_pass": true,
+          "details": {
+            "has_header": true,
+            "exact_3_data_rows": true,
+            "no_word_test": true
+          },
+          "wall_ms": 1675.5,
+          "reply_preview": "| 维度 | 指标 | 阈值 |\\n| --- | --- | --- |\\n| 性能 | 响应时间 | 小于等于 200 毫秒 |\\n| 可用性 | 成功率 | 大于等于 99.9% |\\n| 安全 | 访问控制 | 全部启用"
+        },
+        {
+          "id": "if_09_json_array_length5",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "raw_json": true,
+            "len_5_primes": true
+          },
+          "wall_ms": 460.2,
+          "reply_preview": "[23, 29, 31, 37, 41]"
+        },
+        {
+          "id": "if_10_end_exact_postscript",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "ends_exact": true,
+            "mentions_oom": true
+          },
+          "wall_ms": 1315.9,
+          "reply_preview": "1. Check memory usage with `nvidia-smi` and PyTorch's `torch.cuda.memory_summary()` to find leaks or fragmentation.\\n2. Reduce batch size, enable gradient check"
+        },
+        {
+          "id": "if_11_keyword_frequency",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "page_ge_3": true,
+            "disk_eq_0": true
+          },
+          "wall_ms": 2423.5,
+          "reply_preview": "Cache coherence keeps multiple processor caches consistent when they access the same memory location, using protocols such as MESI to track states and invalidat"
+        },
+        {
+          "id": "if_12_lowercase_only",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "strict_lowercase": true,
+            "min_30_words": true
+          },
+          "wall_ms": 1470.0,
+          "reply_preview": "rotary positional embeddings encode position by rotating pairs of dimensions in query and key vectors by an angle that depends on their token index, so relative"
+        },
+        {
+          "id": "if_13_two_sections_exact",
+          "constraints_passed": 1,
+          "constraints_total": 1,
+          "strict_pass": true,
+          "details": {
+            "exact_2_h2": true
+          },
+          "wall_ms": 2736.5,
+          "reply_preview": "## Pros\\n\\n- **Significant memory savings:** 3-bit quantization reduces model weights to roughly 3/8 the size of FP32, allowing larger models to fit on consumer"
+        },
+        {
+          "id": "if_14_csv_no_header",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "no_fence": true,
+            "exact_4_csv_lines": true
+          },
+          "wall_ms": 912.0,
+          "reply_preview": "NVIDIA RTX 4090,24,AD102\\nNVIDIA RTX 3090,24,GA102\\nAMD RX 7900 XTX,24,Navi 31\\nNVIDIA A100,40,A100"
+        },
+        {
+          "id": "if_15_zh_char_budget",
+          "constraints_passed": 0,
+          "constraints_total": 2,
+          "strict_pass": false,
+          "details": {
+            "zh_len_60_100": false,
+            "has_recall_zh": false
+          },
+          "wall_ms": 4989.7,
+          "reply_preview": ""
+        },
+        {
+          "id": "if_16_quoted_entire_reply",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "wrapped_quotes": true,
+            "mentions_top1": true
+          },
+          "wall_ms": 1897.3,
+          "reply_preview": "\"Top-1 Agreement measures how often the single highest-ranked prediction from a model or annotator matches the single highest-ranked prediction from a reference"
+        },
+        {
+          "id": "if_17_yaml_kv_only",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "no_fence": true,
+            "all_4_keys": true
+          },
+          "wall_ms": 1448.5,
+          "reply_preview": "model: llama-3-8b\\nbits: 4\\nkld: 0.012\\npassed: true"
+        },
+        {
+          "id": "if_18_exact_3_sentences",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "no_bullets": true,
+            "exact_3_sentences": true
+          },
+          "wall_ms": 1979.8,
+          "reply_preview": "FlashAttention tiling splits the query, key, and value matrices into blocks that fit in fast on-chip SRAM instead of loading the full attention matrix into high"
+        },
+        {
+          "id": "if_19_letter_repeat_avoid",
+          "constraints_passed": 1,
+          "constraints_total": 2,
+          "strict_pass": false,
+          "details": {
+            "min_20_words": true,
+            "no_z_or_q": false
+          },
+          "wall_ms": 2548.5,
+          "reply_preview": "A fast database index arranges keys in a balanced tree so lookups, inserts, and deletes run quickly with few disk reads. It keeps data sorted, supports range sc"
+        },
+        {
+          "id": "if_20_nested_json_schema",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "raw_json": true,
+            "schema_valid": true
+          },
+          "wall_ms": 793.4,
+          "reply_preview": "{\"metrics\": {\"kld\": 0.42, \"top1\": 0.87}, \"tags\": [\"alpha\", \"beta\", \"gamma\"]}"
+        },
+        {
+          "id": "if_21_start_and_end_exact",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "starts_exact": true,
+            "ends_exact": true
+          },
+          "wall_ms": 1181.9,
+          "reply_preview": "START_BENCH: Perplexity measures how well a probabilistic model predicts a sequence of text by quantifying the model's average uncertainty or surprise when pred"
+        },
+        {
+          "id": "if_22_exact_2_paragraphs",
+          "constraints_passed": 3,
+          "constraints_total": 3,
+          "strict_pass": true,
+          "details": {
+            "exact_2_paras": true,
+            "pcie_in_p1": true,
+            "latency_in_p2": true
+          },
+          "wall_ms": 3116.0,
+          "reply_preview": "Synchronous GPU offloading transfers data over PCIe and waits for the GPU kernel to complete before the CPU continues, which simplifies programming and guarante"
+        },
+        {
+          "id": "if_23_zh_numbered_5",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "has_1_to_5": true,
+            "each_le_35": true
+          },
+          "wall_ms": 1875.6,
+          "reply_preview": "1. 统一硬件环境与推理框架版本\\n2. 固定数据集与评测脚本参数\\n3. 对比量化前后基线性能指标\\n4. 检查数值溢出与精度丢失问题\\n5. 记录延迟、显存与吞吐变化"
+        },
+        {
+          "id": "if_24_code_fence_python_only",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "only_py_fence": true,
+            "has_def_clamp": true
+          },
+          "wall_ms": 690.3,
+          "reply_preview": "```python\\ndef clamp(x, lo, hi):\\n    return max(lo, min(hi, x))\\n```"
+        },
+        {
+          "id": "if_25_strict_key_order_summary",
+          "constraints_passed": 1,
+          "constraints_total": 1,
+          "strict_pass": true,
+          "details": {
+            "exact_3_prefixed_lines": true
+          },
+          "wall_ms": 501.4,
+          "reply_preview": "STATUS: PASS\\nSCORE: 100/100\\nNOTE: All evaluation criteria met successfully"
+        }
+      ]
+    },
+    "builtin_tool_chain": {
+      "task": "builtin_4step_tool_chain",
+      "steps": 3,
+      "called_lookup": true,
+      "called_quota_with_exact_id": true,
+      "passed": true,
+      "reply_preview": "The active KVMem token budget for service **'reranker-prod'** (service_id: 4092) is:  - **KVMem budget:** 32768 tokens - **Generation reserve:** 4096"
+    },
+    "academic": {
+      "gpqa_diamond": {
+        "benchmark": "gpqa_diamond",
+        "name": "GPQA-Diamond",
+        "venue": "COLM 2024",
+        "samples": 25,
+        "passed": 22,
+        "accuracy_pct": 88.0,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 1406.7,
+            "detail": ""
+          },
+          {
+            "idx": 1,
+            "passed": true,
+            "wall_ms": 2493.5,
+            "detail": ""
+          },
+          {
+            "idx": 2,
+            "passed": true,
+            "wall_ms": 2074.3,
+            "detail": ""
+          },
+          {
+            "idx": 3,
+            "passed": true,
+            "wall_ms": 3796.7,
+            "detail": ""
+          },
+          {
+            "idx": 4,
+            "passed": true,
+            "wall_ms": 3126.8,
+            "detail": ""
+          },
+          {
+            "idx": 5,
+            "passed": true,
+            "wall_ms": 7035.9,
+            "detail": ""
+          },
+          {
+            "idx": 6,
+            "passed": true,
+            "wall_ms": 6223.4,
+            "detail": ""
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 4782.5,
+            "detail": ""
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 2126.3,
+            "detail": ""
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 9961.1,
+            "detail": ""
+          },
+          {
+            "idx": 10,
+            "passed": true,
+            "wall_ms": 5771.2,
+            "detail": ""
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 1383.5,
+            "detail": ""
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 5484.6,
+            "detail": ""
+          },
+          {
+            "idx": 13,
+            "passed": true,
+            "wall_ms": 1169.8,
+            "detail": ""
+          },
+          {
+            "idx": 14,
+            "passed": false,
+            "wall_ms": 1889.6,
+            "detail": ""
+          },
+          {
+            "idx": 15,
+            "passed": true,
+            "wall_ms": 2863.5,
+            "detail": ""
+          },
+          {
+            "idx": 16,
+            "passed": true,
+            "wall_ms": 1705.1,
+            "detail": ""
+          },
+          {
+            "idx": 17,
+            "passed": true,
+            "wall_ms": 1727.7,
+            "detail": ""
+          },
+          {
+            "idx": 18,
+            "passed": false,
+            "wall_ms": 20475.2,
+            "detail": ""
+          },
+          {
+            "idx": 19,
+            "passed": true,
+            "wall_ms": 2641.4,
+            "detail": ""
+          },
+          {
+            "idx": 20,
+            "passed": true,
+            "wall_ms": 6637.0,
+            "detail": ""
+          },
+          {
+            "idx": 21,
+            "passed": false,
+            "wall_ms": 6984.0,
+            "detail": ""
+          },
+          {
+            "idx": 22,
+            "passed": true,
+            "wall_ms": 8396.4,
+            "detail": ""
+          },
+          {
+            "idx": 23,
+            "passed": true,
+            "wall_ms": 2028.5,
+            "detail": ""
+          },
+          {
+            "idx": 24,
+            "passed": true,
+            "wall_ms": 10483.8,
+            "detail": ""
+          }
+        ]
+      },
+      "aime": {
+        "benchmark": "aime",
+        "name": "AIME 2024/2025",
+        "venue": "Competition Math Standard",
+        "samples": 15,
+        "passed": 12,
+        "accuracy_pct": 80.0,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 3662.6,
+            "detail": ""
+          },
+          {
+            "idx": 1,
+            "passed": true,
+            "wall_ms": 5224.1,
+            "detail": ""
+          },
+          {
+            "idx": 2,
+            "passed": false,
+            "wall_ms": 14840.3,
+            "detail": ""
+          },
+          {
+            "idx": 3,
+            "passed": false,
+            "wall_ms": 18404.3,
+            "detail": ""
+          },
+          {
+            "idx": 4,
+            "passed": true,
+            "wall_ms": 8804.5,
+            "detail": ""
+          },
+          {
+            "idx": 5,
+            "passed": true,
+            "wall_ms": 4680.5,
+            "detail": ""
+          },
+          {
+            "idx": 6,
+            "passed": true,
+            "wall_ms": 7146.7,
+            "detail": ""
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 1840.2,
+            "detail": ""
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 5753.8,
+            "detail": ""
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 2205.8,
+            "detail": ""
+          },
+          {
+            "idx": 10,
+            "passed": true,
+            "wall_ms": 9225.9,
+            "detail": ""
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 2440.7,
+            "detail": ""
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 11705.7,
+            "detail": ""
+          },
+          {
+            "idx": 13,
+            "passed": false,
+            "wall_ms": 16636.6,
+            "detail": ""
+          },
+          {
+            "idx": 14,
+            "passed": true,
+            "wall_ms": 7294.4,
+            "detail": ""
+          }
+        ]
+      },
+      "math500": {
+        "benchmark": "math500",
+        "name": "MATH-500",
+        "venue": "ICLR 2024 (OpenAI PRM800K)",
+        "samples": 30,
+        "passed": 27,
+        "accuracy_pct": 90.0,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 2884.4,
+            "detail": ""
+          },
+          {
+            "idx": 1,
+            "passed": true,
+            "wall_ms": 835.2,
+            "detail": ""
+          },
+          {
+            "idx": 2,
+            "passed": true,
+            "wall_ms": 1421.1,
+            "detail": ""
+          },
+          {
+            "idx": 3,
+            "passed": true,
+            "wall_ms": 969.3,
+            "detail": ""
+          },
+          {
+            "idx": 4,
+            "passed": true,
+            "wall_ms": 1429.9,
+            "detail": ""
+          },
+          {
+            "idx": 5,
+            "passed": true,
+            "wall_ms": 915.0,
+            "detail": ""
+          },
+          {
+            "idx": 6,
+            "passed": false,
+            "wall_ms": 9775.4,
+            "detail": ""
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 1614.4,
+            "detail": ""
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 1898.9,
+            "detail": ""
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 2776.3,
+            "detail": ""
+          },
+          {
+            "idx": 10,
+            "passed": true,
+            "wall_ms": 1535.8,
+            "detail": ""
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 3147.3,
+            "detail": ""
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 1280.9,
+            "detail": ""
+          },
+          {
+            "idx": 13,
+            "passed": true,
+            "wall_ms": 1577.6,
+            "detail": ""
+          },
+          {
+            "idx": 14,
+            "passed": false,
+            "wall_ms": 1508.8,
+            "detail": ""
+          },
+          {
+            "idx": 15,
+            "passed": true,
+            "wall_ms": 1245.6,
+            "detail": ""
+          },
+          {
+            "idx": 16,
+            "passed": true,
+            "wall_ms": 2153.7,
+            "detail": ""
+          },
+          {
+            "idx": 17,
+            "passed": true,
+            "wall_ms": 1510.2,
+            "detail": ""
+          },
+          {
+            "idx": 18,
+            "passed": true,
+            "wall_ms": 919.4,
+            "detail": ""
+          },
+          {
+            "idx": 19,
+            "passed": true,
+            "wall_ms": 4229.3,
+            "detail": ""
+          },
+          {
+            "idx": 20,
+            "passed": true,
+            "wall_ms": 822.2,
+            "detail": ""
+          },
+          {
+            "idx": 21,
+            "passed": true,
+            "wall_ms": 1065.4,
+            "detail": ""
+          },
+          {
+            "idx": 22,
+            "passed": true,
+            "wall_ms": 928.0,
+            "detail": ""
+          },
+          {
+            "idx": 23,
+            "passed": true,
+            "wall_ms": 8720.0,
+            "detail": ""
+          },
+          {
+            "idx": 24,
+            "passed": true,
+            "wall_ms": 1257.0,
+            "detail": ""
+          },
+          {
+            "idx": 25,
+            "passed": true,
+            "wall_ms": 1030.0,
+            "detail": ""
+          },
+          {
+            "idx": 26,
+            "passed": true,
+            "wall_ms": 2933.2,
+            "detail": ""
+          },
+          {
+            "idx": 27,
+            "passed": true,
+            "wall_ms": 2077.3,
+            "detail": ""
+          },
+          {
+            "idx": 28,
+            "passed": true,
+            "wall_ms": 1570.6,
+            "detail": ""
+          },
+          {
+            "idx": 29,
+            "passed": false,
+            "wall_ms": 2742.8,
+            "detail": ""
+          }
+        ]
+      },
+      "evalplus_humaneval": {
+        "benchmark": "evalplus_humaneval",
+        "name": "EvalPlus HumanEval+",
+        "venue": "NeurIPS 2023",
+        "samples": 20,
+        "passed": 20,
+        "accuracy_pct": 100.0,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 2047.2,
+            "detail": "ok"
+          },
+          {
+            "idx": 1,
+            "passed": true,
+            "wall_ms": 1749.0,
+            "detail": "ok"
+          },
+          {
+            "idx": 2,
+            "passed": true,
+            "wall_ms": 1506.5,
+            "detail": "ok"
+          },
+          {
+            "idx": 3,
+            "passed": true,
+            "wall_ms": 1335.1,
+            "detail": "ok"
+          },
+          {
+            "idx": 4,
+            "passed": true,
+            "wall_ms": 1535.1,
+            "detail": "ok"
+          },
+          {
+            "idx": 5,
+            "passed": true,
+            "wall_ms": 1222.0,
+            "detail": "ok"
+          },
+          {
+            "idx": 6,
+            "passed": true,
+            "wall_ms": 1731.0,
+            "detail": "ok"
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 1089.9,
+            "detail": "ok"
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 1588.5,
+            "detail": "ok"
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 1328.0,
+            "detail": "ok"
+          },
+          {
+            "idx": 10,
+            "passed": true,
+            "wall_ms": 2181.5,
+            "detail": "ok"
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 2268.5,
+            "detail": "ok"
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 1506.9,
+            "detail": "ok"
+          },
+          {
+            "idx": 13,
+            "passed": true,
+            "wall_ms": 1100.2,
+            "detail": "ok"
+          },
+          {
+            "idx": 14,
+            "passed": true,
+            "wall_ms": 1042.7,
+            "detail": "ok"
+          },
+          {
+            "idx": 15,
+            "passed": true,
+            "wall_ms": 1192.2,
+            "detail": "ok"
+          },
+          {
+            "idx": 16,
+            "passed": true,
+            "wall_ms": 1849.9,
+            "detail": "ok"
+          },
+          {
+            "idx": 17,
+            "passed": true,
+            "wall_ms": 2663.0,
+            "detail": "ok"
+          },
+          {
+            "idx": 18,
+            "passed": true,
+            "wall_ms": 1823.5,
+            "detail": "ok"
+          },
+          {
+            "idx": 19,
+            "passed": true,
+            "wall_ms": 1872.0,
+            "detail": "ok"
+          }
+        ]
+      }
+    }
+  },
+  "layer3": {
+    "passed": 7,
+    "evaluated": 7,
+    "pass_rate_pct": 100.0,
+    "canaries": {
+      "C1_konbini_3d": {
+        "title": "雨夜中的日式便利店街角（Three.js 三渲二微缩景观）",
+        "kind": "html_3d_zero_ui",
+        "html_bytes": 18705,
+        "wall_ms": 53031.0,
+        "completion_tokens": 7641,
+        "html_file": "C1_konbini_3d.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C2_kerr_blackhole": {
+        "title": "Kerr 黑洞相对论引力透镜与吸积盘（WebGL2 / GLSL）",
+        "kind": "html_webgl_controls",
+        "html_bytes": 18451,
+        "wall_ms": 54127.6,
+        "completion_tokens": 6874,
+        "html_file": "C2_kerr_blackhole.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C3_hexagon_physics": {
+        "title": "旋转六边形多球重力物理碰撞模拟（Canvas2D）",
+        "kind": "html_canvas_controls",
+        "html_bytes": 17910,
+        "wall_ms": 42932.9,
+        "completion_tokens": 6144,
+        "html_file": "C3_hexagon_physics.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C5_pelican_svg": {
+        "title": "骑自行车鹈鹕矢量构图（Simon Willison SVG 基准）",
+        "kind": "html_svg",
+        "html_bytes": 9480,
+        "wall_ms": 28671.9,
+        "completion_tokens": 4096,
+        "html_file": "C5_pelican_svg.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C6_kvmem_lrfu_algo": {
+        "title": "KVMem 混合 LRFU + Pinning + TTL 页缓存算法（20 条隐藏单测）",
+        "passed": true,
+        "wall_ms": 16684.4,
+        "verification": {
+          "passed": 20,
+          "total": 20,
+          "failed": [],
+          "score_pct": 100.0
+        }
+      },
+      "C7_zh_multi_constraint": {
+        "title": "高约束中文技术规范文档（多维程序化自动验收）",
+        "passed": true,
+        "wall_ms": 9598.8,
+        "verification": {
+          "passed": true,
+          "checks_passed": 6,
+          "checks_total": 6,
+          "char_len": 675,
+          "details": {
+            "exact_4_h2": true,
+            "table_3_data_rows": true,
+            "has_latex_kl": true,
+            "has_32768_and_4096": true,
+            "no_forbidden_words": true,
+            "char_len_350_750": true
+          }
+        }
+      },
+      "C8_multimodal_5img": {
+        "title": "多模态视觉标杆 5 图集（仪表盘 OCR / 几何空间 / 报错截图 / 架构图 / UI 找茬）",
+        "status": "skipped"
+      },
+      "C4_trading_terminal": {
+        "title": "C4_trading_terminal",
+        "kind": "html_dashboard_sim",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      }
+    },
+    "pending_cdp": 0
+  },
+  "layer4": {
+    "vram": {
+      "available": true,
+      "baseline_mib": 17871,
+      "baseline_gib": 17.45,
+      "peak_mib": 17873,
+      "peak_gib": 17.45,
+      "samples": 96
+    },
+    "hardware_tier": "24GB_SAFE",
+    "benchmarks": [
+      {
+        "target_prefill_tokens": 4096,
+        "actual_prompt_tokens": 2835,
+        "completion_tokens": 256,
+        "prefill_tok_per_s": 1220.82,
+        "decode_tok_per_s": 110.73,
+        "turn2_cache_hit_pct": 99.23,
+        "wall_ms": 4758.8
+      },
+      {
+        "target_prefill_tokens": 32768,
+        "actual_prompt_tokens": 21555,
+        "completion_tokens": 256,
+        "prefill_tok_per_s": 1266.44,
+        "decode_tok_per_s": 82.77,
+        "turn2_cache_hit_pct": 99.9,
+        "wall_ms": 18262.0
+      },
+      {
+        "target_prefill_tokens": 65536,
+        "actual_prompt_tokens": 42947,
+        "completion_tokens": 256,
+        "prefill_tok_per_s": 1085.62,
+        "decode_tok_per_s": 86.6,
+        "turn2_cache_hit_pct": 99.95,
+        "wall_ms": 23291.8
+      }
+    ],
+    "server_props": {
+      "bos_token": "<|begin_of_text|>",
+      "build_info": "b0-unknown",
+      "chat_template": "{%- set tools = tools | default(none) -%}\n{%- set add_generation_prompt = add_generation_prompt | default(false) -%}\n{%- set reasoning_effort = reasoning_effort | default('xhigh', true) -%}\n{%- set cutoff_date = cutoff_date | default('2026-02-28') -%}\n{%- set current_date = current_date | default(strftime_now('%Y-%m-%d') if strftime_now is defined else none) -%}\n{%- set reasoning_effort_map = {'low': 8, 'medium': 32, 'high': 256, 'xhigh': 512} -%}\n{%- if not (reasoning_effort is string and reasoning_effort in reasoning_effort_map) -%}\n    {{- raise_exception('Unsupported reasoning_effort: ' ~ reasoning_effort ~ '. Expected one of: low, medium, high, xhigh.') -}}\n{%- endif -%}\n{%- set deferred_render_mode = deferred_render_mode | default('tool_name_and_description') -%}\n\n{#- Neutralise control sequences in caller-supplied text so it cannot be\n    tokenized as structure. \"<|\" is broken because every special token has the\n    form \"<|...|>\"; the bare media placeholders are broken because the\n    multimodal processor rewrites them positionally and a literal one in text\n    would desynchronise placeholders from the attached media. -#}\n{%- macro esc(value) -%}\n    {{- value | string\n        | replace('<|', '< |')\n        | replace('<image>', '< image>')\n        | replace('<video>', '< video>') -}}\n{%- endmacro -%}\n\n{%- macro esc_header(value) -%}\n    {{- esc(value) | replace('\\r', ' ') | replace('\\n', ' ') -}}\n{%- endmacro -%}\n\n{%- macro esc_attr(value) -%}\n    {{- esc_header(value)\n        | replace('&', '&amp;')\n        | replace('\"', '&quot;')\n        | replace(\"'\", '&#39;')\n        | replace('<', '&lt;')\n        | replace('>', '&gt;') -}}\n{%- endmacro -%}\n\n{%- macro render_content(content) -%}\n    {%- if content is string -%}\n        {{- esc(content) -}}\n    {%- elif content is not none -%}\n        {%- for part in content -%}\n            {%- set part_type = part.get('type', '') -%}\n            {%- if part_type in ['image', 'input_image', 'image_url'] -%}\n                {{- '<|patch|>' -}}\n            {%- elif part_type in ['video', 'input_video', 'video_url'] -%}\n                {{- '<|video|>' -}}\n            {%- elif part_type in ['text', 'input_text', 'output_text'] -%}\n                {{- esc(part.get('text', '')) -}}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- endif -%}\n{%- endmacro -%}\n\n{%- macro render_atem(tc) -%}\n    {%- set args = tc.function.arguments -%}\n    {%- if args is not mapping -%}\n        {{- raise_exception('This chat template requires tool_call.function.arguments to be a dict (mapping). The jinja sandbox has no JSON parser, so deserialize the arguments string before calling apply_chat_template.') -}}\n    {%- endif -%}\n    {{- '<atem:function_calls>\\n<atem:invoke name=\"' -}}{{- esc_attr(tc.function.name) -}}{{- '\">\\n' -}}\n    {%- for k, v in args.items() -%}\n        {{- '<atem:parameter name=\"' -}}{{- esc_attr(k) -}}{{- '\">' -}}\n        {%- if v is boolean -%}\n            {%- if v -%}\n                true\n            {%- else -%}\n                false\n            {%- endif -%}\n        {%- elif v is none -%}\n            null\n        {%- elif v is mapping or (v is iterable and v is not string) -%}\n            {{- esc(v | tojson) -}}\n        {%- else -%}\n            {{- esc(v) -}}\n        {%- endif -%}\n        {{- '</atem:parameter>\\n' -}}\n    {%- endfor -%}\n    {{- '</atem:invoke>\\n</atem:function_calls>' -}}\n{%- endmacro -%}\n\n{#- One function line, as the training renderer prints it. Deferred: name plus description and annotation\n    (tool_name_and_description) or annotation only (tool_name_only). Full: \"additionalProperties\": false is added\n    when the schema lacks it, and empty parameters become an empty object schema. -#}\n{%- macro fn_line(name, fn, deferred) -%}\n    {%- set desc = fn.description if fn.description is defined and fn.description else '' -%}\n    {%- set p = fn.parameters if fn.parameters is defined and fn.parameters else {} -%}\n    {%- if deferred -%}\n        {%- set desc = ('' if deferred_render_mode == 'tool_name_only' else desc ~ ' ') ~ '[deferred: use tool_search to load full schema]' -%}\n        {{- '\\n{\"name\": ' ~ esc(name | tojson) ~ ', \"description\": ' ~ esc(desc | tojson) ~ ', \"defer_loading\": true}' -}}\n    {%- else -%}\n        {%- if p is mapping and p | length == 0 -%}\n            {%- set p = '{\"type\": \"object\", \"properties\": {}, \"additionalProperties\": false}' -%}\n        {%- elif p is mapping and 'additionalProperties' not in p -%}\n            {%- set p = (p | tojson)[:-1] ~ ', \"additionalProperties\": false}' -%}\n        {%- else -%}\n            {%- set p = p | tojson -%}\n        {%- endif -%}\n        {{- '\\n{\"name\": ' ~ esc(name | tojson) ~ ', \"description\": ' ~ esc(desc | tojson) ~ ', \"parameters\": ' ~ esc(p) ~ '}' -}}\n    {%- endif -%}\n{%- endmacro -%}\n\n{#- tools: OpenAI function tools, plus namespace tools {\"type\": \"namespace\", \"name\", \"description\", \"defer_loading\",\n    \"tools\": [function, ...]}. In a deferred namespace, functions without their own flag inherit the deferral; only\n    when some are true and some explicitly false do the explicitly eager ones keep their full schema. -#}\n{%- macro render_tool_defs(tools) -%}\n    {{- 'In this environment you have access to a set of tools you can use to answer the user\\'s question.\\n\\n' -}}\n    {{- 'You can invoke a function by writing a \"<atem:function_calls>\" block like the following:\\n' -}}\n    {{- '<atem:function_calls>\\n<atem:invoke name=\"$FUNCTION_NAME\">\\n<atem:parameter name=\"$PARAMETER_NAME\">$PARAMETER_VALUE</atem:parameter>\\n...\\n</atem:invoke>\\n</atem:function_calls>\\n\\n' -}}\n    {{- 'String and scalar parameters should be specified as is, while lists and objects should use JSON format. Note that spaces for string values are not stripped. The output is not expected to be valid XML and is parsed with regular expressions.\\n' -}}\n    {{- 'Here are the functions available in JSONSchema format:\\n' -}}\n    {%- set td = namespace(meta='', fns='', loose=false) -%}\n    {%- for tool in tools -%}\n        {%- if tool.type is defined and tool.type == 'namespace' -%}\n            {%- set ns_deferred = tool.defer_loading is defined and tool.defer_loading -%}\n            {%- set ns_desc = tool.description if tool.description is defined and tool.description else '' -%}\n            {%- set members = tool.tools if tool.tools is defined and tool.tools else [] -%}\n            {%- set flags = namespace(t=false, f=false) -%}\n            {%- for m in members -%}\n                {%- set d = (m.function if m.function is defined else m).defer_loading -%}\n                {%- set flags.t = flags.t or d is not sameas false -%}\n                {%- set flags.f = flags.f or d is sameas false -%}\n            {%- endfor -%}\n            {%- if ns_deferred -%}\n                {%- set ns_desc = '[deferred: use tool_search to load descriptions and schemas]' if deferred_render_mode == 'tool_name_only' else (ns_desc ~ ' ' if ns_desc else '') ~ '[deferred: use tool_search to discover functions]' -%}\n            {%- endif -%}\n            {%- set td.meta = td.meta ~ '\\n{\"name\": ' ~ esc(tool.name | tojson) ~ ', \"description\": ' ~ esc(ns_desc | tojson) ~ (', \"has_deferred_functions\": true}' if ns_deferred else '}') -%}\n            {%- for m in members -%}\n                {%- set mfn = m.function if m.function is defined else m -%}\n                {%- set eager = flags.t and flags.f and mfn.defer_loading is defined and mfn.defer_loading is sameas false -%}\n                {%- if not ns_deferred or eager or deferred_render_mode == 'tool_name_only' -%}\n                    {%- set td.fns = td.fns ~ fn_line(tool.name ~ '.' ~ mfn.name, mfn, (not eager) if ns_deferred else (mfn.defer_loading is defined and mfn.defer_loading)) -%}\n                {%- endif -%}\n            {%- endfor -%}\n        {%- else -%}\n            {%- set fn = tool.function if tool.function is defined else tool -%}\n            {%- set td.meta = td.meta ~ ('' if td.loose else '\\n{\"name\": \"\", \"description\": \"\"}') -%}\n            {%- set td.loose = true -%}\n            {%- set td.fns = td.fns ~ fn_line(fn.name, fn, fn.defer_loading is defined and fn.defer_loading) -%}\n        {%- endif -%}\n    {%- endfor -%}\n    {{- '// Tool metadata' ~ td.meta ~ '\\n// Function schemas' ~ td.fns -}}\n    {{- '\\n\\n' -}}\n    {{- 'Here are examples of how to call functions in the tool set. To make parallel tool calls, emit each call as its own message (one tool call per message) in consecutive messages, as shown below:\\n' -}}\n    {{- '(If the tool namespace is not specified, invoke the function directly as `example_function_name_1` rather than `example_tool_name_1.example_function_name_1`)\\n\\n' -}}\n    {{- 'to=example_tool_name_1.example_function_name_1\\n\\n' -}}\n    {{- '<atem:function_calls>\\n<atem:invoke name=\"example_tool_name_1.example_function_name_1\">\\n' -}}\n    {{- '<atem:parameter name=\"example_parameter_1\">value_1</atem:parameter>\\n' -}}\n    {{- '</atem:invoke>\\n</atem:function_calls>\\n\\n' -}}\n    {{- 'to=example_tool_name_2.example_function_name_2\\n\\n' -}}\n    {{- '<atem:function_calls>\\n<atem:invoke name=\"example_tool_name_2.example_function_name_2\">\\n' -}}\n    {{- '<atem:parameter name=\"example_parameter_2\">This is the value for the second parameter\\nthat can span\\n\"multiple\" lines\\n</atem:parameter>\\n' -}}\n    {{- '<atem:parameter name=\"example_parameter_3\">value_3</atem:parameter>\\n' -}}\n    {{- '</atem:invoke>\\n</atem:function_calls>\\n\\n' -}}\n    {{- 'Tool Use Constraints:\\n' -}}\n    {{- 'You can only invoke one tool call in a single message. To invoke multiple tools in parallel, emit them across separate messages in the same assistant turn, one per message.' -}}\n{%- endmacro -%}\n\n{%- macro render_valid_recipients(tools) -%}\n    {%- set rns = namespace(recipients=[]) -%}\n    {{- 'Use the appropriate recipient for each message:\\n\\n' -}}\n    {%- set rns.recipients = rns.recipients + ['\"self\"'] -%}\n    {{- '- \"self\": private reasoning and tool planning.\\n' -}}\n    {%- set rns.recipients = rns.recipients + ['\"commentary\"'] -%}\n    {{- '- \"commentary\": user-visible intermediate updates while the assistant will continue working, including messages sent to the user before or between tool calls.\\n' -}}\n    {%- if tools -%}\n        {%- set rt = namespace(first=none, names=[]) -%}\n        {%- for tool in tools -%}\n            {%- if tool.type is defined and tool.type == 'namespace' -%}\n                {%- set rt.names = rt.names + [tool.name ~ '.*'] -%}\n            {%- elif rt.first is none -%}\n                {%- set rt.first = (tool.function if tool.function is defined else tool).name -%}\n                {%- set rt.names = rt.names + ['[func_name] (e.g., ' ~ rt.first ~ ')'] -%}\n            {%- endif -%}\n        {%- endfor -%}\n        {#- Sorted by code point, as the training renderer does. -#}\n        {%- for name in rt.names | unique(case_sensitive=true) | sort(case_sensitive=true) -%}\n            {%- set rns.recipients = rns.recipients + ['\"' ~ esc_header(name) ~ '\"'] -%}\n        {%- endfor -%}\n        {{- '- \"tool\" or \"[tool name]\": the name of the tool to call.\\n' -}}\n    {%- endif -%}\n    {%- set rns.recipients = rns.recipients + ['\"user\"'] -%}\n    {{- '- \"user\": messages that end the assistant turn, such as a completed response or clarification question that waits for the user\\'s reply; do not use for pre-tool updates or partial responses.\\n' -}}\n    {{- '\\n# Valid recipients: ' ~ rns.recipients | join(', ') ~ '.' -}}\n{%- endmacro -%}\n\n{{- bos_token -}}\n{%- set ns = namespace(instructions=none, rest=messages) -%}\n{%- if messages and messages[0]['role'] in ['system', 'developer'] -%}\n    {%- set ns.instructions = render_content(messages[0]['content'])\n          | replace('Reasoning effort', 'Reasoning strength')\n          | replace('Reasoning Effort', 'Reasoning Strength')\n          | replace('reasoning effort', 'reasoning strength')\n          | replace('REASONING EFFORT', 'REASONING STRENGTH') -%}\n    {%- set ns.rest = messages[1:] -%}\n{%- endif -%}\n{%- set sys = namespace(parts=['You are an open source large language model trained by Meta Superintelligence Labs', 'Knowledge cutoff: ' ~ cutoff_date ~ '.']) -%}\n{%- if current_date -%}\n    {%- set sys.parts = sys.parts + ['Current date: ' ~ current_date ~ '.'] -%}\n{%- endif -%}\n{%- if ns.instructions -%}\n    {%- set sys.parts = sys.parts + [ns.instructions] -%}\n{%- endif -%}\n{%- if tools -%}\n    {%- set sys.parts = sys.parts + [render_tool_defs(tools) | trim] -%}\n{%- endif -%}\n{%- if response_format is defined and response_format is mapping and response_format.get('type') == 'json_schema' and response_format.get('json_schema') is mapping and response_format.json_schema.get('schema') is mapping -%}\n    {%- set sys.parts = sys.parts + [\"In your final response to the user's latest message the output must adhere to the following json schema: \" ~ esc(response_format.json_schema.schema | tojson)] -%}\n{%- endif -%}\n{%- if 'reasoning strength:' not in ((ns.instructions if ns.instructions else '') | lower) -%}\n    {%- set sys.parts = sys.parts + ['Reasoning strength: ' ~ reasoning_effort_map[reasoning_effort] ~ '.'] -%}\n{%- endif -%}\n{%- set sys.parts = sys.parts + [render_valid_recipients(tools) | trim] -%}\n{{- '<|start|>system<|message|>' ~ sys.parts | join('\\n\\n') ~ '<|eot|>' -}}\n{%- for message in ns.rest -%}\n    {%- set role = message['role'] -%}\n    {%- set end_token = '<|eom|>' if (not loop.last and ns.rest[loop.index0 + 1]['role'] == role) else '<|eot|>' -%}\n    {%- if role in ['system', 'developer'] -%}\n        {{- '<|start|>' + role + '<|message|>' -}}\n        {{- render_content(message['content']) -}}\n        {{- '<|eot|>' -}}\n    {%- elif role == 'user' -%}\n        {{- '<|start|>user<|message|>' -}}\n        {%- if message.get('render_timestamp') and message.get('timestamp') -%}\n            {%- set ts = message['timestamp'] -%}\n            {%- if ts is string -%}\n                {{- '[' ~ esc_header(ts) ~ '] ' -}}\n            {%- elif ts.strftime is defined -%}\n                {{- '[' ~ (ts.strftime('%a %Y-%m-%d %H:%M %Z') | trim) ~ '] ' -}}\n            {%- endif -%}\n        {%- endif -%}\n        {{- render_content(message['content']) -}}\n        {{- '<|eot|>' -}}\n    {%- elif role == 'tool' -%}\n        {%- set tname = message.get('name') -%}\n        {%- if not tname -%}\n            {%- set tcid = message.get('tool_call_id') -%}\n            {%- set tns = namespace(name=tcid if tcid else '') -%}\n            {%- for m in messages -%}\n                {%- if m.get('tool_calls') -%}\n                    {%- for tc in m['tool_calls'] -%}\n                        {%- if tcid is not none and tc.id is defined and tc.id == tcid -%}\n                            {%- set tns.name = tc.function.name -%}\n                        {%- endif -%}\n                    {%- endfor -%}\n                {%- endif -%}\n            {%- endfor -%}\n            {%- set tname = tns.name -%}\n        {%- endif -%}\n        {%- if not tname -%}\n            {{- raise_exception('tool message has no name and no matching tool_call_id') -}}\n        {%- endif -%}\n        {{- '<|start|>tool ' -}}{{- esc_header(tname) -}}{{- '<|message|><tool_output name=\"' -}}{{- esc_attr(tname) -}}{{- '\">\\n' -}}\n        {{- render_content(message['content']) -}}\n        {{- '\\n</tool_output><|eot|>' -}}\n    {%- elif role == 'assistant' -%}\n        {%- generation %}\n        {%- set reasoning = message.get('reasoning_content') or message.get('reasoning') -%}\n        {%- if reasoning -%}\n            {{- '<|start|>assistant to=self<|message|>' -}}{{- esc(reasoning) -}}{{- '<|eom|>' -}}\n        {%- endif -%}\n        {%- set body = render_content(message.get('content')) -%}\n        {%- if message.get('tool_calls') -%}\n            {%- if body -%}\n                {{- '<|start|>assistant to=commentary<|message|>' + body + '<|eom|>' -}}\n            {%- endif -%}\n            {%- for tc in message['tool_calls'] -%}\n                {{- '<|start|>assistant to=' -}}{{- esc_header(tc.function.name) -}}{{- '<|message|>' -}}\n                {{- render_atem(tc) -}}\n                {{- (end_token if loop.last else '<|eom|>') -}}\n            {%- endfor -%}\n        {%- elif body or not reasoning -%}\n            {%- set recipient = message.get('recipient') or 'user' -%}\n            {%- if recipient == 'user' -%}\n                {%- set end_turn = true -%}\n            {%- elif recipient in ['self', 'commentary'] -%}\n                {%- set end_turn = false -%}\n            {%- elif message.get('end_turn') is not none -%}\n                {%- set end_turn = message.get('end_turn') -%}\n            {%- else -%}\n                {%- set end_turn = false -%}\n            {%- endif -%}\n            {{- '<|start|>assistant to=' -}}{{- esc_header(recipient) -}}{{- '<|message|>' -}}\n            {{- body -}}\n            {{- ('<|eot|>' if end_turn else '<|eom|>') -}}\n        {%- endif -%}\n        {%- endgeneration %}\n    {%- endif -%}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{- '<|start|>assistant' -}}\n{%- endif -%}",
+      "chat_template_caps": {
+        "reasoning_effort_levels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "reasoning_effort_rejected": [
+          "minimal",
+          "max"
+        ],
+        "supports_object_arguments": true,
+        "supports_parallel_tool_calls": true,
+        "supports_preserve_reasoning": true,
+        "supports_reasoning_effort": true,
+        "supports_string_content": true,
+        "supports_system_role": true,
+        "supports_tool_calls": true,
+        "supports_tools": true,
+        "supports_typed_content": true
+      },
+      "cors_proxy_enabled": false,
+      "default_generation_settings": {
+        "n_ctx": 131072,
+        "params": {
+          "frequency_penalty": 0.0,
+          "max_tokens": -1,
+          "min_p": 0.0,
+          "n_predict": -1,
+          "presence_penalty": 1.5,
+          "repeat_penalty": 1.0,
+          "temperature": 0.699999988079071,
+          "top_k": 20,
+          "top_p": 0.800000011920929
+        }
+      },
+      "endpoint_metrics": false,
+      "endpoint_props": false,
+      "endpoint_slots": true,
+      "eos_token": "<|end_of_text|>",
+      "execution": {
+        "mode": "single",
+        "monitor_devices": [
+          {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "pci_bus_id": "0000:69:03.0"
+          }
+        ]
+      },
+      "is_sleeping": false,
+      "kvmem": {
+        "block_tokens": 32,
+        "conversation_bytes_max": 0,
+        "conversation_cpu_bytes": 0,
+        "defaults": {
+          "chat_template_kwargs": {
+            "enable_thinking": false,
+            "reasoning_effort": "low"
+          },
+          "enable_thinking": false,
+          "reasoning_budget_tokens": -1
+        },
+        "enabled": true,
+        "generation_limit": 131072,
+        "parallel": 1,
+        "recent_source": "auto",
+        "recent_tokens": 1024,
+        "retained_sessions_limit": 4,
+        "sampling": {
+          "non_thinking": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "presence_penalty": 1.5,
+            "repeat_penalty": 1.0,
+            "temperature": 0.699999988079071,
+            "top_k": 20,
+            "top_p": 0.800000011920929
+          },
+          "thinking": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "temperature": 1.0,
+            "top_k": 20,
+            "top_p": 0.949999988079071
+          }
+        },
+        "sink_source": "auto",
+        "sink_tokens": 1024,
+        "usage": {
+          "active_sessions": 0,
+          "actual_reuse_tokens": 116631,
+          "bytes": 3718346388,
+          "bytes_max": 0,
+          "cache_below_minimum": 0,
+          "cache_candidate_tokens": 43031,
+          "cache_min_tokens": 0,
+          "cache_semantics_revision": 2,
+          "content_cache_revision": 1,
+          "count": 7,
+          "cpu_arena_accounting_scope": "configured_per_store_commitments; active+parked+inflight; separate_from_raw_H_D_and_RSS",
+          "cpu_arena_budget_bytes": 0,
+          "cpu_arena_charged_bytes": 0,
+          "cpu_arena_live_charge_bytes": 0,
+          "cpu_arena_per_store_bytes": 0,
+          "cpu_arena_reservation_failures": 0,
+          "cpu_arena_reserved_bytes": 0,
+          "disk_payload_bytes": 0,
+          "evictions": 152,
+          "extends": 0,
+          "forks": 159,
+          "history_capacity_evictions": 0,
+          "history_hits": 149,
+          "history_misses": 10,
+          "history_retention_evictions": 152,
+          "host_payload_bytes": 327235584,
+          "max": 4,
+          "native_logical_bytes": 969486336,
+          "own_history_hits": 55,
+          "peak_admitted_requests": 1,
+          "physical_payload_bytes": 327235584,
+          "planned_reuse_tokens": 116631,
+          "resident_reuses": 55,
+          "retained_groups": 4,
+          "retained_sessions": 4,
+          "retained_sessions_limit": 4,
+          "retained_snapshot_count": 7,
+          "retained_snapshot_limit": 8,
+          "session_limit_kind": "content_groups",
+          "shared_forks": 149,
+          "shared_history_hits": 94,
+          "shared_prefix_fork_supported": true,
+          "sharing_credit_lower_bound_bytes": 642250752,
+          "snapshot_fork_host_bytes_scope": "logical_host_including_shared_payload",
+          "snapshot_fork_logical_host_bytes": 8499603184,
+          "snapshot_fork_us": 5830247,
+          "switches": 158
+        },
+        "vision": {
+          "device": "auto",
+          "enabled": false,
+          "gpu": true,
+          "projector": "",
+          "video_fps": 2.0
+        }
+      },
+      "lora": null,
+      "media_marker": "<__media__>",
+      "modalities": {
+        "audio": false,
+        "video": false,
+        "vision": false
+      },
+      "model_alias": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "model_ftype": "",
+      "model_name": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "model_path": "/project/fileset/c20250401/240102011/wzx/glimmer-q3-eval/models/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+      "role": "model",
+      "speculative": {
+        "adaptive": false,
+        "algorithm": "dflash2",
+        "capabilities": [
+          {
+            "adaptive": false,
+            "algorithm": "mtp",
+            "draft_asset": "optional_gguf",
+            "max_concurrency": 8,
+            "max_devices": 8,
+            "max_draft_tokens": 5,
+            "ngram": false
+          },
+          {
+            "adaptive": false,
+            "algorithm": "dflash2",
+            "draft_asset": "required_gguf",
+            "max_concurrency": 8,
+            "max_devices": 1,
+            "max_draft_tokens": 5,
+            "ngram": false
+          }
+        ],
+        "draft_tokens": 5,
+        "enabled": true,
+        "ngram_draft_tokens": 0,
+        "schema_version": 1,
+        "statistics": {
+          "acceptance_rate": 0.5653932584269663,
+          "accepted_tokens": 61642,
+          "drafted_tokens": 109025,
+          "fallback_steps": 0,
+          "generated_tokens": 83310,
+          "requests": 159,
+          "rounds": 21815,
+          "scope": "completed_requests"
+        }
+      },
+      "total_slots": 1,
+      "ui": true,
+      "ui_settings": {}
+    }
+  }
+}

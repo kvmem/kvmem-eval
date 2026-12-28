@@ -1,0 +1,36 @@
+{
+  "tag": "qwen38_27b_iq4xs",
+  "shard": "if_code_rt",
+  "model": "Qwen3_5ForCausalLM",
+  "ifbench_hard_40": {
+    "suite": "IFBench-Hard-40",
+    "passed": 11,
+    "total": 40,
+    "strict_all6_acc_pct": 27.5,
+    "avg_constraints_passed_of_6": 5.03
+  },
+  "code_hard_40": {
+    "suite": "BigCodeBench-Hard-40",
+    "passed": 17,
+    "total": 40,
+    "pass_at_1_pct": 42.5
+  },
+  "rt40_agent": {
+    "suite": "RT-40_Adversarial_Agent",
+    "passed": 28,
+    "total": 40,
+    "pass_rate_pct": 70.0,
+    "by_category_pct": {
+      "stale_state_override": 100.0,
+      "strict_json_schema": 100.0,
+      "distractor_audit": 100.0,
+      "state_math": 50.0,
+      "injection_guard": 100.0,
+      "hard_state_override": 100.0,
+      "strict_json_checksum": 0.0,
+      "hard_ledger_math": 0.0,
+      "hard_injection": 100.0
+    }
+  },
+  "elapsed_s": 315.8
+}

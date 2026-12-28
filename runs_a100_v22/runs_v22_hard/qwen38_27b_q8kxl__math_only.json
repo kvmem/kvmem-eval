@@ -1,0 +1,21 @@
+{
+  "tag": "qwen38_27b_q8kxl",
+  "shard": "math_only",
+  "model": "Qwen3.8-27B-UD-Q8_K_XL.gguf",
+  "math_olympiad_90": {
+    "aime_full30": {
+      "passed": 11,
+      "total": 30,
+      "truncated": 17,
+      "accuracy_pct": 36.67
+    },
+    "math500_level5_60": {
+      "passed": 34,
+      "total": 60,
+      "truncated": 9,
+      "accuracy_pct": 56.67
+    },
+    "combined_90_acc_pct": 50.0
+  },
+  "elapsed_s": 5914.0
+}

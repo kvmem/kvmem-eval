@@ -1,0 +1,29 @@
+{
+  "tag": "glimmer_exl3_3.35bpw",
+  "shard": "math_stem",
+  "model": "Muse-Glimmer-1.5-30B-EXL3-KFC-3.35bpw.gguf",
+  "math_olympiad_90": {
+    "aime_full30": {
+      "passed": 21,
+      "total": 30,
+      "accuracy_pct": 70.0
+    },
+    "math500_level5_60": {
+      "passed": 39,
+      "total": 60,
+      "accuracy_pct": 65.0
+    },
+    "combined_90_acc_pct": 66.67
+  },
+  "stem_phd_80": {
+    "suite": "MMLU-Pro-STEM-10Choice-80",
+    "passed": 71,
+    "total": 80,
+    "accuracy_pct": 88.75,
+    "by_category_pct": {
+      "chemistry": 83.3,
+      "math": 96.9
+    }
+  },
+  "elapsed_s": 1998.2
+}

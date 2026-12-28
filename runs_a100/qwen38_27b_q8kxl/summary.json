@@ -1,0 +1,1667 @@
+{
+  "tag": "qwen38_27b_q8kxl",
+  "model": "qwen38_27b_q8kxl",
+  "tier": "standard",
+  "base_url": "http://127.0.0.1:18367",
+  "timestamp": "2026-12-26T11:19:57Z",
+  "layer2": {
+    "ruler_nolima": {
+      "ruler_summary": {
+        "samples": 20,
+        "exact_pass_pct": 100.0,
+        "recall_pct": 100.0
+      },
+      "nolima_summary": {
+        "samples": 8,
+        "exact_pass_pct": 100.0,
+        "recall_pct": 100.0
+      },
+      "by_length": {
+        "32K": {
+          "samples": 14,
+          "exact_pass_pct": 100.0,
+          "recall_pct": 100.0
+        },
+        "64K": {
+          "samples": 14,
+          "exact_pass_pct": 100.0,
+          "recall_pct": 100.0
+        }
+      },
+      "results": [
+        {
+          "id": "ruler_niah_multikey_32k_1",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21829,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 19047.6,
+          "reply_preview": "VAL_939185"
+        },
+        {
+          "id": "ruler_niah_multikey_32k_2",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21857,
+          "cache_hit_rate": 0.0,
+          "wall_ms": 19305.0,
+          "reply_preview": "VAL_346549"
+        },
+        {
+          "id": "ruler_niah_multivalue_32k_1",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 32768,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 21995,
+          "cache_hit_rate": 0.1,
+          "wall_ms": 20730.2,
+          "reply_preview": "Based on the text provided, the four passcodes assigned to VAULT_730 are:  1. NUM_19912 2. NUM_62487 3. NUM_48649 4. NUM_28679"
+        },
+        {
+          "id": "ruler_niah_multivalue_32k_2",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 32768,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 21896,
+          "cache_hit_rate": 0.1,
+          "wall_ms": 20633.4,
+          "reply_preview": "Based on the text provided, the four passcodes assigned to VAULT_776 are:  1. NUM_29182 2. NUM_64420 3. NUM_84797 4. NUM_91874"
+        },
+        {
+          "id": "ruler_vt_32k_1",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 32768,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 21979,
+          "cache_hit_rate": 0.1,
+          "wall_ms": 27267.6,
+          "reply_preview": "Based on the text provided, here is the chain of variable assignments:  1.  `ASSIGNMENT: VAR_A94 = 60069.`     *   **VAR_A94** holds the value **60069**. 2.  `ASSIGNMENT: VAR_B30 ="
+        },
+        {
+          "id": "ruler_vt_32k_2",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 32768,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 21915,
+          "cache_hit_rate": 0.1,
+          "wall_ms": 26494.8,
+          "reply_preview": "Based on the text provided, here is the chain of variable assignments:  1.  `ASSIGNMENT: VAR_A44 = 13697.`     *   **VAR_A44** holds the value **13697**. 2.  `ASSIGNMENT: VAR_B94 ="
+        },
+        {
+          "id": "ruler_fwe_32k_1",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 32768,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 22316,
+          "cache_hit_rate": 0.09,
+          "wall_ms": 24528.2,
+          "reply_preview": "Based on the text provided, the three coded tags that appear most frequently are:  1.  **mnb870** 2.  **vkp607** 3.  **zqx844**  (Note: While other tags such as dtr227, dtr778, dtr"
+        },
+        {
+          "id": "ruler_fwe_32k_2",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 32768,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 22408,
+          "cache_hit_rate": 0.09,
+          "wall_ms": 20618.8,
+          "reply_preview": "Based on the text provided, the three coded tags that appear most frequently (10 times each) are:  1.  **mnb971** 2.  **vkp562** 3.  **zqx683**"
+        },
+        {
+          "id": "ruler_qa_32k_1",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21947,
+          "cache_hit_rate": 0.1,
+          "wall_ms": 18857.3,
+          "reply_preview": "FREQ-1963"
+        },
+        {
+          "id": "ruler_qa_32k_2",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21860,
+          "cache_hit_rate": 0.1,
+          "wall_ms": 19535.4,
+          "reply_preview": "FREQ-6982"
+        },
+        {
+          "id": "ruler_niah_multikey_64k_1",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43514,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 41128.1,
+          "reply_preview": "VAL_180652"
+        },
+        {
+          "id": "ruler_niah_multikey_64k_2",
+          "suite": "ruler",
+          "task": "niah_multikey",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43594,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 43072.2,
+          "reply_preview": "VAL_219946"
+        },
+        {
+          "id": "ruler_niah_multivalue_64k_1",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 65536,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 43471,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 43801.9,
+          "reply_preview": "Based on the text provided, the four passcodes assigned to VAULT_376 are:  1. NUM_45889 2. NUM_89371 3. NUM_59138 4. NUM_84291"
+        },
+        {
+          "id": "ruler_niah_multivalue_64k_2",
+          "suite": "ruler",
+          "task": "niah_multivalue",
+          "target_tokens": 65536,
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "prompt_tokens": 43743,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 43635.2,
+          "reply_preview": "Based on the text provided, the four passcodes assigned to VAULT_215 are:  1. NUM_47671 2. NUM_34427 3. NUM_25467 4. NUM_76520"
+        },
+        {
+          "id": "ruler_vt_64k_1",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 65536,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 43630,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 50029.3,
+          "reply_preview": "Based on the text provided, here is the chain of variable assignments:  1.  `ASSIGNMENT: VAR_A36 = 99813.`     *   **VAR_A36** holds the value **99813**. 2.  `ASSIGNMENT: VAR_B57 ="
+        },
+        {
+          "id": "ruler_vt_64k_2",
+          "suite": "ruler",
+          "task": "vt",
+          "target_tokens": 65536,
+          "hits": 5,
+          "total": 5,
+          "passed": true,
+          "prompt_tokens": 43456,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 51232.1,
+          "reply_preview": "Based on the text provided, here is the chain of variable assignments:  1.  `ASSIGNMENT: VAR_A20 = 51848.`     *   **VAR_A20** holds the value **51848**. 2.  `ASSIGNMENT: VAR_B41 ="
+        },
+        {
+          "id": "ruler_fwe_64k_1",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 65536,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 43979,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 51819.9,
+          "reply_preview": "Based on the text provided, the three coded tags that appear most frequently are:  1.  **vkp965** 2.  **mnb571** 3.  **zqx327**  (Note: While other tags such as dtr546, dtr672, dtr"
+        },
+        {
+          "id": "ruler_fwe_64k_2",
+          "suite": "ruler",
+          "task": "fwe",
+          "target_tokens": 65536,
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "prompt_tokens": 44125,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 46482.9,
+          "reply_preview": "Based on the text provided, the three coded tags that appear most frequently (10 times each) are:  1.  **mnb358** 2.  **zqx824** 3.  **vkp627**"
+        },
+        {
+          "id": "ruler_qa_64k_1",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43467,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 42082.1,
+          "reply_preview": "FREQ-5310"
+        },
+        {
+          "id": "ruler_qa_64k_2",
+          "suite": "ruler",
+          "task": "qa",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43490,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 41899.0,
+          "reply_preview": "FREQ-9321"
+        },
+        {
+          "id": "nolima_32k_1",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21777,
+          "cache_hit_rate": 0.1,
+          "wall_ms": 19096.0,
+          "reply_preview": "Dr. Lin"
+        },
+        {
+          "id": "nolima_32k_2",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21833,
+          "cache_hit_rate": 0.1,
+          "wall_ms": 19103.4,
+          "reply_preview": "Captain Morita"
+        },
+        {
+          "id": "nolima_32k_3",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21811,
+          "cache_hit_rate": 0.1,
+          "wall_ms": 18483.8,
+          "reply_preview": "Ingrid"
+        },
+        {
+          "id": "nolima_32k_4",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 32768,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 21926,
+          "cache_hit_rate": 0.1,
+          "wall_ms": 19011.3,
+          "reply_preview": "Rafael"
+        },
+        {
+          "id": "nolima_64k_1",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43530,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 41336.2,
+          "reply_preview": "Dr. Lin"
+        },
+        {
+          "id": "nolima_64k_2",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43598,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 41261.7,
+          "reply_preview": "Captain Morita"
+        },
+        {
+          "id": "nolima_64k_3",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43474,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 41254.5,
+          "reply_preview": "Ingrid"
+        },
+        {
+          "id": "nolima_64k_4",
+          "suite": "nolima",
+          "task": "semantic_nonlexical",
+          "target_tokens": 65536,
+          "hits": 1,
+          "total": 1,
+          "passed": true,
+          "prompt_tokens": 43619,
+          "cache_hit_rate": 0.05,
+          "wall_ms": 41608.5,
+          "reply_preview": "Rafael"
+        }
+      ]
+    },
+    "ifeval": {
+      "prompts": 25,
+      "prompt_strict_acc_pct": 88.0,
+      "instruction_strict_acc_pct": 92.16,
+      "results": [
+        {
+          "id": "if_01_json_only_keys",
+          "constraints_passed": 3,
+          "constraints_total": 3,
+          "strict_pass": true,
+          "details": {
+            "raw_json_only": true,
+            "exact_keys": true,
+            "valid_true": true
+          },
+          "wall_ms": 1183.4,
+          "reply_preview": "{\"engine\":\"default\",\"budget\":0,\"valid\":true}"
+        },
+        {
+          "id": "if_02_exact_4_bullets_no_word",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "exact_4_bullets": true,
+            "forbidden_memory": true
+          },
+          "wall_ms": 3319.0,
+          "reply_preview": "- Traditional inference allocates contiguous storage for key-value pairs, leading to significant fragmentation and wasted space as sequences grow dynamically.\\n"
+        },
+        {
+          "id": "if_03_word_count_range",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "words_45_65": true,
+            "has_draft_model": true
+          },
+          "wall_ms": 2040.2,
+          "reply_preview": "Speculative decoding accelerates large language model inference by using a smaller draft model to propose tokens. The larger target model then verifies these pr"
+        },
+        {
+          "id": "if_04_all_uppercase",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "all_uppercase": true,
+            "has_85": true
+          },
+          "wall_ms": 1932.9,
+          "reply_preview": "IF YOUR GPU TEMPERATURE EXCEEDS 85 DEGREES CELSIUS, IT WILL THERMALLY THROTTLE TO PREVENT DAMAGE. MONITOR YOUR HEAT SINKS AND FANS REGULARLY TO MAINTAIN OPTIMAL"
+        },
+        {
+          "id": "if_05_3_paragraphs_separator",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "exact_2_seps": true,
+            "has_hessian": true
+          },
+          "wall_ms": 7803.8,
+          "reply_preview": "The first stage involves analyzing the model's weight distribution to determine optimal quantization parameters, such as scale factors and zero points. This pha"
+        },
+        {
+          "id": "if_06_no_commas",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "zero_commas": true,
+            "min_25_words": true
+          },
+          "wall_ms": 1310.5,
+          "reply_preview": "KL divergence measures the difference between two probability distributions. It is asymmetric because it treats the true distribution and the approximate one di"
+        },
+        {
+          "id": "if_07_exact_title_brackets",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "starts_with_title": true,
+            "has_1_and_2": true
+          },
+          "wall_ms": 3533.2,
+          "reply_preview": "<<EXL3 vs GGUF>>\\n\\n1. EXL3 is a quantization format designed for high-performance inference that typically offers superior accuracy and speed compared to stand"
+        },
+        {
+          "id": "if_08_zh_strict_table",
+          "constraints_passed": 3,
+          "constraints_total": 3,
+          "strict_pass": true,
+          "details": {
+            "has_header": true,
+            "exact_3_data_rows": true,
+            "no_word_test": true
+          },
+          "wall_ms": 2057.6,
+          "reply_preview": "| 维度 | 指标 | 阈值 |\\n| :--- | :--- | :--- |\\n| 性能 | 响应时间 | 200毫秒 |\\n| 安全 | 漏洞数量 | 0个 |\\n| 质量 | 错误率 | 1% |"
+        },
+        {
+          "id": "if_09_json_array_length5",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "raw_json": true,
+            "len_5_primes": true
+          },
+          "wall_ms": 843.7,
+          "reply_preview": "[23, 29, 31, 37, 41]"
+        },
+        {
+          "id": "if_10_end_exact_postscript",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "ends_exact": true,
+            "mentions_oom": true
+          },
+          "wall_ms": 2546.3,
+          "reply_preview": "1. Use `torch.cuda.empty_cache()` to clear unused memory and monitor allocation with `nvidia-smi` or PyTorch's profiler.\\n2. Reduce batch size or enable gradien"
+        },
+        {
+          "id": "if_11_keyword_frequency",
+          "constraints_passed": 1,
+          "constraints_total": 2,
+          "strict_pass": false,
+          "details": {
+            "page_ge_3": false,
+            "disk_eq_0": true
+          },
+          "wall_ms": 2371.9,
+          "reply_preview": "Maintaining cache coherence is essential for ensuring that every processor sees a consistent view of memory. When a core updates a specific data page, the syste"
+        },
+        {
+          "id": "if_12_lowercase_only",
+          "constraints_passed": 1,
+          "constraints_total": 2,
+          "strict_pass": false,
+          "details": {
+            "strict_lowercase": true,
+            "min_30_words": false
+          },
+          "wall_ms": 1123.3,
+          "reply_preview": "rotary positional embeddings encode position by rotating query and key vectors, allowing the model to understand relative distances between tokens without addin"
+        },
+        {
+          "id": "if_13_two_sections_exact",
+          "constraints_passed": 1,
+          "constraints_total": 1,
+          "strict_pass": true,
+          "details": {
+            "exact_2_h2": true
+          },
+          "wall_ms": 3267.5,
+          "reply_preview": "## Pros\\n3-bit quantization significantly reduces memory footprint and computational overhead, enabling faster inference speeds on hardware with limited resourc"
+        },
+        {
+          "id": "if_14_csv_no_header",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "no_fence": true,
+            "exact_4_csv_lines": true
+          },
+          "wall_ms": 1996.7,
+          "reply_preview": "NVIDIA GeForce RTX 4090,24,Ada Lovelace\\nNVIDIA GeForce RTX 3080,10,Ampere\\nAMD Radeon RX 7900 XTX,24,RDNA 3\\nIntel Arc A770,16,Alchemist"
+        },
+        {
+          "id": "if_15_zh_char_budget",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "zh_len_60_100": true,
+            "has_recall_zh": true
+          },
+          "wall_ms": 1571.7,
+          "reply_preview": "长上下文检索注意力机制旨在从海量文本中精准定位关键信息。它通过优化计算效率，显著提升模型对远距离依赖关系的捕捉能力，从而大幅提高复杂任务中的召回率与准确性，为大规模语言处理提供高效支撑。"
+        },
+        {
+          "id": "if_16_quoted_entire_reply",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "wrapped_quotes": true,
+            "mentions_top1": true
+          },
+          "wall_ms": 1407.5,
+          "reply_preview": "\"Top-1 Agreement measures the percentage of instances where the top-ranked prediction from a model exactly matches the ground truth label, serving as a standard"
+        },
+        {
+          "id": "if_17_yaml_kv_only",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "no_fence": true,
+            "all_4_keys": true
+          },
+          "wall_ms": 964.4,
+          "reply_preview": "model: unknown\\nbits: 0\\nkld: 0.0\\npassed: false"
+        },
+        {
+          "id": "if_18_exact_3_sentences",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "no_bullets": true,
+            "exact_3_sentences": true
+          },
+          "wall_ms": 2375.4,
+          "reply_preview": "FlashAttention partitions the query, key, and value matrices into smaller blocks that fit entirely within the GPU's fast on-chip SRAM. It processes these tiles "
+        },
+        {
+          "id": "if_19_letter_repeat_avoid",
+          "constraints_passed": 0,
+          "constraints_total": 2,
+          "strict_pass": false,
+          "details": {
+            "min_20_words": false,
+            "no_z_or_q": false
+          },
+          "wall_ms": 664.6,
+          "reply_preview": "This rapid lookup structure enables swift data retrieval by organizing records for immediate access."
+        },
+        {
+          "id": "if_20_nested_json_schema",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "raw_json": true,
+            "schema_valid": true
+          },
+          "wall_ms": 1157.3,
+          "reply_preview": "{\"metrics\": {\"kld\": 0.5, \"top1\": 0.9}, \"tags\": [\"json\", \"data\", \"output\"]}"
+        },
+        {
+          "id": "if_21_start_and_end_exact",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "starts_exact": true,
+            "ends_exact": true
+          },
+          "wall_ms": 1613.9,
+          "reply_preview": "START_BENCH: Perplexity measures how well a probability model predicts a sample. It is essentially the average negative log-likelihood of the data, where lower "
+        },
+        {
+          "id": "if_22_exact_2_paragraphs",
+          "constraints_passed": 3,
+          "constraints_total": 3,
+          "strict_pass": true,
+          "details": {
+            "exact_2_paras": true,
+            "pcie_in_p1": true,
+            "latency_in_p2": true
+          },
+          "wall_ms": 4598.1,
+          "reply_preview": "Synchronous GPU offloading requires the CPU to wait for data transfer operations over the PCIe bus to complete before proceeding with subsequent computations, c"
+        },
+        {
+          "id": "if_23_zh_numbered_5",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "has_1_to_5": true,
+            "each_le_35": true
+          },
+          "wall_ms": 1994.0,
+          "reply_preview": "1. 选择与模型架构匹配的量化方案。\\n2. 评估不同精度下的性能损失程度。\\n3. 验证推理速度提升与显存占用变化。\\n4. 确保评测数据集覆盖典型应用场景。\\n5. 对比多种量化算法的鲁棒性表现。"
+        },
+        {
+          "id": "if_24_code_fence_python_only",
+          "constraints_passed": 2,
+          "constraints_total": 2,
+          "strict_pass": true,
+          "details": {
+            "only_py_fence": true,
+            "has_def_clamp": true
+          },
+          "wall_ms": 976.9,
+          "reply_preview": "```python\\ndef clamp(x, lo, hi):\\n    return max(lo, min(hi, x))\\n```"
+        },
+        {
+          "id": "if_25_strict_key_order_summary",
+          "constraints_passed": 1,
+          "constraints_total": 1,
+          "strict_pass": true,
+          "details": {
+            "exact_3_prefixed_lines": true
+          },
+          "wall_ms": 718.9,
+          "reply_preview": "STATUS: PASS\\nSCORE: 100\\nNOTE: All criteria met"
+        }
+      ]
+    },
+    "builtin_tool_chain": {
+      "task": "builtin_4step_tool_chain",
+      "steps": 3,
+      "called_lookup": true,
+      "called_quota_with_exact_id": true,
+      "passed": true,
+      "reply_preview": "The active KVMem token budget for **reranker-prod** (service_id 4092) is **32,768 tokens**, with a generation reserve of 4,096 tokens."
+    },
+    "academic": {
+      "gpqa_diamond": {
+        "benchmark": "gpqa_diamond",
+        "name": "GPQA-Diamond",
+        "venue": "COLM 2024",
+        "samples": 25,
+        "passed": 12,
+        "accuracy_pct": 48.0,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 22111.9,
+            "detail": ""
+          },
+          {
+            "idx": 1,
+            "passed": false,
+            "wall_ms": 56195.7,
+            "detail": ""
+          },
+          {
+            "idx": 2,
+            "passed": true,
+            "wall_ms": 25573.7,
+            "detail": ""
+          },
+          {
+            "idx": 3,
+            "passed": true,
+            "wall_ms": 49697.5,
+            "detail": ""
+          },
+          {
+            "idx": 4,
+            "passed": false,
+            "wall_ms": 55920.3,
+            "detail": ""
+          },
+          {
+            "idx": 5,
+            "passed": false,
+            "wall_ms": 56329.5,
+            "detail": ""
+          },
+          {
+            "idx": 6,
+            "passed": false,
+            "wall_ms": 56038.6,
+            "detail": ""
+          },
+          {
+            "idx": 7,
+            "passed": false,
+            "wall_ms": 55944.3,
+            "detail": ""
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 36070.6,
+            "detail": ""
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 56215.2,
+            "detail": ""
+          },
+          {
+            "idx": 10,
+            "passed": false,
+            "wall_ms": 56507.4,
+            "detail": ""
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 14309.2,
+            "detail": ""
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 56248.5,
+            "detail": ""
+          },
+          {
+            "idx": 13,
+            "passed": true,
+            "wall_ms": 21991.5,
+            "detail": ""
+          },
+          {
+            "idx": 14,
+            "passed": false,
+            "wall_ms": 30541.6,
+            "detail": ""
+          },
+          {
+            "idx": 15,
+            "passed": false,
+            "wall_ms": 55950.1,
+            "detail": ""
+          },
+          {
+            "idx": 16,
+            "passed": false,
+            "wall_ms": 56379.2,
+            "detail": ""
+          },
+          {
+            "idx": 17,
+            "passed": true,
+            "wall_ms": 35662.1,
+            "detail": ""
+          },
+          {
+            "idx": 18,
+            "passed": false,
+            "wall_ms": 55924.5,
+            "detail": ""
+          },
+          {
+            "idx": 19,
+            "passed": true,
+            "wall_ms": 41072.8,
+            "detail": ""
+          },
+          {
+            "idx": 20,
+            "passed": true,
+            "wall_ms": 39770.9,
+            "detail": ""
+          },
+          {
+            "idx": 21,
+            "passed": false,
+            "wall_ms": 56353.0,
+            "detail": ""
+          },
+          {
+            "idx": 22,
+            "passed": false,
+            "wall_ms": 56156.0,
+            "detail": ""
+          },
+          {
+            "idx": 23,
+            "passed": true,
+            "wall_ms": 33904.4,
+            "detail": ""
+          },
+          {
+            "idx": 24,
+            "passed": false,
+            "wall_ms": 56609.8,
+            "detail": ""
+          }
+        ]
+      },
+      "aime": {
+        "benchmark": "aime",
+        "name": "AIME 2024/2025",
+        "venue": "Competition Math Standard",
+        "samples": 15,
+        "passed": 5,
+        "accuracy_pct": 33.33,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 39233.9,
+            "detail": ""
+          },
+          {
+            "idx": 1,
+            "passed": false,
+            "wall_ms": 56429.9,
+            "detail": ""
+          },
+          {
+            "idx": 2,
+            "passed": false,
+            "wall_ms": 56327.2,
+            "detail": ""
+          },
+          {
+            "idx": 3,
+            "passed": false,
+            "wall_ms": 56259.4,
+            "detail": ""
+          },
+          {
+            "idx": 4,
+            "passed": false,
+            "wall_ms": 56149.1,
+            "detail": ""
+          },
+          {
+            "idx": 5,
+            "passed": false,
+            "wall_ms": 56488.0,
+            "detail": ""
+          },
+          {
+            "idx": 6,
+            "passed": false,
+            "wall_ms": 56399.5,
+            "detail": ""
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 42018.0,
+            "detail": ""
+          },
+          {
+            "idx": 8,
+            "passed": false,
+            "wall_ms": 56243.8,
+            "detail": ""
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 26962.6,
+            "detail": ""
+          },
+          {
+            "idx": 10,
+            "passed": false,
+            "wall_ms": 56104.3,
+            "detail": ""
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 33260.4,
+            "detail": ""
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 37953.8,
+            "detail": ""
+          },
+          {
+            "idx": 13,
+            "passed": false,
+            "wall_ms": 56475.5,
+            "detail": ""
+          },
+          {
+            "idx": 14,
+            "passed": false,
+            "wall_ms": 56333.1,
+            "detail": ""
+          }
+        ]
+      },
+      "math500": {
+        "benchmark": "math500",
+        "name": "MATH-500",
+        "venue": "ICLR 2024 (OpenAI PRM800K)",
+        "samples": 30,
+        "passed": 25,
+        "accuracy_pct": 83.33,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 43333.4,
+            "detail": ""
+          },
+          {
+            "idx": 1,
+            "passed": true,
+            "wall_ms": 10199.0,
+            "detail": ""
+          },
+          {
+            "idx": 2,
+            "passed": true,
+            "wall_ms": 20540.5,
+            "detail": ""
+          },
+          {
+            "idx": 3,
+            "passed": true,
+            "wall_ms": 8913.4,
+            "detail": ""
+          },
+          {
+            "idx": 4,
+            "passed": true,
+            "wall_ms": 25960.8,
+            "detail": ""
+          },
+          {
+            "idx": 5,
+            "passed": true,
+            "wall_ms": 18113.3,
+            "detail": ""
+          },
+          {
+            "idx": 6,
+            "passed": false,
+            "wall_ms": 56283.2,
+            "detail": ""
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 19561.4,
+            "detail": ""
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 28888.7,
+            "detail": ""
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 29939.3,
+            "detail": ""
+          },
+          {
+            "idx": 10,
+            "passed": true,
+            "wall_ms": 15461.0,
+            "detail": ""
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 50602.4,
+            "detail": ""
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 10186.9,
+            "detail": ""
+          },
+          {
+            "idx": 13,
+            "passed": false,
+            "wall_ms": 16383.7,
+            "detail": ""
+          },
+          {
+            "idx": 14,
+            "passed": false,
+            "wall_ms": 14209.9,
+            "detail": ""
+          },
+          {
+            "idx": 15,
+            "passed": true,
+            "wall_ms": 19565.9,
+            "detail": ""
+          },
+          {
+            "idx": 16,
+            "passed": true,
+            "wall_ms": 20686.5,
+            "detail": ""
+          },
+          {
+            "idx": 17,
+            "passed": true,
+            "wall_ms": 45126.1,
+            "detail": ""
+          },
+          {
+            "idx": 18,
+            "passed": true,
+            "wall_ms": 13201.0,
+            "detail": ""
+          },
+          {
+            "idx": 19,
+            "passed": true,
+            "wall_ms": 54452.4,
+            "detail": ""
+          },
+          {
+            "idx": 20,
+            "passed": true,
+            "wall_ms": 8757.1,
+            "detail": ""
+          },
+          {
+            "idx": 21,
+            "passed": true,
+            "wall_ms": 14021.4,
+            "detail": ""
+          },
+          {
+            "idx": 22,
+            "passed": true,
+            "wall_ms": 9321.5,
+            "detail": ""
+          },
+          {
+            "idx": 23,
+            "passed": false,
+            "wall_ms": 56199.4,
+            "detail": ""
+          },
+          {
+            "idx": 24,
+            "passed": true,
+            "wall_ms": 16006.8,
+            "detail": ""
+          },
+          {
+            "idx": 25,
+            "passed": true,
+            "wall_ms": 9666.2,
+            "detail": ""
+          },
+          {
+            "idx": 26,
+            "passed": true,
+            "wall_ms": 22472.8,
+            "detail": ""
+          },
+          {
+            "idx": 27,
+            "passed": true,
+            "wall_ms": 22179.5,
+            "detail": ""
+          },
+          {
+            "idx": 28,
+            "passed": true,
+            "wall_ms": 21498.5,
+            "detail": ""
+          },
+          {
+            "idx": 29,
+            "passed": false,
+            "wall_ms": 55857.3,
+            "detail": ""
+          }
+        ]
+      },
+      "evalplus_humaneval": {
+        "benchmark": "evalplus_humaneval",
+        "name": "EvalPlus HumanEval+",
+        "venue": "NeurIPS 2023",
+        "samples": 20,
+        "passed": 20,
+        "accuracy_pct": 100.0,
+        "results": [
+          {
+            "idx": 0,
+            "passed": true,
+            "wall_ms": 5076.9,
+            "detail": "ok"
+          },
+          {
+            "idx": 1,
+            "passed": true,
+            "wall_ms": 6652.1,
+            "detail": "ok"
+          },
+          {
+            "idx": 2,
+            "passed": true,
+            "wall_ms": 2974.3,
+            "detail": "ok"
+          },
+          {
+            "idx": 3,
+            "passed": true,
+            "wall_ms": 4613.0,
+            "detail": "ok"
+          },
+          {
+            "idx": 4,
+            "passed": true,
+            "wall_ms": 5041.9,
+            "detail": "ok"
+          },
+          {
+            "idx": 5,
+            "passed": true,
+            "wall_ms": 4472.3,
+            "detail": "ok"
+          },
+          {
+            "idx": 6,
+            "passed": true,
+            "wall_ms": 6042.9,
+            "detail": "ok"
+          },
+          {
+            "idx": 7,
+            "passed": true,
+            "wall_ms": 3412.6,
+            "detail": "ok"
+          },
+          {
+            "idx": 8,
+            "passed": true,
+            "wall_ms": 4811.9,
+            "detail": "ok"
+          },
+          {
+            "idx": 9,
+            "passed": true,
+            "wall_ms": 4682.8,
+            "detail": "ok"
+          },
+          {
+            "idx": 10,
+            "passed": true,
+            "wall_ms": 8945.6,
+            "detail": "ok"
+          },
+          {
+            "idx": 11,
+            "passed": true,
+            "wall_ms": 4776.3,
+            "detail": "ok"
+          },
+          {
+            "idx": 12,
+            "passed": true,
+            "wall_ms": 3840.0,
+            "detail": "ok"
+          },
+          {
+            "idx": 13,
+            "passed": true,
+            "wall_ms": 3298.5,
+            "detail": "ok"
+          },
+          {
+            "idx": 14,
+            "passed": true,
+            "wall_ms": 2591.4,
+            "detail": "ok"
+          },
+          {
+            "idx": 15,
+            "passed": true,
+            "wall_ms": 2787.2,
+            "detail": "ok"
+          },
+          {
+            "idx": 16,
+            "passed": true,
+            "wall_ms": 2521.0,
+            "detail": "ok"
+          },
+          {
+            "idx": 17,
+            "passed": true,
+            "wall_ms": 7476.2,
+            "detail": "ok"
+          },
+          {
+            "idx": 18,
+            "passed": true,
+            "wall_ms": 4754.5,
+            "detail": "ok"
+          },
+          {
+            "idx": 19,
+            "passed": true,
+            "wall_ms": 6961.6,
+            "detail": "ok"
+          }
+        ]
+      }
+    }
+  },
+  "layer3": {
+    "passed": 6,
+    "evaluated": 7,
+    "pass_rate_pct": 85.71,
+    "canaries": {
+      "C1_konbini_3d": {
+        "title": "雨夜中的日式便利店街角（Three.js 三渲二微缩景观）",
+        "kind": "html_3d_zero_ui",
+        "html_bytes": 18854,
+        "wall_ms": 211170.1,
+        "completion_tokens": 7624,
+        "html_file": "C1_konbini_3d.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C2_kerr_blackhole": {
+        "title": "Kerr 黑洞相对论引力透镜与吸积盘（WebGL2 / GLSL）",
+        "kind": "html_webgl_controls",
+        "html_bytes": 21115,
+        "wall_ms": 225469.1,
+        "completion_tokens": 8192,
+        "html_file": "C2_kerr_blackhole.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C3_hexagon_physics": {
+        "title": "旋转六边形多球重力物理碰撞模拟（Canvas2D）",
+        "kind": "html_canvas_controls",
+        "html_bytes": 16624,
+        "wall_ms": 169317.0,
+        "completion_tokens": 6125,
+        "html_file": "C3_hexagon_physics.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C5_pelican_svg": {
+        "title": "骑自行车鹈鹕矢量构图（Simon Willison SVG 基准）",
+        "kind": "html_svg",
+        "html_bytes": 9661,
+        "wall_ms": 112200.4,
+        "completion_tokens": 4096,
+        "html_file": "C5_pelican_svg.html",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      },
+      "C6_kvmem_lrfu_algo": {
+        "title": "KVMem 混合 LRFU + Pinning + TTL 页缓存算法（20 条隐藏单测）",
+        "passed": false,
+        "wall_ms": 78718.2,
+        "verification": {
+          "passed": 7,
+          "total": 20,
+          "failed": [
+            "t02_evict_lowest_score: KeyError: 'b'",
+            "t03_lrfu_decay: KeyError: 'old'",
+            "t04_pin_protection: KeyError: 'norm'",
+            "t05_pin_unpin_keyerror: KeyError: 'p1'",
+            "t06_sink_protection: KeyError: 'mid'",
+            "t07_multi_evict: KeyError: 'a'",
+            "t08_atomic_oversize: KeyError: 'a'",
+            "t09_atomic_pinned_rollback: KeyError: 'norm'",
+            "t13_tiebreak_insert_order: KeyError: 'first'",
+            "t15_pure_lfu: KeyError: 'recent'",
+            "t16_pure_lru: KeyError: 'old_hot'",
+            "t19_update_rollback: AssertionError: must raise MemoryError",
+            "t20_stress_invariant: KeyError: 'pg_3'"
+          ],
+          "score_pct": 35.0
+        }
+      },
+      "C7_zh_multi_constraint": {
+        "title": "高约束中文技术规范文档（多维程序化自动验收）",
+        "passed": true,
+        "wall_ms": 10929.4,
+        "verification": {
+          "passed": true,
+          "checks_passed": 6,
+          "checks_total": 6,
+          "char_len": 589,
+          "details": {
+            "exact_4_h2": true,
+            "table_3_data_rows": true,
+            "has_latex_kl": true,
+            "has_32768_and_4096": true,
+            "no_forbidden_words": true,
+            "char_len_350_750": true
+          }
+        }
+      },
+      "C8_multimodal_5img": {
+        "title": "多模态视觉标杆 5 图集（仪表盘 OCR / 几何空间 / 报错截图 / 架构图 / UI 找茬）",
+        "status": "skipped"
+      },
+      "C4_trading_terminal": {
+        "title": "C4_trading_terminal",
+        "kind": "html_dashboard_sim",
+        "passed": true,
+        "cdp_status": "verified",
+        "cdp": {
+          "passed": true,
+          "console_errors": 0,
+          "page_errors": 0
+        }
+      }
+    },
+    "pending_cdp": 0
+  },
+  "layer4": {
+    "vram": {
+      "available": true,
+      "baseline_mib": 31107,
+      "baseline_gib": 30.38,
+      "peak_mib": 31107,
+      "peak_gib": 30.38,
+      "samples": 129
+    },
+    "hardware_tier": "GT_24GB_DATACENTER",
+    "benchmarks": [
+      {
+        "target_prefill_tokens": 4096,
+        "actual_prompt_tokens": 2698,
+        "completion_tokens": 242,
+        "prefill_tok_per_s": 1171.56,
+        "decode_tok_per_s": 36.67,
+        "turn2_cache_hit_pct": 99.19,
+        "wall_ms": 9045.5
+      },
+      {
+        "target_prefill_tokens": 32768,
+        "actual_prompt_tokens": 21418,
+        "completion_tokens": 256,
+        "prefill_tok_per_s": 1215.03,
+        "decode_tok_per_s": 33.53,
+        "turn2_cache_hit_pct": 99.89,
+        "wall_ms": 23889.6
+      },
+      {
+        "target_prefill_tokens": 65536,
+        "actual_prompt_tokens": 42810,
+        "completion_tokens": 256,
+        "prefill_tok_per_s": 979.35,
+        "decode_tok_per_s": 31.6,
+        "turn2_cache_hit_pct": 99.94,
+        "wall_ms": 31381.0
+      }
+    ],
+    "server_props": {
+      "bos_token": "<|endoftext|>",
+      "build_info": "b0-unknown",
+      "chat_template": "{%- set image_count = namespace(value=0) %}\n{%- set video_count = namespace(value=0) %}\n{%- macro render_content(content, do_vision_count, is_system_content=false) %}\n    {%- if content is string %}\n        {{- content }}\n    {%- elif content is iterable and content is not mapping %}\n        {%- for item in content %}\n            {%- if 'image' in item or 'image_url' in item or item.type == 'image' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain images.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set image_count.value = image_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Picture ' ~ image_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|image_pad|><|vision_end|>' }}\n            {%- elif 'video' in item or item.type == 'video' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain videos.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set video_count.value = video_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Video ' ~ video_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|video_pad|><|vision_end|>' }}\n            {%- elif 'text' in item %}\n                {{- item.text }}\n            {%- else %}\n                {{- raise_exception('Unexpected item type in content.') }}\n            {%- endif %}\n        {%- endfor %}\n    {%- elif content is none or content is undefined %}\n        {{- '' }}\n    {%- else %}\n        {{- raise_exception('Unexpected content type.') }}\n    {%- endif %}\n{%- endmacro %}\n{%- if not messages %}\n    {{- raise_exception('No messages provided.') }}\n{%- endif %}\n{%- set sysns = namespace(count=0, text='') %}\n{%- for message in messages %}\n    {%- if sysns.count == loop.index0 and (message.role == 'system' or message.role == 'developer') %}\n        {%- set sys_content = render_content(message.content, false, true)|trim %}\n        {%- if sys_content %}\n            {%- set sysns.text = sysns.text + ('\\n' if sysns.text else '') + sys_content %}\n        {%- endif %}\n        {%- set sysns.count = sysns.count + 1 %}\n    {%- endif %}\n{%- endfor %}\n{%- set num_sys = sysns.count %}\n{%- set merged_system = sysns.text %}\n{%- set reasoning_instructions = '' %}\n{%- if enable_thinking is undefined or enable_thinking is true %}\n    {%- set resolved_reasoning_effort = reasoning_effort|default('xhigh') %}\n    {%- if resolved_reasoning_effort == 'high' %}\n        {%- set resolved_reasoning_effort = 'xhigh' %}\n    {%- endif %}\n    {%- if resolved_reasoning_effort not in ('xhigh', 'medium', 'low') %}\n        {{- raise_exception('Unexpected reasoning effort ' ~ reasoning_effort ~ '. Supported types are xhigh (default), medium, and low.') }}\n    {%- endif %}\n    {%- if resolved_reasoning_effort == 'xhigh' %}\n        {%- set reasoning_instructions = 'Reasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.' %}\n    {%- elif resolved_reasoning_effort == 'low' %}\n        {%- set reasoning_instructions = 'Reasoning effort is set to low. Keep your thinking brief and focused, moving directly to the conclusion without unnecessary elaboration.' %}\n    {%- endif %}\n{%- endif %}\n{%- if tools and tools is iterable and tools is not mapping %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if reasoning_instructions %}\n        {{- reasoning_instructions + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou have access to the following functions:\\n\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\" }}\n    {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\\n- Required parameters MUST be specified\\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\\n</IMPORTANT>' }}\n    {%- if merged_system %}\n        {{- '\\n\\n' + merged_system }}\n    {%- endif %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if merged_system %}\n        {{- '<|im_start|>system\\n' + (reasoning_instructions + '\\n\\n' if reasoning_instructions else '')  + merged_system + '<|im_end|>\\n' }}\n    {%- elif reasoning_instructions %}\n        {{- '<|im_start|>system\\n' + reasoning_instructions + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" %}\n        {%- set content = render_content(message.content, false)|trim %}\n        {%- if not(content.startswith('<tool_response>') and content.endswith('</tool_response>')) %}\n            {%- set ns.multi_step_tool = false %}\n            {%- set ns.last_query_index = index %}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if loop.index0 >= num_sys %}\n    {%- set content = render_content(message.content, true)|trim %}\n    {%- if message.role == \"system\" or message.role == \"developer\" %}\n        {{- raise_exception('System message must be at the beginning.') }}\n    {%- elif message.role == \"user\" %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- endif %}\n        {%- set reasoning_content = reasoning_content|trim %}\n        {%- if preserve_thinking is undefined or preserve_thinking is true or loop.index0 > ns.last_query_index %}\n            {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content + '\\n</think>\\n\\n' + content }}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls and message.tool_calls is iterable and message.tool_calls is not mapping %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if tool_call.function is defined %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {%- if tool_call.name is not defined or tool_call.name is none %}\n                    {{- raise_exception('Tool call is missing a function name.') }}\n                {%- endif %}\n                {%- if loop.first %}\n                    {%- if content|trim %}\n                        {{- '\\n\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- else %}\n                        {{- '<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- endif %}\n                {%- else %}\n                    {{- '\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                {%- endif %}\n                {%- if tool_call.arguments is mapping %}\n                    {%- for args_name, args_value in tool_call.arguments|items %}\n                        {{- '<parameter=' + args_name + '>\\n' }}\n                        {%- set args_value = args_value | string if args_value is string else args_value | tojson | safe %}\n                        {{- args_value }}\n                        {{- '\\n</parameter>\\n' }}\n                    {%- endfor %}\n                {%- elif tool_call.arguments is string %}\n                    {%- if tool_call.arguments|trim %}\n                        {{- raise_exception('Tool call arguments for function \"' + (tool_call.name | string) + '\" were passed as a JSON string. Parse them into an object before calling apply_chat_template.') }}\n                    {%- endif %}\n                {%- elif tool_call.arguments is defined and tool_call.arguments is not none %}\n                    {{- raise_exception('Tool call arguments for function \"' + (tool_call.name | string) + '\" must be an object/mapping or a JSON string.') }}\n                {%- endif %}\n                {{- '</function>\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.previtem and loop.previtem.role != \"tool\" %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if not loop.last and loop.nextitem.role != \"tool\" %}\n            {{- '<|im_end|>\\n' }}\n        {%- elif loop.last %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- else %}\n        {{- raise_exception('Unexpected message role.') }}\n    {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- else %}\n        {{- '<think>\\n' }}\n    {%- endif %}\n{%- endif %}\n{#- Unsloth fixes - developer role, merged system messages, tool calling #}",
+      "chat_template_caps": {
+        "reasoning_effort_levels": [
+          "low",
+          "medium",
+          "xhigh"
+        ],
+        "reasoning_effort_rejected": [
+          "minimal",
+          "max"
+        ],
+        "supports_object_arguments": true,
+        "supports_parallel_tool_calls": true,
+        "supports_preserve_reasoning": true,
+        "supports_reasoning_effort": true,
+        "supports_string_content": true,
+        "supports_system_role": true,
+        "supports_tool_calls": true,
+        "supports_tools": true,
+        "supports_typed_content": true
+      },
+      "cors_proxy_enabled": false,
+      "default_generation_settings": {
+        "n_ctx": 131072,
+        "params": {
+          "frequency_penalty": 0.0,
+          "max_tokens": -1,
+          "min_p": 0.0,
+          "n_predict": -1,
+          "presence_penalty": 1.5,
+          "repeat_penalty": 1.0,
+          "temperature": 0.699999988079071,
+          "top_k": 20,
+          "top_p": 0.800000011920929
+        }
+      },
+      "endpoint_metrics": false,
+      "endpoint_props": false,
+      "endpoint_slots": true,
+      "eos_token": "<|im_end|>",
+      "execution": {
+        "mode": "single",
+        "monitor_devices": [
+          {
+            "name": "NVIDIA A100-SXM4-80GB",
+            "pci_bus_id": "0000:c6:00.0"
+          }
+        ]
+      },
+      "is_sleeping": false,
+      "kvmem": {
+        "block_tokens": 32,
+        "conversation_bytes_max": 0,
+        "conversation_cpu_bytes": 0,
+        "defaults": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          },
+          "enable_thinking": false,
+          "reasoning_budget_tokens": 0
+        },
+        "enabled": true,
+        "generation_limit": 131072,
+        "parallel": 1,
+        "recent_source": "auto",
+        "recent_tokens": 1024,
+        "retained_sessions_limit": 4,
+        "sampling": {
+          "non_thinking": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "presence_penalty": 1.5,
+            "repeat_penalty": 1.0,
+            "temperature": 0.699999988079071,
+            "top_k": 20,
+            "top_p": 0.800000011920929
+          },
+          "thinking": {
+            "frequency_penalty": 0.0,
+            "min_p": 0.0,
+            "presence_penalty": 0.0,
+            "repeat_penalty": 1.0,
+            "temperature": 1.0,
+            "top_k": 20,
+            "top_p": 0.949999988079071
+          }
+        },
+        "sink_source": "auto",
+        "sink_tokens": 1024,
+        "usage": {
+          "active_sessions": 0,
+          "actual_reuse_tokens": 94827,
+          "bytes": 11708859797,
+          "bytes_max": 0,
+          "cache_below_minimum": 0,
+          "cache_candidate_tokens": 43115,
+          "cache_min_tokens": 0,
+          "cache_semantics_revision": 2,
+          "content_cache_revision": 1,
+          "count": 7,
+          "cpu_arena_accounting_scope": "configured_per_store_commitments; active+parked+inflight; separate_from_raw_H_D_and_RSS",
+          "cpu_arena_budget_bytes": 0,
+          "cpu_arena_charged_bytes": 0,
+          "cpu_arena_live_charge_bytes": 0,
+          "cpu_arena_per_store_bytes": 0,
+          "cpu_arena_reservation_failures": 0,
+          "cpu_arena_reserved_bytes": 0,
+          "disk_payload_bytes": 0,
+          "evictions": 152,
+          "extends": 0,
+          "forks": 159,
+          "history_capacity_evictions": 0,
+          "history_hits": 155,
+          "history_misses": 4,
+          "history_retention_evictions": 152,
+          "host_payload_bytes": 1612120064,
+          "max": 4,
+          "native_logical_bytes": 4743888896,
+          "own_history_hits": 51,
+          "peak_admitted_requests": 1,
+          "physical_payload_bytes": 1612120064,
+          "planned_reuse_tokens": 94827,
+          "resident_reuses": 51,
+          "retained_groups": 4,
+          "retained_sessions": 4,
+          "retained_sessions_limit": 4,
+          "retained_snapshot_count": 7,
+          "retained_snapshot_limit": 8,
+          "session_limit_kind": "content_groups",
+          "shared_forks": 155,
+          "shared_history_hits": 104,
+          "shared_prefix_fork_supported": true,
+          "sharing_credit_lower_bound_bytes": 3131768832,
+          "snapshot_fork_host_bytes_scope": "logical_host_including_shared_payload",
+          "snapshot_fork_logical_host_bytes": 44368022020,
+          "snapshot_fork_us": 12534184,
+          "switches": 158
+        },
+        "vision": {
+          "device": "auto",
+          "enabled": false,
+          "gpu": true,
+          "projector": "",
+          "video_fps": 2.0
+        }
+      },
+      "lora": null,
+      "media_marker": "<__media__>",
+      "modalities": {
+        "audio": false,
+        "video": false,
+        "vision": false
+      },
+      "model_alias": "Qwen3.8-27B-UD-Q8_K_XL.gguf",
+      "model_ftype": "",
+      "model_name": "Qwen3.8-27B-UD-Q8_K_XL.gguf",
+      "model_path": "/project/fileset/c20250401/240102011/models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q8_K_XL.gguf",
+      "role": "model",
+      "speculative": {
+        "adaptive": false,
+        "algorithm": "none",
+        "capabilities": [
+          {
+            "adaptive": false,
+            "algorithm": "mtp",
+            "draft_asset": "optional_gguf",
+            "max_concurrency": 8,
+            "max_devices": 8,
+            "max_draft_tokens": 5,
+            "ngram": false
+          },
+          {
+            "adaptive": false,
+            "algorithm": "dflash2",
+            "draft_asset": "required_gguf",
+            "max_concurrency": 8,
+            "max_devices": 1,
+            "max_draft_tokens": 5,
+            "ngram": false
+          }
+        ],
+        "draft_tokens": 0,
+        "enabled": false,
+        "ngram_draft_tokens": 0,
+        "schema_version": 1,
+        "statistics": {
+          "acceptance_rate": null,
+          "accepted_tokens": 0,
+          "drafted_tokens": 0,
+          "fallback_steps": 0,
+          "generated_tokens": 0,
+          "requests": 0,
+          "rounds": 0,
+          "scope": "completed_requests"
+        }
+      },
+      "total_slots": 1,
+      "ui": true,
+      "ui_settings": {}
+    }
+  }
+}

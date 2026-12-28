@@ -1,0 +1,13 @@
+{
+  "tag": "glimmer_exl3_3.35bpw",
+  "shard": "ifbench_only",
+  "model": "Muse-Glimmer-1.5-30B-EXL3-KFC-3.35bpw.gguf",
+  "ifbench_hard_40": {
+    "suite": "IFBench-Hard-40",
+    "passed": 26,
+    "total": 40,
+    "strict_all6_acc_pct": 65.0,
+    "avg_constraints_passed_of_6": 5.5
+  },
+  "elapsed_s": 583.3
+}

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>KVMem-Eval v2.0 评测体系架构组织图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1920px;
+    height: 1100px;
+    background: #f8fafc;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #0f172a;
+    padding: 28px 42px;
+    overflow: hidden;
+  }
+
+  /* Editorial Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 14px;
+    border-bottom: 2.5px solid #0f172a;
+    margin-bottom: 14px;
+  }
+  .header-left h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+  }
+  .header-left .sub {
+    margin-top: 4px;
+    font-size: 15.5px;
+    color: #475569;
+  }
+  .header-right {
+    font-size: 13.5px;
+    color: #64748b;
+    text-align: right;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* Semantic Legend Bar */
+  .legend-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .leg-group { display: flex; align-items: center; gap: 16px; flex-wrap: nowrap; }
+  .leg-item { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .leg-title { color: #0f172a; font-weight: 800; white-space: nowrap; }
+  .leg-note { color: #64748b; font-size: 12.5px; white-space: nowrap; }
+  .line-loose    { width: 32px; height: 0; border-top: 2.5px dotted #2563eb; }
+  .line-contract { width: 32px; height: 5px; border-top: 2px solid #059669; border-bottom: 2px solid #059669; }
+  .line-tight    { width: 32px; height: 4px; background: #d97706; border-radius: 2px; }
+  .line-data     { width: 32px; height: 0; border-top: 2.5px dashed #0284c7; }
+
+  /* Main SVG Stage */
+  .stage {
+    width: 1836px;
+    height: 828px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+  }
+
+  /* Bottom Takeaway Strip */
+  .takeaway {
+    margin-top: 14px;
+    background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 58%, #065f46 100%);
+    color: #f8fafc;
+    border-radius: 12px;
+    padding: 13px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+  .takeaway .hl-g { color: #6ee7b7; font-weight: 800; }
+  .takeaway .hl-b { color: #93c5fd; font-weight: 800; }
+  .takeaway .hl-a { color: #fde68a; font-weight: 800; }
+  .takeaway .tag {
+    background: rgba(255,255,255,0.14);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <h1>KVMem-Eval v2.0 第三方反过拟合与全栈对比评测架构图（极简图形版）</h1>
+      <div class="sub">四层立体评测体系 × 12 域反过拟合量化审计 × 多卡轻量化并行 · 跨模型 / 跨量化 / 跨引擎权威基准</div>
+    </div>
+    <div class="header-right">
+      kvmem-eval v2.0（严格锁定 KVMem 32K/4K 预算）<br/>
+      llama.cpp · NInfer · vLLM · Chrome CDP 真实渲染验收
+    </div>
+  </div>
+
+  <div class="legend-bar">
+    <div class="leg-group">
+      <span class="leg-title">连线与验收语义：</span>
+      <div class="leg-item"><span class="line-loose"></span>4-GPU 轻量化分片（消除木桶效应）</div>
+      <div class="leg-item"><span class="line-contract"></span>跨引擎统一协议（OpenAI / 精确 Logits）</div>
+      <div class="leg-item"><span class="line-tight"></span>程序化硬验收（20 单测 / Chrome CDP）</div>
+      <div class="leg-item"><span class="line-data"></span>BF16 锚点复用与报告汇聚流</div>
+    </div>
+    <div class="leg-note">详细实测见《KVMem_Eval_跨模型与量化对比评测报告_V1.pdf》</div>
+  </div>
+
+  <div class="stage">
+    <svg width="1836" height="828" viewBox="0 0 1836 828" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+        <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+        </marker>
+        <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+        </marker>
+        <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+        </marker>
+      </defs>
+
+      <!-- ================================================================ -->
+      <!-- SWIMLANE BACKGROUNDS (4 clean full-width tracks)                  -->
+      <!-- ================================================================ -->
+      <rect x="0" y="0"   width="1836" height="176" fill="#ffffff"/>
+      <rect x="0" y="176" width="1836" height="274" fill="#f0fdf4"/>
+      <rect x="0" y="450" width="1836" height="184" fill="#eef2ff"/>
+      <rect x="0" y="634" width="1836" height="194" fill="#fffbeb"/>
+
+      <!-- Horizontal track dividers -->
+      <line x1="0" y1="176" x2="1836" y2="176" stroke="#bfdbfe" stroke-width="1.5"/>
+      <line x1="0" y1="450" x2="1836" y2="450" stroke="#86efac" stroke-width="2"/>
+      <line x1="0" y1="634" x2="1836" y2="634" stroke="#fde68a" stroke-width="1.5"/>
+
+      <!-- Left column separator -->
+      <line x1="252" y1="0" x2="252" y2="828" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+      <!-- ================================================================ -->
+      <!-- TRACK 1: L0 语料底座、多卡调度与统一引擎接入 (y=0..176)              -->
+      <!-- ================================================================ -->
+      <rect x="20" y="24" width="210" height="128" rx="14" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
+      <rect x="36" y="40" width="108" height="24" rx="12" fill="#2563eb"/>
+      <text x="90" y="56" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">L0 · 调度底座</text>
+      <text x="36" y="96" font-size="22" font-weight="800" fill="#0f172a">语料与编排</text>
+      <text x="36" y="126" font-size="13.5" font-weight="600" fill="#475569">锁定 · 分片 · 跨引擎</text>
+
+      <!-- Node 1.1: 12-Domain Anti-Overfit Corpus -->
+      <rect x="286" y="28" width="338" height="120" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+      <g transform="translate(308,52)">
+        <rect x="0" y="0" width="52" height="52" rx="12" fill="#2563eb"/>
+        <rect x="11" y="12" width="30" height="8" rx="3" fill="#ffffff"/>
+        <rect x="11" y="23" width="30" height="8" rx="3" fill="#93c5fd"/>
+        <rect x="11" y="34" width="22" height="8" rx="3" fill="#6ee7b7"/>
+      </g>
+      <text x="378" y="72" font-size="18" font-weight="800" fill="#1e3a8a">12 域反过拟合语料库</text>
+      <text x="378" y="98" font-size="13.5" font-weight="600" fill="#475569">2 锚点 + 10 未见真实高熵域</text>
+      <rect x="378" y="110" width="224" height="24" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="490" y="126" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">SHA-256 锁定 · 73,728 tok/模型</text>
+
+      <line x1="628" y1="88" x2="662" y2="88" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+
+      <!-- Node 1.2: Multi-GPU Lightweight Fan-Out -->
+      <rect x="670" y="28" width="340" height="120" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+      <g transform="translate(692,52)">
+        <rect x="0" y="0" width="52" height="52" rx="12" fill="#1d4ed8"/>
+        <rect x="10" y="10" width="14" height="14" rx="3" fill="#6ee7b7"/>
+        <rect x="28" y="10" width="14" height="14" rx="3" fill="#93c5fd"/>
+        <rect x="10" y="28" width="14" height="14" rx="3" fill="#fde68a"/>
+        <rect x="28" y="28" width="14" height="14" rx="3" fill="#ffffff"/>
+      </g>
+      <text x="762" y="72" font-size="18" font-weight="800" fill="#1e3a8a">多卡轻量化分片调度</text>
+      <text x="762" y="98" font-size="13.5" font-weight="600" fill="#475569">4×A100 独立分片 · 消除木桶</text>
+      <rect x="762" y="110" width="226" height="24" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="875" y="126" font-size="11.5" font-weight="700" fill="#2563eb" text-anchor="middle">单模型 28 min → 6 min 并行</text>
+
+      <line x1="1014" y1="88" x2="1048" y2="88" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+
+      <!-- Node 1.3: Unified Cross-Engine Client -->
+      <rect x="1056" y="28" width="350" height="120" rx="14" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8"/>
+      <g transform="translate(1078,52)">
+        <rect x="0" y="0" width="52" height="52" rx="12" fill="#0284c7"/>
+        <circle cx="15" cy="26" r="4" fill="#ffffff"/>
+        <circle cx="38" cy="14" r="4" fill="#6ee7b7"/>
+        <circle cx="38" cy="26" r="4" fill="#ffffff"/>
+        <circle cx="38" cy="38" r="4" fill="#fde68a"/>
+        <path d="M19 26 L34 14 M19 26 L34 26 M19 26 L34 38" stroke="#ffffff" stroke-width="2.2"/>
+      </g>
+      <text x="1148" y="72" font-size="18" font-weight="800" fill="#0369a1">跨引擎统一评测协议</text>
+      <text x="1148" y="98" font-size="13.5" font-weight="600" fill="#475569">llama.cpp · NInfer · vLLM 零侵入</text>
+      <rect x="1148" y="110" width="234" height="24" rx="12" fill="#ffffff" stroke="#7dd3fc"/>
+      <text x="1265" y="126" font-size="11.5" font-weight="700" fill="#0284c7" text-anchor="middle">严格锁定 KVMem 32768 / 4096</text>
+
+      <line x1="1410" y1="88" x2="1444" y2="88" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arr-sky)"/>
+
+      <!-- Node 1.4: BF16 / Q8_0 Reference Logits Pool -->
+      <rect x="1452" y="28" width="348" height="120" rx="14" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.8"/>
+      <g transform="translate(1474,52)">
+        <rect x="0" y="0" width="52" height="52" rx="12" fill="#0369a1"/>
+        <path d="M26 10 L40 16 V27 C40 35 34 41 26 44 C18 41 12 35 12 27 V16 Z" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+        <text x="26" y="31" font-size="11" font-weight="800" fill="#6ee7b7" text-anchor="middle">BF16</text>
+      </g>
+      <text x="1544" y="72" font-size="18" font-weight="800" fill="#0369a1">原生精度参考锚点池</text>
+      <text x="1544" y="98" font-size="13.5" font-weight="600" fill="#475569">一次导出全词表 .kld.bin 复用</text>
+      <rect x="1544" y="110" width="234" height="24" rx="12" fill="#ffffff" stroke="#7dd3fc"/>
+      <text x="1661" y="126" font-size="11.5" font-weight="700" fill="#0284c7" text-anchor="middle">BF16 / Q8_0 零近似误差基准</text>
+
+
+      <!-- ================================================================ -->
+      <!-- BRIDGE L0 <-> L1/L2: LIGHTWEIGHT FAN-OUT (Dotted Blue)            -->
+      <!-- ================================================================ -->
+      <g>
+        <line x1="820" y1="148" x2="820" y2="202" stroke="#2563eb" stroke-width="2.8" stroke-dasharray="4,4"/>
+        <line x1="1230" y1="148" x2="1230" y2="202" stroke="#2563eb" stroke-width="2.8" stroke-dasharray="4,4"/>
+        <rect x="852" y="161" width="346" height="30" rx="15" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <text x="1025" y="181" font-size="13" font-weight="800" fill="#1d4ed8" text-anchor="middle">4 路轻量化分片派发 · 零耦合 OpenAI / CLI 接口</text>
+      </g>
+
+
+      <!-- ================================================================ -->
+      <!-- TRACK 2: HERO TRACK — Layer 1 反过拟合审计 + Layer 2 顶会基准       -->
+      <!-- ================================================================ -->
+      <rect x="20" y="204" width="210" height="222" rx="14" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+      <rect x="36" y="220" width="136" height="24" rx="12" fill="#059669"/>
+      <text x="104" y="236" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">L1 &amp; L2 · 评测核</text>
+      <text x="36" y="278" font-size="22" font-weight="800" fill="#064e3b">保真与能力核</text>
+      <text x="36" y="306" font-size="13.5" font-weight="700" fill="#047857">第三方公平审计</text>
+      <rect x="36" y="330" width="178" height="76" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+      <text x="125" y="357" font-size="13.5" font-weight="800" fill="#065f46" text-anchor="middle">揭露单域校准过拟合</text>
+      <text x="125" y="381" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">覆盖长文/数学/代码</text>
+
+      <!-- Card 2.1: Layer 1 Anti-Overfitting Audit (with mini radar graphic!) -->
+      <rect x="286" y="204" width="232" height="222" rx="14" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+      <text x="402" y="232" font-size="16" font-weight="800" fill="#065f46" text-anchor="middle">Layer 1 · 分布保真审计</text>
+      <g transform="translate(314,246)">
+        <rect x="0" y="0" width="176" height="96" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+        <!-- Mini 6-axis radar polygon -->
+        <polygon points="88,12 126,28 126,64 88,80 50,64 50,28" fill="none" stroke="#6ee7b7" stroke-width="1.3"/>
+        <polygon points="88,24 114,35 114,57 88,68 62,57 62,35" fill="none" stroke="#a7f3d0" stroke-width="1"/>
+        <polygon points="88,18 122,33 108,60 88,74 58,56 66,30" fill="#10b981" fill-opacity="0.28" stroke="#059669" stroke-width="2"/>
+        <polygon points="88,28 106,36 120,66 88,62 52,62 72,38" fill="#ef4444" fill-opacity="0.18" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="3,2"/>
+        <text x="88" y="92" font-size="10.2" font-weight="700" fill="#047857" text-anchor="middle">KLD · P99 · Top-1 · QBI · COG</text>
+      </g>
+      <rect x="304" y="356" width="196" height="24" rx="12" fill="#d1fae5"/>
+      <text x="402" y="372" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">COG = 未见10域 / Wiki锚点</text>
+      <text x="402" y="406" font-size="12" font-weight="700" fill="#64748b" text-anchor="middle">量化偏向任务一眼定位</text>
+
+      <!-- Card 2.2: Layer 2A Long-Context & Agent -->
+      <rect x="534" y="204" width="222" height="222" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+      <text x="645" y="232" font-size="16" font-weight="800" fill="#115e59" text-anchor="middle">Layer 2A · 长文与指令</text>
+      <g transform="translate(560,246)">
+        <rect x="0" y="0" width="170" height="96" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+        <rect x="12" y="11" width="66" height="17" rx="4" fill="#0d9488"/><text x="45" y="23" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">RULER 64K</text>
+        <rect x="82" y="11" width="76" height="17" rx="4" fill="#ccfbf1"/><text x="120" y="23" font-size="9.5" font-weight="700" fill="#115e59" text-anchor="middle">COLM'24 召回</text>
+
+        <rect x="12" y="33" width="66" height="17" rx="4" fill="#0d9488"/><text x="45" y="45" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">NoLiMa</text>
+        <rect x="82" y="33" width="76" height="17" rx="4" fill="#ccfbf1"/><text x="120" y="45" font-size="9.5" font-weight="700" fill="#115e59" text-anchor="middle">ICLR'25 语义</text>
+
+        <rect x="12" y="55" width="66" height="17" rx="4" fill="#0d9488"/><text x="45" y="67" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">IFEval 25</text>
+        <rect x="82" y="55" width="76" height="17" rx="4" fill="#ccfbf1"/><text x="120" y="67" font-size="9.5" font-weight="700" fill="#115e59" text-anchor="middle">Google 严格</text>
+
+        <text x="85" y="88" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">+ 多轮 Tool-Chain 闭环</text>
+      </g>
+      <rect x="552" y="356" width="186" height="24" rx="12" fill="#ccfbf1"/>
+      <text x="645" y="372" font-size="11.5" font-weight="800" fill="#115e59" text-anchor="middle">超 2× 预算长程记忆考验</text>
+      <text x="645" y="406" font-size="12" font-weight="700" fill="#64748b" text-anchor="middle">直接检验 KVMem / QSA</text>
+
+      <!-- Card 2.3: Layer 2B Academic & Code -->
+      <rect x="772" y="204" width="214" height="222" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+      <text x="879" y="232" font-size="16" font-weight="800" fill="#92400e" text-anchor="middle">Layer 2B · 学术与代码</text>
+      <g transform="translate(796,246)">
+        <rect x="0" y="0" width="166" height="96" rx="10" fill="#ffffff" stroke="#fde68a"/>
+        <rect x="10" y="10" width="70" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="45" y="26" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">GPQA-D</text>
+        <text x="45" y="39" font-size="9" font-weight="700" fill="#b45309" text-anchor="middle">博士 STEM</text>
+
+        <rect x="86" y="10" width="70" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="121" y="26" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">AIME24</text>
+        <text x="121" y="39" font-size="9" font-weight="700" fill="#b45309" text-anchor="middle">奥赛数学</text>
+
+        <rect x="10" y="52" width="70" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="45" y="68" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">MATH-500</text>
+        <text x="45" y="81" font-size="9" font-weight="700" fill="#b45309" text-anchor="middle">符号推理</text>
+
+        <rect x="86" y="52" width="70" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="121" y="68" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">HE+</text>
+        <text x="121" y="81" font-size="9" font-weight="700" fill="#b45309" text-anchor="middle">代码沙箱</text>
+      </g>
+      <rect x="790" y="356" width="178" height="24" rx="12" fill="#fef3c7"/>
+      <text x="879" y="372" font-size="11.5" font-weight="800" fill="#92400e" text-anchor="middle">自动精确判题 · 0 人工</text>
+      <text x="879" y="406" font-size="12" font-weight="700" fill="#64748b" text-anchor="middle">敏感捕捉 3-bit 精度断崖</text>
+
+      <!-- RIGHT HALF OF TRACK 2: 12-Domain Anti-Overfitting Mechanism Diagram (x=1004..1800) -->
+      <rect x="1004" y="204" width="796" height="222" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+      <text x="1026" y="232" font-size="16" font-weight="800" fill="#065f46">第三方反过拟合核心设计：2 个厂商锚点域 vs 10 个零重叠未见真实域</text>
+
+      <!-- Bucket A: Anchor -->
+      <rect x="1026" y="248" width="176" height="108" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="1114" y="272" font-size="13.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Bucket A · 2 锚点</text>
+      <rect x="1040" y="284" width="148" height="26" rx="6" fill="#bfdbfe"/>
+      <text x="1114" y="301" font-size="11" font-weight="800" fill="#1e40af" text-anchor="middle">1. WikiText-2 (test)</text>
+      <rect x="1040" y="316" width="148" height="26" rx="6" fill="#dbeafe"/>
+      <text x="1114" y="333" font-size="11" font-weight="800" fill="#1e40af" text-anchor="middle">2. CoT 推理 Trace</text>
+
+      <!-- VS Arrow -->
+      <line x1="1206" y1="302" x2="1244" y2="302" stroke="#059669" stroke-width="2.8" marker-end="url(#arr-green)"/>
+      <text x="1225" y="290" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">对标</text>
+
+      <!-- Bucket B: 10 Held-out Unseen Real Domains Grid -->
+      <rect x="1250" y="248" width="376" height="108" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+      <text x="1438" y="270" font-size="13.5" font-weight="800" fill="#065f46" text-anchor="middle">Bucket B · 10 个未见留出高熵真实域（防校准作弊）</text>
+      <!-- 2x5 mini pills -->
+      <rect x="1262" y="280" width="68" height="28" rx="5" fill="#10b981"/><text x="1296" y="298" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">2026中文</text>
+      <rect x="1334" y="280" width="68" height="28" rx="5" fill="#10b981"/><text x="1368" y="298" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">Py/CUDA</text>
+      <rect x="1406" y="280" width="68" height="28" rx="5" fill="#10b981"/><text x="1440" y="298" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">3D/GLSL</text>
+      <rect x="1478" y="280" width="68" height="28" rx="5" fill="#059669"/><text x="1512" y="298" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">竞赛数学</text>
+      <rect x="1550" y="280" width="66" height="28" rx="5" fill="#059669"/><text x="1583" y="298" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">博士STEM</text>
+
+      <rect x="1262" y="316" width="68" height="28" rx="5" fill="#0d9488"/><text x="1296" y="334" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">工具JSON</text>
+      <rect x="1334" y="316" width="68" height="28" rx="5" fill="#0d9488"/><text x="1368" y="334" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">SQL/YAML</text>
+      <rect x="1406" y="316" width="68" height="28" rx="5" fill="#0d9488"/><text x="1440" y="334" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">ArXiv长文</text>
+      <rect x="1478" y="316" width="68" height="28" rx="5" fill="#047857"/><text x="1512" y="334" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">五语维基</text>
+      <rect x="1550" y="316" width="66" height="28" rx="5" fill="#047857"/><text x="1583" y="334" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">日志Diff</text>
+
+      <!-- Arrow to Proof Box -->
+      <line x1="1630" y1="302" x2="1654" y2="302" stroke="#d97706" stroke-width="2.8" marker-end="url(#arr-amber)"/>
+
+      <!-- Proof Callout -->
+      <rect x="1660" y="248" width="122" height="108" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+      <text x="1721" y="274" font-size="12.5" font-weight="800" fill="#991b1b" text-anchor="middle">A100 实证</text>
+      <text x="1721" y="302" font-size="21" font-weight="800" fill="#dc2626" text-anchor="middle">+23.1%</text>
+      <text x="1721" y="324" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">仅Wiki校准导致</text>
+      <text x="1721" y="340" font-size="10.5" font-weight="700" fill="#7f1d1d" text-anchor="middle">数学 KLD 暴涨</text>
+
+      <!-- Bottom summary bar inside right card -->
+      <rect x="1026" y="372" width="756" height="38" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="1404" y="396" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">
+        Qwen3.5-27B 原生 BF16 受控消融证实：单数据集校准可人为美化 Wiki (-3.5%~-6.5%)，却在未见数学/科学/中文付出惨重代价
+      </text>
+
+
+      <!-- ================================================================ -->
+      <!-- BRIDGE L1/L2 <-> L3: UNIFIED CONTRACT (Double Emerald)            -->
+      <!-- ================================================================ -->
+      <g>
+        <line x1="468"  y1="426" x2="468"  y2="480" stroke="#059669" stroke-width="2"/><line x1="474"  y1="426" x2="474"  y2="480" stroke="#059669" stroke-width="2"/>
+        <line x1="852"  y1="426" x2="852"  y2="480" stroke="#059669" stroke-width="2"/><line x1="858"  y1="426" x2="858"  y2="480" stroke="#059669" stroke-width="2"/>
+        <line x1="1236" y1="426" x2="1236" y2="480" stroke="#059669" stroke-width="2"/><line x1="1242" y1="426" x2="1242" y2="480" stroke="#059669" stroke-width="2"/>
+        <line x1="1616" y1="426" x2="1616" y2="480" stroke="#059669" stroke-width="2"/><line x1="1622" y1="426" x2="1622" y2="480" stroke="#059669" stroke-width="2"/>
+        <rect x="824" y="435" width="448" height="30" rx="15" fill="#ffffff" stroke="#059669" stroke-width="2.2"/>
+        <text x="1048" y="455" font-size="13" font-weight="800" fill="#047857" text-anchor="middle">冻结提示词契约 · 同一模型实例直连 C1–C8 实战金丝雀</text>
+      </g>
+
+
+      <!-- ================================================================ -->
+      <!-- TRACK 3: L3 冻结金丝雀与真实 Chrome CDP 验收层 (y=450..634)         -->
+      <!-- ================================================================ -->
+      <rect x="20" y="476" width="210" height="134" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+      <rect x="36" y="492" width="122" height="24" rx="12" fill="#4f46e5"/>
+      <text x="97" y="508" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">L3 · 金丝雀层</text>
+      <text x="36" y="548" font-size="22" font-weight="800" fill="#312e81">C1–C8 实战</text>
+      <text x="36" y="578" font-size="13" font-weight="600" fill="#475569">冻结高难 · 真实运行</text>
+
+      <!-- 4 Bold Clean Canary Pillars -->
+      <!-- Pillar 1: C1 & C2 -->
+      <rect x="286" y="482" width="364" height="126" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+      <rect x="286" y="482" width="364" height="38" rx="14" fill="#2563eb"/>
+      <text x="308" y="507" font-size="17" font-weight="800" fill="#ffffff">C1 &amp; C2 · 3D / WebGL2</text>
+      <rect x="536" y="490" width="98" height="22" rx="11" fill="#ffffff" fill-opacity="0.22"/>
+      <text x="585" y="505" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">Three.js / GLSL</text>
+      <text x="308" y="548" font-size="15.5" font-weight="800" fill="#0f172a">雨夜便利店 3D ＋ Kerr 黑洞</text>
+      <text x="308" y="574" font-size="13" font-weight="600" fill="#475569">三渲二零 UI 拖拽 · 相对论引力透镜</text>
+      <text x="308" y="596" font-size="12" font-weight="700" fill="#2563eb">最敏感捕捉 3.0bpw 前端白屏崩溃</text>
+
+      <!-- Pillar 2: C3–C5 -->
+      <rect x="670" y="482" width="364" height="126" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2.2"/>
+      <rect x="670" y="482" width="364" height="38" rx="14" fill="#16a34a"/>
+      <text x="692" y="507" font-size="17" font-weight="800" fill="#ffffff">C3–C5 · 物理 / 交易 / SVG</text>
+      <rect x="932" y="490" width="86" height="22" rx="11" fill="#ffffff" fill-opacity="0.22"/>
+      <text x="975" y="505" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">交互控制</text>
+      <text x="692" y="548" font-size="15.5" font-weight="800" fill="#0f172a">六边形物理 · 量化交易终端 · 鹈鹕</text>
+      <text x="692" y="574" font-size="13" font-weight="600" fill="#475569">Canvas2D 碰撞 · K线盘口下单 · 矢量构图</text>
+      <text x="692" y="596" font-size="12" font-weight="700" fill="#16a34a">Chrome CDP 实点按钮验复杂前端状态机</text>
+
+      <!-- Pillar 3: C6 & C7 -->
+      <rect x="1054" y="482" width="364" height="126" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+      <rect x="1054" y="482" width="364" height="38" rx="14" fill="#dc2626"/>
+      <text x="1076" y="507" font-size="17" font-weight="800" fill="#ffffff">C6 &amp; C7 · 算法与中文约束</text>
+      <rect x="1312" y="490" width="90" height="22" rx="11" fill="#ffffff" fill-opacity="0.22"/>
+      <text x="1357" y="505" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">20单测+6维</text>
+      <text x="1076" y="548" font-size="15.5" font-weight="800" fill="#0f172a">LRFU+Pin+TTL 页缓存 ＋ 中文规范</text>
+      <text x="1076" y="574" font-size="13" font-weight="600" fill="#475569">原子回滚/并发边界 · 标题/表格/公式/字数</text>
+      <text x="1076" y="596" font-size="12" font-weight="700" fill="#dc2626">程序化精确评分 · 零人工主观水分</text>
+
+      <!-- Pillar 4: C8 & Chrome CDP -->
+      <rect x="1438" y="482" width="362" height="126" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
+      <rect x="1438" y="482" width="362" height="38" rx="14" fill="#7c3aed"/>
+      <text x="1460" y="507" font-size="17" font-weight="800" fill="#ffffff">C8 视觉 &amp; Chrome CDP</text>
+      <rect x="1696" y="490" width="88" height="22" rx="11" fill="#ffffff" fill-opacity="0.22"/>
+      <text x="1740" y="505" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">真实渲染</text>
+      <text x="1460" y="548" font-size="15.5" font-weight="800" fill="#0f172a">5 图多模态集 ＋ 无头浏览器验收</text>
+      <text x="1460" y="574" font-size="13" font-weight="600" fill="#475569">OCR/报错排错/UI找茬 · 0 报错/非白屏/拖拽</text>
+      <text x="1460" y="596" font-size="12" font-weight="700" fill="#7c3aed">Qwen3.8 Q8_K_XL 全场唯一 CDP 5/5 满贯</text>
+
+
+      <!-- ================================================================ -->
+      <!-- BRIDGE L3 <-> L4: AUTOMATED VERIFICATION & AGGREGATION (Amber)    -->
+      <!-- ================================================================ -->
+      <g>
+        <line x1="468"  y1="608" x2="468"  y2="664" stroke="#d97706" stroke-width="4.5"/>
+        <circle cx="468"  cy="608" r="5" fill="#d97706"/><circle cx="468"  cy="664" r="5" fill="#d97706"/>
+        <line x1="852"  y1="608" x2="852"  y2="664" stroke="#d97706" stroke-width="4.5"/>
+        <circle cx="852"  cy="608" r="5" fill="#d97706"/><circle cx="852"  cy="664" r="5" fill="#d97706"/>
+        <line x1="1236" y1="608" x2="1236" y2="664" stroke="#d97706" stroke-width="4.5"/>
+        <circle cx="1236" cy="608" r="5" fill="#d97706"/><circle cx="1236" cy="664" r="5" fill="#d97706"/>
+        <line x1="1619" y1="608" x2="1619" y2="664" stroke="#d97706" stroke-width="4.5"/>
+        <circle cx="1619" cy="608" r="5" fill="#d97706"/><circle cx="1619" cy="664" r="5" fill="#d97706"/>
+        <rect x="836" y="619" width="424" height="30" rx="15" fill="#ffffff" stroke="#d97706" stroke-width="2.2"/>
+        <text x="1048" y="639" font-size="13" font-weight="800" fill="#b45309" text-anchor="middle">全自动程序化验收 · summary.json + 截图 + 显存遥测汇聚</text>
+      </g>
+
+
+      <!-- ================================================================ -->
+      <!-- TRACK 4: L4 系统遥测、帕累托分析与出版级交付层 (y=634..828)         -->
+      <!-- ================================================================ -->
+      <rect x="20" y="662" width="210" height="140" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+      <rect x="36" y="678" width="122" height="24" rx="12" fill="#d97706"/>
+      <text x="97" y="694" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">L4 · 遥测交付</text>
+      <text x="36" y="734" font-size="22" font-weight="800" fill="#78350f">遥测与报告</text>
+      <text x="36" y="764" font-size="13" font-weight="600" fill="#92400e">16GB 红线 · 一键出图</text>
+
+      <!-- Card 4.1: 16GB VRAM Telemetry -->
+      <rect x="286" y="666" width="364" height="134" rx="14" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+      <g transform="translate(308,690)">
+        <rect x="0" y="0" width="54" height="54" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+        <rect x="10" y="30" width="8" height="14" rx="2" fill="#d97706"/>
+        <rect x="23" y="20" width="8" height="24" rx="2" fill="#f59e0b"/>
+        <rect x="36" y="11" width="8" height="33" rx="2" fill="#dc2626"/>
+      </g>
+      <text x="380" y="712" font-size="18" font-weight="800" fill="#92400e">16 GB 显存红线遥测</text>
+      <text x="380" y="738" font-size="13.5" font-weight="600" fill="#475569">Win WDDM ≤14.8G · Linux ≤15.5G</text>
+      <rect x="380" y="754" width="246" height="28" rx="14" fill="#fef3c7"/>
+      <text x="503" y="772" font-size="12.5" font-weight="800" fill="#b45309" text-anchor="middle">Glimmer 3.35 KFC: 14.33 GiB 甜点</text>
+
+      <!-- Card 4.2: 64K Throughput & Pareto -->
+      <rect x="670" y="666" width="364" height="134" rx="14" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+      <g transform="translate(692,690)">
+        <rect x="0" y="0" width="54" height="54" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+        <path d="M10 40 Q22 14, 44 12" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="18" cy="28" r="3.5" fill="#047857"/>
+        <circle cx="30" cy="17" r="3.5" fill="#047857"/>
+        <circle cx="42" cy="13" r="4" fill="#10b981"/>
+      </g>
+      <text x="764" y="712" font-size="18" font-weight="800" fill="#065f46">64K 吞吐与帕累托前沿</text>
+      <text x="764" y="738" font-size="13.5" font-weight="600" fill="#475569">4K / 32K / 64K Prefill &amp; Decode</text>
+      <rect x="764" y="754" width="246" height="28" rx="14" fill="#d1fae5"/>
+      <text x="887" y="772" font-size="12.5" font-weight="800" fill="#047857" text-anchor="middle">Qwen4 IQ2_S: 110.7 tok/s 断层领先</text>
+
+      <!-- Card 4.3: Publication Charts & CDP Wall -->
+      <rect x="1054" y="666" width="364" height="134" rx="14" fill="#ffffff" stroke="#9333ea" stroke-width="2"/>
+      <g transform="translate(1076,690)">
+        <rect x="0" y="0" width="54" height="54" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="1.5"/>
+        <rect x="9"  y="10" width="16" height="14" rx="3" fill="#9333ea"/>
+        <rect x="29" y="10" width="16" height="14" rx="3" fill="#c084fc"/>
+        <rect x="9"  y="28" width="16" height="14" rx="3" fill="#c084fc"/>
+        <rect x="29" y="28" width="16" height="14" rx="3" fill="#7e22ce"/>
+      </g>
+      <text x="1148" y="712" font-size="18" font-weight="800" fill="#581c87">7 张高分图与 CDP 截图墙</text>
+      <text x="1148" y="738" font-size="13.5" font-weight="600" fill="#475569">12 域雷达 · COG 消融 · 偏差热力图</text>
+      <rect x="1148" y="754" width="246" height="28" rx="14" fill="#f3e8ff"/>
+      <text x="1271" y="772" font-size="12.5" font-weight="800" fill="#6b21a8" text-anchor="middle">8 模型 C1–C5 真实渲染同屏对比</text>
+
+      <!-- Card 4.4: Automated PDF & Repro Pipeline -->
+      <rect x="1438" y="666" width="362" height="134" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+      <g transform="translate(1460,690)">
+        <rect x="0" y="0" width="54" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        <path d="M16 10 H32 L40 18 V44 H16 Z" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+        <line x1="21" y1="24" x2="35" y2="24" stroke="#2563eb" stroke-width="2.2"/>
+        <line x1="21" y1="31" x2="35" y2="31" stroke="#2563eb" stroke-width="2.2"/>
+        <line x1="21" y1="38" x2="30" y2="38" stroke="#60a5fa" stroke-width="2.2"/>
+      </g>
+      <text x="1532" y="712" font-size="18" font-weight="800" fill="#1e3a8a">一键复现与 PDF 报告导出</text>
+      <text x="1532" y="738" font-size="13.5" font-weight="600" fill="#475569">全量 JSON 归档 · Chrome 排版导出</text>
+      <rect x="1532" y="754" width="244" height="28" rx="14" fill="#dbeafe"/>
+      <text x="1654" y="772" font-size="12.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">7/7 完整性单测 · 可持续扩展新模型</text>
+    </svg>
+  </div>
+
+  <div class="takeaway">
+    <div>
+      🎯 一句话看懂 KVMem-Eval v2.0：<span class="hl-b">12 域反过拟合语料 + 4 卡轻量化分片</span> ┄(跨引擎协议)┄ <span class="hl-g">Layer 1 原生 BF16 审计 + Layer 2 顶会基准</span> ═(程序化验收)═ <span class="hl-a">C1–C8 真实 Chrome CDP ━(帕累托汇聚)━ 16GB 红线报告</span>
+    </div>
+    <div class="tag">独立公正第三方量化审计 · 8 模型 A100 全量实证</div>
+  </div>
+
+</body>
+</html>

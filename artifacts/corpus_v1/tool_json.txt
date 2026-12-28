@@ -1,0 +1,1471 @@
+{
+  "turn": 1,
+  "assistant_tool_call": {
+    "id": "call_eval_0001",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_101",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0001",
+    "status": "ok",
+    "matched_lines": [
+      "L43: shard_1 p99_ms=19 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 2,
+  "assistant_tool_call": {
+    "id": "call_eval_0002",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_102",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0002",
+    "status": "ok",
+    "matched_lines": [
+      "L44: shard_2 p99_ms=20 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 3,
+  "assistant_tool_call": {
+    "id": "call_eval_0003",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_103",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0003",
+    "status": "ok",
+    "matched_lines": [
+      "L45: shard_3 p99_ms=21 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 4,
+  "assistant_tool_call": {
+    "id": "call_eval_0004",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_104",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0004",
+    "status": "ok",
+    "matched_lines": [
+      "L46: shard_4 p99_ms=22 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 5,
+  "assistant_tool_call": {
+    "id": "call_eval_0005",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_105",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0005",
+    "status": "ok",
+    "matched_lines": [
+      "L47: shard_5 p99_ms=23 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 6,
+  "assistant_tool_call": {
+    "id": "call_eval_0006",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_106",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0006",
+    "status": "ok",
+    "matched_lines": [
+      "L48: shard_6 p99_ms=24 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 7,
+  "assistant_tool_call": {
+    "id": "call_eval_0007",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_107",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0007",
+    "status": "ok",
+    "matched_lines": [
+      "L49: shard_7 p99_ms=25 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 8,
+  "assistant_tool_call": {
+    "id": "call_eval_0008",
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_108",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0008",
+    "status": "ok",
+    "matched_lines": [
+      "L50: shard_0 p99_ms=26 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 9,
+  "assistant_tool_call": {
+    "id": "call_eval_0009",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_109",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0009",
+    "status": "ok",
+    "matched_lines": [
+      "L51: shard_1 p99_ms=27 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 10,
+  "assistant_tool_call": {
+    "id": "call_eval_0010",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_110",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0010",
+    "status": "ok",
+    "matched_lines": [
+      "L52: shard_2 p99_ms=28 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 11,
+  "assistant_tool_call": {
+    "id": "call_eval_0011",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_111",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0011",
+    "status": "ok",
+    "matched_lines": [
+      "L53: shard_3 p99_ms=29 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 12,
+  "assistant_tool_call": {
+    "id": "call_eval_0012",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_112",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0012",
+    "status": "ok",
+    "matched_lines": [
+      "L54: shard_4 p99_ms=30 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 13,
+  "assistant_tool_call": {
+    "id": "call_eval_0013",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_113",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0013",
+    "status": "ok",
+    "matched_lines": [
+      "L55: shard_5 p99_ms=31 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 14,
+  "assistant_tool_call": {
+    "id": "call_eval_0014",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_114",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0014",
+    "status": "ok",
+    "matched_lines": [
+      "L56: shard_6 p99_ms=32 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 15,
+  "assistant_tool_call": {
+    "id": "call_eval_0015",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_115",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0015",
+    "status": "ok",
+    "matched_lines": [
+      "L57: shard_7 p99_ms=33 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 16,
+  "assistant_tool_call": {
+    "id": "call_eval_0016",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_116",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0016",
+    "status": "ok",
+    "matched_lines": [
+      "L58: shard_0 p99_ms=34 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 17,
+  "assistant_tool_call": {
+    "id": "call_eval_0017",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_117",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0017",
+    "status": "ok",
+    "matched_lines": [
+      "L59: shard_1 p99_ms=35 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 18,
+  "assistant_tool_call": {
+    "id": "call_eval_0018",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_118",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0018",
+    "status": "ok",
+    "matched_lines": [
+      "L60: shard_2 p99_ms=36 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 19,
+  "assistant_tool_call": {
+    "id": "call_eval_0019",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_119",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0019",
+    "status": "ok",
+    "matched_lines": [
+      "L61: shard_3 p99_ms=37 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 20,
+  "assistant_tool_call": {
+    "id": "call_eval_0020",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_120",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0020",
+    "status": "ok",
+    "matched_lines": [
+      "L62: shard_4 p99_ms=38 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 21,
+  "assistant_tool_call": {
+    "id": "call_eval_0021",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_121",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0021",
+    "status": "ok",
+    "matched_lines": [
+      "L63: shard_5 p99_ms=39 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 22,
+  "assistant_tool_call": {
+    "id": "call_eval_0022",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_122",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0022",
+    "status": "ok",
+    "matched_lines": [
+      "L64: shard_6 p99_ms=40 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 23,
+  "assistant_tool_call": {
+    "id": "call_eval_0023",
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_123",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0023",
+    "status": "ok",
+    "matched_lines": [
+      "L65: shard_7 p99_ms=41 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 24,
+  "assistant_tool_call": {
+    "id": "call_eval_0024",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_124",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0024",
+    "status": "ok",
+    "matched_lines": [
+      "L66: shard_0 p99_ms=42 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 25,
+  "assistant_tool_call": {
+    "id": "call_eval_0025",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_125",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0025",
+    "status": "ok",
+    "matched_lines": [
+      "L67: shard_1 p99_ms=43 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 26,
+  "assistant_tool_call": {
+    "id": "call_eval_0026",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_126",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0026",
+    "status": "ok",
+    "matched_lines": [
+      "L68: shard_2 p99_ms=44 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 27,
+  "assistant_tool_call": {
+    "id": "call_eval_0027",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_127",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0027",
+    "status": "ok",
+    "matched_lines": [
+      "L69: shard_3 p99_ms=45 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 28,
+  "assistant_tool_call": {
+    "id": "call_eval_0028",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_128",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0028",
+    "status": "ok",
+    "matched_lines": [
+      "L70: shard_4 p99_ms=46 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 29,
+  "assistant_tool_call": {
+    "id": "call_eval_0029",
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_129",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0029",
+    "status": "ok",
+    "matched_lines": [
+      "L71: shard_5 p99_ms=47 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 30,
+  "assistant_tool_call": {
+    "id": "call_eval_0030",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_130",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0030",
+    "status": "ok",
+    "matched_lines": [
+      "L72: shard_6 p99_ms=48 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 31,
+  "assistant_tool_call": {
+    "id": "call_eval_0031",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_131",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0031",
+    "status": "ok",
+    "matched_lines": [
+      "L73: shard_7 p99_ms=49 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 32,
+  "assistant_tool_call": {
+    "id": "call_eval_0032",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_132",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0032",
+    "status": "ok",
+    "matched_lines": [
+      "L74: shard_0 p99_ms=50 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 33,
+  "assistant_tool_call": {
+    "id": "call_eval_0033",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_133",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0033",
+    "status": "ok",
+    "matched_lines": [
+      "L75: shard_1 p99_ms=51 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 34,
+  "assistant_tool_call": {
+    "id": "call_eval_0034",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_134",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0034",
+    "status": "ok",
+    "matched_lines": [
+      "L76: shard_2 p99_ms=52 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 35,
+  "assistant_tool_call": {
+    "id": "call_eval_0035",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_135",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0035",
+    "status": "ok",
+    "matched_lines": [
+      "L77: shard_3 p99_ms=53 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 36,
+  "assistant_tool_call": {
+    "id": "call_eval_0036",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_136",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0036",
+    "status": "ok",
+    "matched_lines": [
+      "L78: shard_4 p99_ms=54 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 37,
+  "assistant_tool_call": {
+    "id": "call_eval_0037",
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_137",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0037",
+    "status": "ok",
+    "matched_lines": [
+      "L79: shard_5 p99_ms=55 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 38,
+  "assistant_tool_call": {
+    "id": "call_eval_0038",
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_138",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0038",
+    "status": "ok",
+    "matched_lines": [
+      "L80: shard_6 p99_ms=56 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 39,
+  "assistant_tool_call": {
+    "id": "call_eval_0039",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_139",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0039",
+    "status": "ok",
+    "matched_lines": [
+      "L81: shard_7 p99_ms=57 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 40,
+  "assistant_tool_call": {
+    "id": "call_eval_0040",
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_140",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0040",
+    "status": "ok",
+    "matched_lines": [
+      "L82: shard_0 p99_ms=58 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 41,
+  "assistant_tool_call": {
+    "id": "call_eval_0041",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_141",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0041",
+    "status": "ok",
+    "matched_lines": [
+      "L83: shard_1 p99_ms=59 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 42,
+  "assistant_tool_call": {
+    "id": "call_eval_0042",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_142",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0042",
+    "status": "ok",
+    "matched_lines": [
+      "L84: shard_2 p99_ms=60 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 43,
+  "assistant_tool_call": {
+    "id": "call_eval_0043",
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_143",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0043",
+    "status": "ok",
+    "matched_lines": [
+      "L85: shard_3 p99_ms=61 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 44,
+  "assistant_tool_call": {
+    "id": "call_eval_0044",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_144",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0044",
+    "status": "ok",
+    "matched_lines": [
+      "L86: shard_4 p99_ms=62 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 45,
+  "assistant_tool_call": {
+    "id": "call_eval_0045",
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_145",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0045",
+    "status": "ok",
+    "matched_lines": [
+      "L87: shard_5 p99_ms=63 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 46,
+  "assistant_tool_call": {
+    "id": "call_eval_0046",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_146",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0046",
+    "status": "ok",
+    "matched_lines": [
+      "L88: shard_6 p99_ms=64 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 47,
+  "assistant_tool_call": {
+    "id": "call_eval_0047",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_147",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0047",
+    "status": "ok",
+    "matched_lines": [
+      "L89: shard_7 p99_ms=65 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 48,
+  "assistant_tool_call": {
+    "id": "call_eval_0048",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_148",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0048",
+    "status": "ok",
+    "matched_lines": [
+      "L90: shard_0 p99_ms=66 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 49,
+  "assistant_tool_call": {
+    "id": "call_eval_0049",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_149",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0049",
+    "status": "ok",
+    "matched_lines": [
+      "L91: shard_1 p99_ms=67 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 50,
+  "assistant_tool_call": {
+    "id": "call_eval_0050",
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_150",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0050",
+    "status": "ok",
+    "matched_lines": [
+      "L92: shard_2 p99_ms=68 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 51,
+  "assistant_tool_call": {
+    "id": "call_eval_0051",
+    "type": "function",
+    "function": {
+      "name": "query_metrics",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_151",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0051",
+    "status": "ok",
+    "matched_lines": [
+      "L93: shard_3 p99_ms=69 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 52,
+  "assistant_tool_call": {
+    "id": "call_eval_0052",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_152",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0052",
+    "status": "ok",
+    "matched_lines": [
+      "L94: shard_4 p99_ms=70 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 53,
+  "assistant_tool_call": {
+    "id": "call_eval_0053",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_153",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0053",
+    "status": "ok",
+    "matched_lines": [
+      "L95: shard_5 p99_ms=71 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 54,
+  "assistant_tool_call": {
+    "id": "call_eval_0054",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_154",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0054",
+    "status": "ok",
+    "matched_lines": [
+      "L96: shard_6 p99_ms=72 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 55,
+  "assistant_tool_call": {
+    "id": "call_eval_0055",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_155",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0055",
+    "status": "ok",
+    "matched_lines": [
+      "L97: shard_7 p99_ms=73 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 56,
+  "assistant_tool_call": {
+    "id": "call_eval_0056",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_156",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0056",
+    "status": "ok",
+    "matched_lines": [
+      "L98: shard_0 p99_ms=74 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 57,
+  "assistant_tool_call": {
+    "id": "call_eval_0057",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_157",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0057",
+    "status": "ok",
+    "matched_lines": [
+      "L99: shard_1 p99_ms=75 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 58,
+  "assistant_tool_call": {
+    "id": "call_eval_0058",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_158",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0058",
+    "status": "ok",
+    "matched_lines": [
+      "L100: shard_2 p99_ms=76 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 59,
+  "assistant_tool_call": {
+    "id": "call_eval_0059",
+    "type": "function",
+    "function": {
+      "name": "run_tests",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_159",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0059",
+    "status": "ok",
+    "matched_lines": [
+      "L101: shard_3 p99_ms=77 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 60,
+  "assistant_tool_call": {
+    "id": "call_eval_0060",
+    "type": "function",
+    "function": {
+      "name": "live_compact_context",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_160",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0060",
+    "status": "ok",
+    "matched_lines": [
+      "L102: shard_4 p99_ms=78 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 61,
+  "assistant_tool_call": {
+    "id": "call_eval_0061",
+    "type": "function",
+    "function": {
+      "name": "apply_patch",
+      "arguments": {
+        "action": "grep_all",
+        "query": "ERR_SHARD_161",
+        "limit": 20,
+        "strict_schema": true
+      }
+    }
+  },
+  "tool_response": {
+    "tool_call_id": "call_eval_0061",
+    "status": "ok",
+    "matched_lines": [
+      "L103: shard_5 p99_ms=79 status=200"
+    ]
+  }
+}
+
+{
+  "turn": 62,
+  "assistant_tool_call": {
+    "id": "call_eval_0062",
+    "type": "function",
+    "function": {
+      "name": "query_metrics

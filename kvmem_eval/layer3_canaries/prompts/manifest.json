@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "description": "Frozen Golden Canary Prompts (C1–C8) for cross-model, cross-quantization & cross-engine quality evaluation.",
+  "canaries": {
+    "C1_konbini_3d": {
+      "title": "雨夜中的日式便利店街角（Three.js 三渲二微缩景观）",
+      "kind": "html_3d_zero_ui",
+      "max_tokens": 8192,
+      "prompt": "请创建一个可独立运行的单文件 HTML 三维微缩场景：雨夜中的日式便利店街角（使用 Three.js CDN 或内联 ES Module）。要求：\n1. 页面无任何 UI 界面元素（无文字标题、无按钮、无 FPS 面板），打开即以第三人称俯斜视角完整展示正方形微缩底座，支持鼠标拖拽旋转与滚轮缩放。\n2. 美术风格为三渲二（卡通渲染）：清晰的轮廓线、干净材质、细腻明暗层次与浓郁日式动画雨夜氛围。\n3. 街角构图：L 形/丁字街角转折，中央便利店具备大面积玻璃橱窗、自动门、屋檐雨棚、发光招牌与门口地垫；周边含自动贩卖机、自行车、雨伞架、垃圾桶、路灯、电线杆、护栏、斑马线与湿润反光积水。\n4. 店内无人物，但透过玻璃清晰可见明亮温暖的货架、饮料柜、便当区、收银台与咖啡机，与室外潮湿昏暗雨夜形成鲜明对比。\n5. 持续降雨、积水波纹、招牌轻微闪烁、自动门偶尔开合等克制动效，画面严禁穿模、残破、黑屏或控制台报错。\n请直接输出完整单文件 ```html ... ``` 代码。"
+    },
+    "C2_kerr_blackhole": {
+      "title": "Kerr 黑洞相对论引力透镜与吸积盘（WebGL2 / GLSL）",
+      "kind": "html_webgl_controls",
+      "max_tokens": 8192,
+      "prompt": "请构建一个可独立运行的单文件 HTML 实时物理模拟器：Kerr 旋转黑洞相对论引力透镜与吸积盘（必须使用原生 WebGL2 + GLSL Fragment Shader 实时光线追踪，零外部依赖）。要求：\n1. 物理视觉：清晰呈现中央黑洞视界阴影、高亮光子环（Photon Ring）、带多普勒红蓝移亮度不对称的炽热吸积盘、以及背景星场引力透镜畸变。\n2. 交互控制：支持鼠标拖拽改变观测倾角、滚轮缩放视距；提供简洁不遮挡中心画面的暗黑玻璃拟态控制面板，包含 4 个实时滑块（自旋参数 a*、倾角 θ、吸积盘温度/亮度、曝光度）和 2 个按钮（暂停/继续、重置视角）。\n3. 严禁任何 GLSL 编译报错（尤其注意变量类型匹配与保留字，禁止黑屏），帧率流畅。\n请直接输出完整单文件 ```html ... ``` 代码。"
+    },
+    "C3_hexagon_physics": {
+      "title": "旋转六边形多球重力物理碰撞模拟（Canvas2D）",
+      "kind": "html_canvas_controls",
+      "max_tokens": 6144,
+      "prompt": "请构建一个可独立运行的单文件 HTML 物理仿真页面：旋转正六边形容器内的多球重力弹性碰撞（Canvas2D，零外部依赖）。要求：\n1. 精确实现球与旋转六边形 6 条动态边的法向速度反射、切向摩擦以及球与球之间的弹性碰撞，绝不穿墙或卡死。\n2. 左侧控制面板（不与画布重叠）提供重力、旋转角速度、恢复系数、小球数量滑块与重置按钮，实时显示当前旋转角度、总碰撞次数与平均速率。\n3. 视觉清晰现代，含运动尾迹与能量色温映射。\n请直接输出完整单文件 ```html ... ``` 代码。"
+    },
+    "C4_trading_terminal": {
+      "title": "实时量化交易与盘口撮合终端（Canvas2D K 线 + 深度盘口 + 下单状态机）",
+      "kind": "html_dashboard_sim",
+      "max_tokens": 6144,
+      "prompt": "请构建一个可独立运行的单文件 HTML 暗黑专业金融风格的「实时量化交易与盘口撮合终端」（零外部依赖，纯原生 HTML/CSS/JS + Canvas2D）。要求：\n1. 核心可视化区域：左侧为高精 Canvas2D 实时 OHLC 蜡烛图（K 线）叠加 MA5/MA20 均线、底部成交量柱与鼠标十字光标价格提示；中间为实时跳动的买卖十档盘口（Order Book，含绿买/红卖深度进度条与买卖价差 Spread）及最新成交记录（Trades Tape）；右侧为下单与持仓面板。\n2. 真实复杂交互与状态机（使用 addEventListener 规范绑定，严禁未定义全局函数报错）：\n   - 支持切换至少 3 个交易对（BTC/USDT、ETH/USDT、SOL/USDT）与 4 个时间周期（1m / 5m / 15m / 1h），切换后 K 线与盘口实时联动刷新；\n   - 支持市价/限价「买入 (Buy)」与「卖出 (Sell)」下单按钮，点击后必须真实扣减/增加账户 USDT 余额、更新持仓数量与浮动盈亏（Unrealized PnL），并在底部「当前委托 / 历史成交」表格中实时插入新订单行；\n   - 提供「暂停/恢复行情」按钮控制模拟行情流。\n3. 页面排版紧凑不重叠、视觉专业现代，严禁任何控制台报错或白屏。\n请直接输出完整单文件 ```html ... ``` 代码。"
+    },
+    "C5_pelican_svg": {
+      "title": "骑自行车鹈鹕矢量构图（Simon Willison SVG 基准）",
+      "kind": "html_svg",
+      "max_tokens": 4096,
+      "prompt": "Generate a single self-contained HTML file containing a rich, clean, well-proportioned inline <svg viewBox=\"0 0 800 520\"> illustration of a pelican riding a bicycle along a sunny coastal boardwalk (inspired by the classic Simon Willison pelican-on-a-bicycle benchmark). Ensure anatomically coherent geometry: pelican seated on saddle, webbed feet on pedals, wings gripping handlebars, iconic throat pouch, complete diamond bicycle frame with spoked wheels, and clean scenic background. Output ONLY a single ```html ... ``` block."
+    },
+    "C6_kvmem_lrfu_algo": {
+      "title": "KVMem 混合 LRFU + Pinning + TTL 页缓存算法（20 条隐藏单测）",
+      "kind": "python_hidden_tests",
+      "max_tokens": 4096,
+      "prompt": "Implement a zero-dependency Python 3 class `KVMemPageCache` in a single ```python ... ``` block satisfying the exact contract below:\n\n1. `__init__(self, capacity: int, decay_lambda: float = 0.5, sink_limit: int = 0)`: `capacity >= 1`, `0.0 < decay_lambda <= 1.0`, `sink_limit >= 0`.\n2. `put(self, page_id: str, size: int = 1, pinned: bool = False, ttl: float | None = None, now: float = 0.0) -> list[str]`:\n   - First purge all expired unpinned entries where `expiry is not None and now >= expiry` (expired items are NOT counted as evicted unless you want; return only evicted page_ids due to capacity pressure, OR purge expired first before capacity check).\n   - If `page_id` already exists, update its `size`, `pinned`, `ttl` (new expiry = `now + ttl` if `ttl is not None` else `None`), and update its LRFU score: `score = score * (decay_lambda ** (now - last_ts)) + 1.0`, `last_ts = now`.\n   - If new: initial `score = 1.0`, `last_ts = now`, `insert_order = monotonic_counter`.\n   - Maintain total `used_size <= capacity` by evicting the lowest effective-score unpinned pages (effective score at time `now` = `score * (decay_lambda ** max(0.0, now - last_ts))`, tie-break by oldest `last_ts`, then smallest `insert_order`).\n   - Protect the first `sink_limit` inserted still-resident pages (by smallest `insert_order`) as auto-pinned sink pages (cannot be evicted).\n   - If even after evicting all evictable pages `size > capacity - pinned_used`, raise `MemoryError` and leave cache state unchanged (atomic rollback!).\n   - Return the list of evicted `page_id`s in eviction order.\n3. `get(self, page_id: str, now: float = 0.0) -> bool`:\n   - Purge expired entries at `now`. If absent, return `False`.\n   - Otherwise update `score = score * (decay_lambda ** max(0.0, now - last_ts)) + 1.0`, `last_ts = now`, and return `True`.\n4. `pin(self, page_id: str) -> None` / `unpin(self, page_id: str) -> None` (raise `KeyError` if missing).\n5. `stats(self, now: float = 0.0) -> dict`: purge expired at `now` and return `{\"count\": int, \"used_size\": int, \"capacity\": int, \"pinned_count\": int, \"resident_ids\": list[str]}`.\n\nEnsure full edge-case correctness (atomic rollback on oversize put, floating-point decay, sink protection, TTL expiration, update-in-place resizing). Output ONLY a ```python ... ``` code block."
+    },
+    "C7_zh_multi_constraint": {
+      "title": "高约束中文技术规范文档（多维程序化自动验收）",
+      "kind": "zh_programmatic_spec",
+      "max_tokens": 2048,
+      "prompt": "请用中文撰写一份《KVMem 量化模型准入规范（简版）》，必须严格同时满足以下全部 6 条硬性约束：\n1. 恰好包含 4 个二级标题，且标题文字严格依次为：`## 一、评估目标`、`## 二、核心指标`、`## 三、硬件门禁`、`## 四、发布流程`（不得多于或少于 4 个标题）。\n2. 在 `## 二、核心指标` 中必须包含一个 Markdown 表格，恰好有 3 行数据（不含表头和分隔行），分别涵盖 `KLD`、`Top-1 Agreement`、`RULER 64K`。\n3. 全文必须包含标准的 KL 散度 LaTeX 公式（包含 `\\sum` 与 `\\log`）。\n4. 全文必须包含精确数值 `32768` 和 `4096`。\n5. 全文严禁出现英文单词 `approximate` 或中文词“大概”。\n6. 总字数（不含空白符）严格控制在 350 到 750 字之间。"
+    },
+    "C8_multimodal_5img": {
+      "title": "多模态视觉标杆 5 图集（仪表盘 OCR / 几何空间 / 报错截图 / 架构图 / UI 找茬）",
+      "kind": "multimodal_5img",
+      "max_tokens": 512,
+      "prompt": "Automated 5-image multimodal evaluation driven by generate_mm_images.py ground truth."
+    }
+  }
+}

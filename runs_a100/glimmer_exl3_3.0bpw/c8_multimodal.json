@@ -1,0 +1,54 @@
+{
+  "passed": 1,
+  "evaluated": 1,
+  "pass_rate_pct": 100.0,
+  "canaries": {
+    "C8_multimodal_5img": {
+      "title": "多模态视觉标杆 5 图集（仪表盘 OCR / 几何空间 / 报错截图 / 架构图 / UI 找茬）",
+      "passed": true,
+      "score": "5/5",
+      "cases": [
+        {
+          "id": "mm_01_dashboard_ocr",
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "wall_ms": 4085.4,
+          "reply_preview": "- **Peak VRAM:** 13.61 GiB - **KV Budget:** 32768 / 4096 - **64K Decode (DF5):** 118.4 tok/s - **QSA Cache Hit:** 92.7%"
+        },
+        {
+          "id": "mm_02_spatial_shapes",
+          "hits": 7,
+          "total": 7,
+          "passed": true,
+          "wall_ms": 2582.3,
+          "reply_preview": "1. Red circle 2. Blue square 3. Green triangle 4. Yellow rectangle"
+        },
+        {
+          "id": "mm_03_cuda_trace",
+          "hits": 4,
+          "total": 4,
+          "passed": true,
+          "wall_ms": 5030.5,
+          "reply_preview": "From the terminal screenshot:  **(1) Python file name and exact line number:** `src/ggml_trellis_decode.py`, **line 247**  **(2) Failed function name:** `unpack_exl3_tile`  **(3) E"
+        },
+        {
+          "id": "mm_04_arch_flowchart",
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "wall_ms": 4270.3,
+          "reply_preview": "The overwhelming latency bottleneck is:  **ViT (CPU) — 71400 ms**  This is by far the largest stage in the pipeline, compared to: - Tokenizer: 1.2 ms - L1 Ingress: 0.8 ms - KVMem Q"
+        },
+        {
+          "id": "mm_05_ui_defect",
+          "hits": 3,
+          "total": 3,
+          "passed": true,
+          "wall_ms": 3541.7,
+          "reply_preview": "**Panel B (Broken UI)** has the UI overlapping defect.  The red alert box overlapping the blue \"Run Benchmark\" button reads:  > **OVERLAP_ALERT: Canvas 0%**  Panel A is the clean l"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,325 @@
+[DOC_SEGMENT_0001] Regional telemetry archive for cluster-node-01. Checkpoint digest=0x9e3779b1. Reference pointer: ENTITY_0001 inherits routing policy from GROUP_000 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0002] Regional telemetry archive for cluster-node-02. Checkpoint digest=0x3c6ef362. Reference pointer: ENTITY_0002 inherits routing policy from GROUP_000 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0003] Regional telemetry archive for cluster-node-03. Checkpoint digest=0xdaa66d13. Reference pointer: ENTITY_0003 inherits routing policy from GROUP_000 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0004] Regional telemetry archive for cluster-node-04. Checkpoint digest=0x78dde6c4. Reference pointer: ENTITY_0004 inherits routing policy from GROUP_000 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0005] Regional telemetry archive for cluster-node-05. Checkpoint digest=0x17156075. Reference pointer: ENTITY_0005 inherits routing policy from GROUP_001 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0006] Regional telemetry archive for cluster-node-06. Checkpoint digest=0xb54cda26. Reference pointer: ENTITY_0006 inherits routing policy from GROUP_001 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0007] Regional telemetry archive for cluster-node-07. Checkpoint digest=0x538453d7. Reference pointer: ENTITY_0007 inherits routing policy from GROUP_001 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0008] Regional telemetry archive for cluster-node-08. Checkpoint digest=0xf1bbcd88. Reference pointer: ENTITY_0008 inherits routing policy from GROUP_001 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0009] Regional telemetry archive for cluster-node-09. Checkpoint digest=0x8ff34739. Reference pointer: ENTITY_0009 inherits routing policy from GROUP_001 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0010] Regional telemetry archive for cluster-node-10. Checkpoint digest=0x2e2ac0ea. Reference pointer: ENTITY_0010 inherits routing policy from GROUP_002 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0011] Regional telemetry archive for cluster-node-11. Checkpoint digest=0xcc623a9b. Reference pointer: ENTITY_0011 inherits routing policy from GROUP_002 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0012] Regional telemetry archive for cluster-node-12. Checkpoint digest=0x6a99b44c. Reference pointer: ENTITY_0012 inherits routing policy from GROUP_002 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0013] Regional telemetry archive for cluster-node-13. Checkpoint digest=0x08d12dfd. Reference pointer: ENTITY_0013 inherits routing policy from GROUP_002 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0014] Regional telemetry archive for cluster-node-14. Checkpoint digest=0xa708a7ae. Reference pointer: ENTITY_0014 inherits routing policy from GROUP_002 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0015] Regional telemetry archive for cluster-node-15. Checkpoint digest=0x4540215f. Reference pointer: ENTITY_0015 inherits routing policy from GROUP_003 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=20.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0016] Regional telemetry archive for cluster-node-16. Checkpoint digest=0xe3779b10. Reference pointer: ENTITY_0016 inherits routing policy from GROUP_003 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=20.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0017] Regional telemetry archive for cluster-node-17. Checkpoint digest=0x81af14c1. Reference pointer: ENTITY_0017 inherits routing policy from GROUP_003 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0018] Regional telemetry archive for cluster-node-18. Checkpoint digest=0x1fe68e72. Reference pointer: ENTITY_0018 inherits routing policy from GROUP_003 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0019] Regional telemetry archive for cluster-node-19. Checkpoint digest=0xbe1e0823. Reference pointer: ENTITY_0019 inherits routing policy from GROUP_003 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0020] Regional telemetry archive for cluster-node-20. Checkpoint digest=0x5c5581d4. Reference pointer: ENTITY_0020 inherits routing policy from GROUP_004 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=22.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0021] Regional telemetry archive for cluster-node-21. Checkpoint digest=0xfa8cfb85. Reference pointer: ENTITY_0021 inherits routing policy from GROUP_004 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=22.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0022] Regional telemetry archive for cluster-node-22. Checkpoint digest=0x98c47536. Reference pointer: ENTITY_0022 inherits routing policy from GROUP_004 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0023] Regional telemetry archive for cluster-node-23. Checkpoint digest=0x36fbeee7. Reference pointer: ENTITY_0023 inherits routing policy from GROUP_004 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0024] Regional telemetry archive for cluster-node-24. Checkpoint digest=0xd5336898. Reference pointer: ENTITY_0024 inherits routing policy from GROUP_004 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0025] Regional telemetry archive for cluster-node-25. Checkpoint digest=0x736ae249. Reference pointer: ENTITY_0025 inherits routing policy from GROUP_005 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=24.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0026] Regional telemetry archive for cluster-node-26. Checkpoint digest=0x11a25bfa. Reference pointer: ENTITY_0026 inherits routing policy from GROUP_005 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=24.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0027] Regional telemetry archive for cluster-node-27. Checkpoint digest=0xafd9d5ab. Reference pointer: ENTITY_0027 inherits routing policy from GROUP_005 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0028] Regional telemetry archive for cluster-node-28. Checkpoint digest=0x4e114f5c. Reference pointer: ENTITY_0028 inherits routing policy from GROUP_005 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0029] Regional telemetry archive for cluster-node-29. Checkpoint digest=0xec48c90d. Reference pointer: ENTITY_0029 inherits routing policy from GROUP_005 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0030] Regional telemetry archive for cluster-node-30. Checkpoint digest=0x8a8042be. Reference pointer: ENTITY_0030 inherits routing policy from GROUP_006 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0031] Regional telemetry archive for cluster-node-31. Checkpoint digest=0x28b7bc6f. Reference pointer: ENTITY_0031 inherits routing policy from GROUP_006 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0032] Regional telemetry archive for cluster-node-32. Checkpoint digest=0xc6ef3620. Reference pointer: ENTITY_0032 inherits routing policy from GROUP_006 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0033] Regional telemetry archive for cluster-node-33. Checkpoint digest=0x6526afd1. Reference pointer: ENTITY_0033 inherits routing policy from GROUP_006 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0034] Regional telemetry archive for cluster-node-34. Checkpoint digest=0x035e2982. Reference pointer: ENTITY_0034 inherits routing policy from GROUP_006 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0035] Regional telemetry archive for cluster-node-35. Checkpoint digest=0xa195a333. Reference pointer: ENTITY_0035 inherits routing policy from GROUP_007 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0036] Regional telemetry archive for cluster-node-36. Checkpoint digest=0x3fcd1ce4. Reference pointer: ENTITY_0036 inherits routing policy from GROUP_007 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0037] Regional telemetry archive for cluster-node-37. Checkpoint digest=0xde049695. Reference pointer: ENTITY_0037 inherits routing policy from GROUP_007 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0038] Regional telemetry archive for cluster-node-38. Checkpoint digest=0x7c3c1046. Reference pointer: ENTITY_0038 inherits routing policy from GROUP_007 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0039] Regional telemetry archive for cluster-node-39. Checkpoint digest=0x1a7389f7. Reference pointer: ENTITY_0039 inherits routing policy from GROUP_007 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0040] Regional telemetry archive for cluster-node-40. Checkpoint digest=0xb8ab03a8. Reference pointer: ENTITY_0040 inherits routing policy from GROUP_008 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0041] Regional telemetry archive for cluster-node-41. Checkpoint digest=0x56e27d59. Reference pointer: ENTITY_0041 inherits routing policy from GROUP_008 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0042] Regional telemetry archive for cluster-node-42. Checkpoint digest=0xf519f70a. Reference pointer: ENTITY_0042 inherits routing policy from GROUP_008 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0043] Regional telemetry archive for cluster-node-43. Checkpoint digest=0x935170bb. Reference pointer: ENTITY_0043 inherits routing policy from GROUP_008 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0044] Regional telemetry archive for cluster-node-44. Checkpoint digest=0x3188ea6c. Reference pointer: ENTITY_0044 inherits routing policy from GROUP_008 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0045] Regional telemetry archive for cluster-node-45. Checkpoint digest=0xcfc0641d. Reference pointer: ENTITY_0045 inherits routing policy from GROUP_009 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=20.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0046] Regional telemetry archive for cluster-node-46. Checkpoint digest=0x6df7ddce. Reference pointer: ENTITY_0046 inherits routing policy from GROUP_009 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=20.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0047] Regional telemetry archive for cluster-node-47. Checkpoint digest=0x0c2f577f. Reference pointer: ENTITY_0047 inherits routing policy from GROUP_009 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0048] Regional telemetry archive for cluster-node-48. Checkpoint digest=0xaa66d130. Reference pointer: ENTITY_0048 inherits routing policy from GROUP_009 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0049] Regional telemetry archive for cluster-node-49. Checkpoint digest=0x489e4ae1. Reference pointer: ENTITY_0049 inherits routing policy from GROUP_009 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0050] Regional telemetry archive for cluster-node-50. Checkpoint digest=0xe6d5c492. Reference pointer: ENTITY_0050 inherits routing policy from GROUP_010 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=22.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0051] Regional telemetry archive for cluster-node-51. Checkpoint digest=0x850d3e43. Reference pointer: ENTITY_0051 inherits routing policy from GROUP_010 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=22.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0052] Regional telemetry archive for cluster-node-52. Checkpoint digest=0x2344b7f4. Reference pointer: ENTITY_0052 inherits routing policy from GROUP_010 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0053] Regional telemetry archive for cluster-node-53. Checkpoint digest=0xc17c31a5. Reference pointer: ENTITY_0053 inherits routing policy from GROUP_010 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0054] Regional telemetry archive for cluster-node-54. Checkpoint digest=0x5fb3ab56. Reference pointer: ENTITY_0054 inherits routing policy from GROUP_010 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0055] Regional telemetry archive for cluster-node-55. Checkpoint digest=0xfdeb2507. Reference pointer: ENTITY_0055 inherits routing policy from GROUP_011 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=24.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0056] Regional telemetry archive for cluster-node-56. Checkpoint digest=0x9c229eb8. Reference pointer: ENTITY_0056 inherits routing policy from GROUP_011 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=24.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0057] Regional telemetry archive for cluster-node-57. Checkpoint digest=0x3a5a1869. Reference pointer: ENTITY_0057 inherits routing policy from GROUP_011 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0058] Regional telemetry archive for cluster-node-58. Checkpoint digest=0xd891921a. Reference pointer: ENTITY_0058 inherits routing policy from GROUP_011 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0059] Regional telemetry archive for cluster-node-59. Checkpoint digest=0x76c90bcb. Reference pointer: ENTITY_0059 inherits routing policy from GROUP_011 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0060] Regional telemetry archive for cluster-node-60. Checkpoint digest=0x1500857c. Reference pointer: ENTITY_0060 inherits routing policy from GROUP_012 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0061] Regional telemetry archive for cluster-node-61. Checkpoint digest=0xb337ff2d. Reference pointer: ENTITY_0061 inherits routing policy from GROUP_012 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0062] Regional telemetry archive for cluster-node-62. Checkpoint digest=0x516f78de. Reference pointer: ENTITY_0062 inherits routing policy from GROUP_012 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0063] Regional telemetry archive for cluster-node-63. Checkpoint digest=0xefa6f28f. Reference pointer: ENTITY_0063 inherits routing policy from GROUP_012 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0064] Regional telemetry archive for cluster-node-00. Checkpoint digest=0x8dde6c40. Reference pointer: ENTITY_0064 inherits routing policy from GROUP_012 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0065] Regional telemetry archive for cluster-node-01. Checkpoint digest=0x2c15e5f1. Reference pointer: ENTITY_0065 inherits routing policy from GROUP_013 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0066] Regional telemetry archive for cluster-node-02. Checkpoint digest=0xca4d5fa2. Reference pointer: ENTITY_0066 inherits routing policy from GROUP_013 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0067] Regional telemetry archive for cluster-node-03. Checkpoint digest=0x6884d953. Reference pointer: ENTITY_0067 inherits routing policy from GROUP_013 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0068] Regional telemetry archive for cluster-node-04. Checkpoint digest=0x06bc5304. Reference pointer: ENTITY_0068 inherits routing policy from GROUP_013 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0069] Regional telemetry archive for cluster-node-05. Checkpoint digest=0xa4f3ccb5. Reference pointer: ENTITY_0069 inherits routing policy from GROUP_013 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0070] Regional telemetry archive for cluster-node-06. Checkpoint digest=0x432b4666. Reference pointer: ENTITY_0070 inherits routing policy from GROUP_014 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0071] Regional telemetry archive for cluster-node-07. Checkpoint digest=0xe162c017. Reference pointer: ENTITY_0071 inherits routing policy from GROUP_014 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0072] Regional telemetry archive for cluster-node-08. Checkpoint digest=0x7f9a39c8. Reference pointer: ENTITY_0072 inherits routing policy from GROUP_014 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0073] Regional telemetry archive for cluster-node-09. Checkpoint digest=0x1dd1b379. Reference pointer: ENTITY_0073 inherits routing policy from GROUP_014 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0074] Regional telemetry archive for cluster-node-10. Checkpoint digest=0xbc092d2a. Reference pointer: ENTITY_0074 inherits routing policy from GROUP_014 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0075] Regional telemetry archive for cluster-node-11. Checkpoint digest=0x5a40a6db. Reference pointer: ENTITY_0075 inherits routing policy from GROUP_015 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=20.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0076] Regional telemetry archive for cluster-node-12. Checkpoint digest=0xf878208c. Reference pointer: ENTITY_0076 inherits routing policy from GROUP_015 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=20.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0077] Regional telemetry archive for cluster-node-13. Checkpoint digest=0x96af9a3d. Reference pointer: ENTITY_0077 inherits routing policy from GROUP_015 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0078] Regional telemetry archive for cluster-node-14. Checkpoint digest=0x34e713ee. Reference pointer: ENTITY_0078 inherits routing policy from GROUP_015 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0079] Regional telemetry archive for cluster-node-15. Checkpoint digest=0xd31e8d9f. Reference pointer: ENTITY_0079 inherits routing policy from GROUP_015 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0080] Regional telemetry archive for cluster-node-16. Checkpoint digest=0x71560750. Reference pointer: ENTITY_0080 inherits routing policy from GROUP_016 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=22.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0081] Regional telemetry archive for cluster-node-17. Checkpoint digest=0x0f8d8101. Reference pointer: ENTITY_0081 inherits routing policy from GROUP_016 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=22.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0082] Regional telemetry archive for cluster-node-18. Checkpoint digest=0xadc4fab2. Reference pointer: ENTITY_0082 inherits routing policy from GROUP_016 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0083] Regional telemetry archive for cluster-node-19. Checkpoint digest=0x4bfc7463. Reference pointer: ENTITY_0083 inherits routing policy from GROUP_016 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0084] Regional telemetry archive for cluster-node-20. Checkpoint digest=0xea33ee14. Reference pointer: ENTITY_0084 inherits routing policy from GROUP_016 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0085] Regional telemetry archive for cluster-node-21. Checkpoint digest=0x886b67c5. Reference pointer: ENTITY_0085 inherits routing policy from GROUP_017 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=24.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0086] Regional telemetry archive for cluster-node-22. Checkpoint digest=0x26a2e176. Reference pointer: ENTITY_0086 inherits routing policy from GROUP_017 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=24.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0087] Regional telemetry archive for cluster-node-23. Checkpoint digest=0xc4da5b27. Reference pointer: ENTITY_0087 inherits routing policy from GROUP_017 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0088] Regional telemetry archive for cluster-node-24. Checkpoint digest=0x6311d4d8. Reference pointer: ENTITY_0088 inherits routing policy from GROUP_017 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0089] Regional telemetry archive for cluster-node-25. Checkpoint digest=0x01494e89. Reference pointer: ENTITY_0089 inherits routing policy from GROUP_017 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0090] Regional telemetry archive for cluster-node-26. Checkpoint digest=0x9f80c83a. Reference pointer: ENTITY_0090 inherits routing policy from GROUP_018 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0091] Regional telemetry archive for cluster-node-27. Checkpoint digest=0x3db841eb. Reference pointer: ENTITY_0091 inherits routing policy from GROUP_018 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0092] Regional telemetry archive for cluster-node-28. Checkpoint digest=0xdbefbb9c. Reference pointer: ENTITY_0092 inherits routing policy from GROUP_018 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0093] Regional telemetry archive for cluster-node-29. Checkpoint digest=0x7a27354d. Reference pointer: ENTITY_0093 inherits routing policy from GROUP_018 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0094] Regional telemetry archive for cluster-node-30. Checkpoint digest=0x185eaefe. Reference pointer: ENTITY_0094 inherits routing policy from GROUP_018 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0095] Regional telemetry archive for cluster-node-31. Checkpoint digest=0xb69628af. Reference pointer: ENTITY_0095 inherits routing policy from GROUP_019 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0096] Regional telemetry archive for cluster-node-32. Checkpoint digest=0x54cda260. Reference pointer: ENTITY_0096 inherits routing policy from GROUP_019 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0097] Regional telemetry archive for cluster-node-33. Checkpoint digest=0xf3051c11. Reference pointer: ENTITY_0097 inherits routing policy from GROUP_019 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0098] Regional telemetry archive for cluster-node-34. Checkpoint digest=0x913c95c2. Reference pointer: ENTITY_0098 inherits routing policy from GROUP_019 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0099] Regional telemetry archive for cluster-node-35. Checkpoint digest=0x2f740f73. Reference pointer: ENTITY_0099 inherits routing policy from GROUP_019 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0100] Regional telemetry archive for cluster-node-36. Checkpoint digest=0xcdab8924. Reference pointer: ENTITY_0100 inherits routing policy from GROUP_020 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0101] Regional telemetry archive for cluster-node-37. Checkpoint digest=0x6be302d5. Reference pointer: ENTITY_0101 inherits routing policy from GROUP_020 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0102] Regional telemetry archive for cluster-node-38. Checkpoint digest=0x0a1a7c86. Reference pointer: ENTITY_0102 inherits routing policy from GROUP_020 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0103] Regional telemetry archive for cluster-node-39. Checkpoint digest=0xa851f637. Reference pointer: ENTITY_0103 inherits routing policy from GROUP_020 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0104] Regional telemetry archive for cluster-node-40. Checkpoint digest=0x46896fe8. Reference pointer: ENTITY_0104 inherits routing policy from GROUP_020 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0105] Regional telemetry archive for cluster-node-41. Checkpoint digest=0xe4c0e999. Reference pointer: ENTITY_0105 inherits routing policy from GROUP_021 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=20.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0106] Regional telemetry archive for cluster-node-42. Checkpoint digest=0x82f8634a. Reference pointer: ENTITY_0106 inherits routing policy from GROUP_021 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=20.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0107] Regional telemetry archive for cluster-node-43. Checkpoint digest=0x212fdcfb. Reference pointer: ENTITY_0107 inherits routing policy from GROUP_021 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0108] Regional telemetry archive for cluster-node-44. Checkpoint digest=0xbf6756ac. Reference pointer: ENTITY_0108 inherits routing policy from GROUP_021 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0109] Regional telemetry archive for cluster-node-45. Checkpoint digest=0x5d9ed05d. Reference pointer: ENTITY_0109 inherits routing policy from GROUP_021 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0110] Regional telemetry archive for cluster-node-46. Checkpoint digest=0xfbd64a0e. Reference pointer: ENTITY_0110 inherits routing policy from GROUP_022 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=22.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0111] Regional telemetry archive for cluster-node-47. Checkpoint digest=0x9a0dc3bf. Reference pointer: ENTITY_0111 inherits routing policy from GROUP_022 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=22.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0112] Regional telemetry archive for cluster-node-48. Checkpoint digest=0x38453d70. Reference pointer: ENTITY_0112 inherits routing policy from GROUP_022 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0113] Regional telemetry archive for cluster-node-49. Checkpoint digest=0xd67cb721. Reference pointer: ENTITY_0113 inherits routing policy from GROUP_022 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0114] Regional telemetry archive for cluster-node-50. Checkpoint digest=0x74b430d2. Reference pointer: ENTITY_0114 inherits routing policy from GROUP_022 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0115] Regional telemetry archive for cluster-node-51. Checkpoint digest=0x12ebaa83. Reference pointer: ENTITY_0115 inherits routing policy from GROUP_023 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=24.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0116] Regional telemetry archive for cluster-node-52. Checkpoint digest=0xb1232434. Reference pointer: ENTITY_0116 inherits routing policy from GROUP_023 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=24.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0117] Regional telemetry archive for cluster-node-53. Checkpoint digest=0x4f5a9de5. Reference pointer: ENTITY_0117 inherits routing policy from GROUP_023 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0118] Regional telemetry archive for cluster-node-54. Checkpoint digest=0xed921796. Reference pointer: ENTITY_0118 inherits routing policy from GROUP_023 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0119] Regional telemetry archive for cluster-node-55. Checkpoint digest=0x8bc99147. Reference pointer: ENTITY_0119 inherits routing policy from GROUP_023 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0120] Regional telemetry archive for cluster-node-56. Checkpoint digest=0x2a010af8. Reference pointer: ENTITY_0120 inherits routing policy from GROUP_024 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0121] Regional telemetry archive for cluster-node-57. Checkpoint digest=0xc83884a9. Reference pointer: ENTITY_0121 inherits routing policy from GROUP_024 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0122] Regional telemetry archive for cluster-node-58. Checkpoint digest=0x666ffe5a. Reference pointer: ENTITY_0122 inherits routing policy from GROUP_024 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0123] Regional telemetry archive for cluster-node-59. Checkpoint digest=0x04a7780b. Reference pointer: ENTITY_0123 inherits routing policy from GROUP_024 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0124] Regional telemetry archive for cluster-node-60. Checkpoint digest=0xa2def1bc. Reference pointer: ENTITY_0124 inherits routing policy from GROUP_024 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0125] Regional telemetry archive for cluster-node-61. Checkpoint digest=0x41166b6d. Reference pointer: ENTITY_0125 inherits routing policy from GROUP_025 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0126] Regional telemetry archive for cluster-node-62. Checkpoint digest=0xdf4de51e. Reference pointer: ENTITY_0126 inherits routing policy from GROUP_025 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0127] Regional telemetry archive for cluster-node-63. Checkpoint digest=0x7d855ecf. Reference pointer: ENTITY_0127 inherits routing policy from GROUP_025 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0128] Regional telemetry archive for cluster-node-00. Checkpoint digest=0x1bbcd880. Reference pointer: ENTITY_0128 inherits routing policy from GROUP_025 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0129] Regional telemetry archive for cluster-node-01. Checkpoint digest=0xb9f45231. Reference pointer: ENTITY_0129 inherits routing policy from GROUP_025 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0130] Regional telemetry archive for cluster-node-02. Checkpoint digest=0x582bcbe2. Reference pointer: ENTITY_0130 inherits routing policy from GROUP_026 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0131] Regional telemetry archive for cluster-node-03. Checkpoint digest=0xf6634593. Reference pointer: ENTITY_0131 inherits routing policy from GROUP_026 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0132] Regional telemetry archive for cluster-node-04. Checkpoint digest=0x949abf44. Reference pointer: ENTITY_0132 inherits routing policy from GROUP_026 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0133] Regional telemetry archive for cluster-node-05. Checkpoint digest=0x32d238f5. Reference pointer: ENTITY_0133 inherits routing policy from GROUP_026 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0134] Regional telemetry archive for cluster-node-06. Checkpoint digest=0xd109b2a6. Reference pointer: ENTITY_0134 inherits routing policy from GROUP_026 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0135] Regional telemetry archive for cluster-node-07. Checkpoint digest=0x6f412c57. Reference pointer: ENTITY_0135 inherits routing policy from GROUP_027 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=20.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0136] Regional telemetry archive for cluster-node-08. Checkpoint digest=0x0d78a608. Reference pointer: ENTITY_0136 inherits routing policy from GROUP_027 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=20.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0137] Regional telemetry archive for cluster-node-09. Checkpoint digest=0xabb01fb9. Reference pointer: ENTITY_0137 inherits routing policy from GROUP_027 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0138] Regional telemetry archive for cluster-node-10. Checkpoint digest=0x49e7996a. Reference pointer: ENTITY_0138 inherits routing policy from GROUP_027 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0139] Regional telemetry archive for cluster-node-11. Checkpoint digest=0xe81f131b. Reference pointer: ENTITY_0139 inherits routing policy from GROUP_027 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=21.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0140] Regional telemetry archive for cluster-node-12. Checkpoint digest=0x86568ccc. Reference pointer: ENTITY_0140 inherits routing policy from GROUP_028 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=22.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0141] Regional telemetry archive for cluster-node-13. Checkpoint digest=0x248e067d. Reference pointer: ENTITY_0141 inherits routing policy from GROUP_028 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=22.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0142] Regional telemetry archive for cluster-node-14. Checkpoint digest=0xc2c5802e. Reference pointer: ENTITY_0142 inherits routing policy from GROUP_028 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0143] Regional telemetry archive for cluster-node-15. Checkpoint digest=0x60fcf9df. Reference pointer: ENTITY_0143 inherits routing policy from GROUP_028 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0144] Regional telemetry archive for cluster-node-16. Checkpoint digest=0xff347390. Reference pointer: ENTITY_0144 inherits routing policy from GROUP_028 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=23.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0145] Regional telemetry archive for cluster-node-17. Checkpoint digest=0x9d6bed41. Reference pointer: ENTITY_0145 inherits routing policy from GROUP_029 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=24.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0146] Regional telemetry archive for cluster-node-18. Checkpoint digest=0x3ba366f2. Reference pointer: ENTITY_0146 inherits routing policy from GROUP_029 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=24.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0147] Regional telemetry archive for cluster-node-19. Checkpoint digest=0xd9dae0a3. Reference pointer: ENTITY_0147 inherits routing policy from GROUP_029 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0148] Regional telemetry archive for cluster-node-20. Checkpoint digest=0x78125a54. Reference pointer: ENTITY_0148 inherits routing policy from GROUP_029 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0149] Regional telemetry archive for cluster-node-21. Checkpoint digest=0x1649d405. Reference pointer: ENTITY_0149 inherits routing policy from GROUP_029 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=25.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0150] Regional telemetry archive for cluster-node-22. Checkpoint digest=0xb4814db6. Reference pointer: ENTITY_0150 inherits routing policy from GROUP_030 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0151] Regional telemetry archive for cluster-node-23. Checkpoint digest=0x52b8c767. Reference pointer: ENTITY_0151 inherits routing policy from GROUP_030 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=14.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0152] Regional telemetry archive for cluster-node-24. Checkpoint digest=0xf0f04118. Reference pointer: ENTITY_0152 inherits routing policy from GROUP_030 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0153] Regional telemetry archive for cluster-node-25. Checkpoint digest=0x8f27bac9. Reference pointer: ENTITY_0153 inherits routing policy from GROUP_030 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0154] Regional telemetry archive for cluster-node-26. Checkpoint digest=0x2d5f347a. Reference pointer: ENTITY_0154 inherits routing policy from GROUP_030 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=15.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0155] Regional telemetry archive for cluster-node-27. Checkpoint digest=0xcb96ae2b. Reference pointer: ENTITY_0155 inherits routing policy from GROUP_031 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0156] Regional telemetry archive for cluster-node-28. Checkpoint digest=0x69ce27dc. Reference pointer: ENTITY_0156 inherits routing policy from GROUP_031 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=16.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0157] Regional telemetry archive for cluster-node-29. Checkpoint digest=0x0805a18d. Reference pointer: ENTITY_0157 inherits routing policy from GROUP_031 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0158] Regional telemetry archive for cluster-node-30. Checkpoint digest=0xa63d1b3e. Reference pointer: ENTITY_0158 inherits routing policy from GROUP_031 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.4ms, zero dropped frames.
+
+[DOC_SEGMENT_0159] Regional telemetry archive for cluster-node-31. Checkpoint digest=0x447494ef. Reference pointer: ENTITY_0159 inherits routing policy from GROUP_031 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=17.8ms, zero dropped frames.
+
+[DOC_SEGMENT_0160] Regional telemetry archive for cluster-node-32. Checkpoint digest=0xe2ac0ea0. Reference pointer: ENTITY_0160 inherits routing policy from GROUP_032 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.2ms, zero dropped frames.
+
+[DOC_SEGMENT_0161] Regional telemetry archive for cluster-node-33. Checkpoint digest=0x80e38851. Reference pointer: ENTITY_0161 inherits routing policy from GROUP_032 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=18.6ms, zero dropped frames.
+
+[DOC_SEGMENT_0162] Regional telemetry archive for cluster-node-34. Checkpoint digest=0x1f1b0202. Reference pointer: ENTITY_0162 inherits routing policy from GROUP_032 with KVMem window B=32768, reserve R=4096, and retention_groups=4. Observed cross-segment latency=19.0ms, zero dropped frames.
+
+[DOC_SEGMENT_0163] Regional telemetry archive for cluster-node-35. Checkpoint digest=0xbd527bb3. Reference pointer: ENTITY_0163 inherits routing policy from GROUP_032 with KVMem window B=32768, reserve R=4096, 

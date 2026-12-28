@@ -1,0 +1,704 @@
+[I18N-0001]
+JA: 東京第2データセンター ノードJP-1 稼働率=99.98% 応答=19ms
+KO: 서울 리전 캐시 클러스터 KR-1 복제 지연=12ms 상태=정상
+DE: Werk-Sensor TURBINE_1 Betriebszustand=Stabil Druck=211bar
+ES: Lote bancario BCN-1 liquidación verificada importe=121.50EUR
+RU: Узел кластера MSK-1 статус=НОРМА загрузка=0.26
+
+[I18N-0002]
+JA: 東京第3データセンター ノードJP-2 稼働率=99.98% 応答=20ms
+KO: 서울 리전 캐시 클러스터 KR-2 복제 지연=13ms 상태=정상
+DE: Werk-Sensor TURBINE_2 Betriebszustand=Stabil Druck=212bar
+ES: Lote bancario BCN-2 liquidación verificada importe=122.50EUR
+RU: Узел кластера MSK-2 статус=НОРМА загрузка=0.27
+
+[I18N-0003]
+JA: 東京第4データセンター ノードJP-3 稼働率=99.98% 応答=21ms
+KO: 서울 리전 캐시 클러스터 KR-3 복제 지연=14ms 상태=정상
+DE: Werk-Sensor TURBINE_3 Betriebszustand=Stabil Druck=213bar
+ES: Lote bancario BCN-3 liquidación verificada importe=123.50EUR
+RU: Узел кластера MSK-3 статус=НОРМА загрузка=0.28
+
+[I18N-0004]
+JA: 東京第1データセンター ノードJP-4 稼働率=99.98% 応答=22ms
+KO: 서울 리전 캐시 클러스터 KR-4 복제 지연=15ms 상태=정상
+DE: Werk-Sensor TURBINE_4 Betriebszustand=Stabil Druck=214bar
+ES: Lote bancario BCN-4 liquidación verificada importe=124.50EUR
+RU: Узел кластера MSK-4 статус=НОРМА загрузка=0.29
+
+[I18N-0005]
+JA: 東京第2データセンター ノードJP-5 稼働率=99.98% 応答=23ms
+KO: 서울 리전 캐시 클러스터 KR-5 복제 지연=16ms 상태=정상
+DE: Werk-Sensor TURBINE_5 Betriebszustand=Stabil Druck=215bar
+ES: Lote bancario BCN-5 liquidación verificada importe=125.50EUR
+RU: Узел кластера MSK-5 статус=НОРМА загрузка=0.30
+
+[I18N-0006]
+JA: 東京第3データセンター ノードJP-6 稼働率=99.98% 応答=24ms
+KO: 서울 리전 캐시 클러스터 KR-6 복제 지연=17ms 상태=정상
+DE: Werk-Sensor TURBINE_6 Betriebszustand=Stabil Druck=216bar
+ES: Lote bancario BCN-6 liquidación verificada importe=126.50EUR
+RU: Узел кластера MSK-6 статус=НОРМА загрузка=0.31
+
+[I18N-0007]
+JA: 東京第4データセンター ノードJP-7 稼働率=99.98% 応答=25ms
+KO: 서울 리전 캐시 클러스터 KR-7 복제 지연=18ms 상태=정상
+DE: Werk-Sensor TURBINE_7 Betriebszustand=Stabil Druck=217bar
+ES: Lote bancario BCN-7 liquidación verificada importe=127.50EUR
+RU: Узел кластера MSK-7 статус=НОРМА загрузка=0.32
+
+[I18N-0008]
+JA: 東京第1データセンター ノードJP-8 稼働率=99.98% 応答=26ms
+KO: 서울 리전 캐시 클러스터 KR-8 복제 지연=19ms 상태=정상
+DE: Werk-Sensor TURBINE_8 Betriebszustand=Stabil Druck=218bar
+ES: Lote bancario BCN-8 liquidación verificada importe=128.50EUR
+RU: Узел кластера MSK-8 статус=НОРМА загрузка=0.33
+
+[I18N-0009]
+JA: 東京第2データセンター ノードJP-9 稼働率=99.98% 応答=27ms
+KO: 서울 리전 캐시 클러스터 KR-9 복제 지연=20ms 상태=정상
+DE: Werk-Sensor TURBINE_9 Betriebszustand=Stabil Druck=219bar
+ES: Lote bancario BCN-9 liquidación verificada importe=129.50EUR
+RU: Узел кластера MSK-9 статус=НОРМА загрузка=0.34
+
+[I18N-0010]
+JA: 東京第3データセンター ノードJP-10 稼働率=99.98% 応答=28ms
+KO: 서울 리전 캐시 클러스터 KR-10 복제 지연=21ms 상태=정상
+DE: Werk-Sensor TURBINE_10 Betriebszustand=Stabil Druck=220bar
+ES: Lote bancario BCN-10 liquidación verificada importe=130.50EUR
+RU: Узел кластера MSK-10 статус=НОРМА загрузка=0.35
+
+[I18N-0011]
+JA: 東京第4データセンター ノードJP-11 稼働率=99.98% 応答=29ms
+KO: 서울 리전 캐시 클러스터 KR-11 복제 지연=22ms 상태=정상
+DE: Werk-Sensor TURBINE_11 Betriebszustand=Stabil Druck=221bar
+ES: Lote bancario BCN-11 liquidación verificada importe=131.50EUR
+RU: Узел кластера MSK-11 статус=НОРМА загрузка=0.36
+
+[I18N-0012]
+JA: 東京第1データセンター ノードJP-12 稼働率=99.98% 応答=18ms
+KO: 서울 리전 캐시 클러스터 KR-12 복제 지연=23ms 상태=정상
+DE: Werk-Sensor TURBINE_12 Betriebszustand=Stabil Druck=222bar
+ES: Lote bancario BCN-12 liquidación verificada importe=132.50EUR
+RU: Узел кластера MSK-12 статус=НОРМА загрузка=0.37
+
+[I18N-0013]
+JA: 東京第2データセンター ノードJP-13 稼働率=99.98% 応答=19ms
+KO: 서울 리전 캐시 클러스터 KR-13 복제 지연=24ms 상태=정상
+DE: Werk-Sensor TURBINE_13 Betriebszustand=Stabil Druck=223bar
+ES: Lote bancario BCN-13 liquidación verificada importe=133.50EUR
+RU: Узел кластера MSK-13 статус=НОРМА загрузка=0.38
+
+[I18N-0014]
+JA: 東京第3データセンター ノードJP-14 稼働率=99.98% 応答=20ms
+KO: 서울 리전 캐시 클러스터 KR-14 복제 지연=25ms 상태=정상
+DE: Werk-Sensor TURBINE_14 Betriebszustand=Stabil Druck=224bar
+ES: Lote bancario BCN-14 liquidación verificada importe=134.50EUR
+RU: Узел кластера MSK-14 статус=НОРМА загрузка=0.39
+
+[I18N-0015]
+JA: 東京第4データセンター ノードJP-15 稼働率=99.98% 応答=21ms
+KO: 서울 리전 캐시 클러스터 KR-15 복제 지연=11ms 상태=정상
+DE: Werk-Sensor TURBINE_15 Betriebszustand=Stabil Druck=225bar
+ES: Lote bancario BCN-15 liquidación verificada importe=135.50EUR
+RU: Узел кластера MSK-15 статус=НОРМА загрузка=0.40
+
+[I18N-0016]
+JA: 東京第1データセンター ノードJP-16 稼働率=99.98% 応答=22ms
+KO: 서울 리전 캐시 클러스터 KR-16 복제 지연=12ms 상태=정상
+DE: Werk-Sensor TURBINE_16 Betriebszustand=Stabil Druck=226bar
+ES: Lote bancario BCN-16 liquidación verificada importe=136.50EUR
+RU: Узел кластера MSK-16 статус=НОРМА загрузка=0.41
+
+[I18N-0017]
+JA: 東京第2データセンター ノードJP-17 稼働率=99.98% 応答=23ms
+KO: 서울 리전 캐시 클러스터 KR-17 복제 지연=13ms 상태=정상
+DE: Werk-Sensor TURBINE_17 Betriebszustand=Stabil Druck=227bar
+ES: Lote bancario BCN-17 liquidación verificada importe=137.50EUR
+RU: Узел кластера MSK-17 статус=НОРМА загрузка=0.42
+
+[I18N-0018]
+JA: 東京第3データセンター ノードJP-18 稼働率=99.98% 応答=24ms
+KO: 서울 리전 캐시 클러스터 KR-18 복제 지연=14ms 상태=정상
+DE: Werk-Sensor TURBINE_18 Betriebszustand=Stabil Druck=228bar
+ES: Lote bancario BCN-18 liquidación verificada importe=138.50EUR
+RU: Узел кластера MSK-18 статус=НОРМА загрузка=0.43
+
+[I18N-0019]
+JA: 東京第4データセンター ノードJP-19 稼働率=99.98% 応答=25ms
+KO: 서울 리전 캐시 클러스터 KR-19 복제 지연=15ms 상태=정상
+DE: Werk-Sensor TURBINE_19 Betriebszustand=Stabil Druck=229bar
+ES: Lote bancario BCN-19 liquidación verificada importe=139.50EUR
+RU: Узел кластера MSK-19 статус=НОРМА загрузка=0.44
+
+[I18N-0020]
+JA: 東京第1データセンター ノードJP-20 稼働率=99.98% 応答=26ms
+KO: 서울 리전 캐시 클러스터 KR-20 복제 지연=16ms 상태=정상
+DE: Werk-Sensor TURBINE_20 Betriebszustand=Stabil Druck=230bar
+ES: Lote bancario BCN-20 liquidación verificada importe=140.50EUR
+RU: Узел кластера MSK-20 статус=НОРМА загрузка=0.45
+
+[I18N-0021]
+JA: 東京第2データセンター ノードJP-21 稼働率=99.98% 応答=27ms
+KO: 서울 리전 캐시 클러스터 KR-21 복제 지연=17ms 상태=정상
+DE: Werk-Sensor TURBINE_21 Betriebszustand=Stabil Druck=231bar
+ES: Lote bancario BCN-21 liquidación verificada importe=141.50EUR
+RU: Узел кластера MSK-21 статус=НОРМА загрузка=0.46
+
+[I18N-0022]
+JA: 東京第3データセンター ノードJP-22 稼働率=99.98% 応答=28ms
+KO: 서울 리전 캐시 클러스터 KR-22 복제 지연=18ms 상태=정상
+DE: Werk-Sensor TURBINE_22 Betriebszustand=Stabil Druck=232bar
+ES: Lote bancario BCN-22 liquidación verificada importe=142.50EUR
+RU: Узел кластера MSK-22 статус=НОРМА загрузка=0.47
+
+[I18N-0023]
+JA: 東京第4データセンター ノードJP-23 稼働率=99.98% 応答=29ms
+KO: 서울 리전 캐시 클러스터 KR-23 복제 지연=19ms 상태=정상
+DE: Werk-Sensor TURBINE_23 Betriebszustand=Stabil Druck=233bar
+ES: Lote bancario BCN-23 liquidación verificada importe=143.50EUR
+RU: Узел кластера MSK-23 статус=НОРМА загрузка=0.48
+
+[I18N-0024]
+JA: 東京第1データセンター ノードJP-24 稼働率=99.98% 応答=18ms
+KO: 서울 리전 캐시 클러스터 KR-24 복제 지연=20ms 상태=정상
+DE: Werk-Sensor TURBINE_24 Betriebszustand=Stabil Druck=234bar
+ES: Lote bancario BCN-24 liquidación verificada importe=144.50EUR
+RU: Узел кластера MSK-24 статус=НОРМА загрузка=0.49
+
+[I18N-0025]
+JA: 東京第2データセンター ノードJP-25 稼働率=99.98% 応答=19ms
+KO: 서울 리전 캐시 클러스터 KR-25 복제 지연=21ms 상태=정상
+DE: Werk-Sensor TURBINE_25 Betriebszustand=Stabil Druck=235bar
+ES: Lote bancario BCN-25 liquidación verificada importe=145.50EUR
+RU: Узел кластера MSK-25 статус=НОРМА загрузка=0.50
+
+[I18N-0026]
+JA: 東京第3データセンター ノードJP-26 稼働率=99.98% 応答=20ms
+KO: 서울 리전 캐시 클러스터 KR-26 복제 지연=22ms 상태=정상
+DE: Werk-Sensor TURBINE_26 Betriebszustand=Stabil Druck=236bar
+ES: Lote bancario BCN-26 liquidación verificada importe=146.50EUR
+RU: Узел кластера MSK-26 статус=НОРМА загрузка=0.51
+
+[I18N-0027]
+JA: 東京第4データセンター ノードJP-27 稼働率=99.98% 応答=21ms
+KO: 서울 리전 캐시 클러스터 KR-27 복제 지연=23ms 상태=정상
+DE: Werk-Sensor TURBINE_27 Betriebszustand=Stabil Druck=237bar
+ES: Lote bancario BCN-27 liquidación verificada importe=147.50EUR
+RU: Узел кластера MSK-27 статус=НОРМА загрузка=0.52
+
+[I18N-0028]
+JA: 東京第1データセンター ノードJP-28 稼働率=99.98% 応答=22ms
+KO: 서울 리전 캐시 클러스터 KR-28 복제 지연=24ms 상태=정상
+DE: Werk-Sensor TURBINE_28 Betriebszustand=Stabil Druck=238bar
+ES: Lote bancario BCN-28 liquidación verificada importe=148.50EUR
+RU: Узел кластера MSK-28 статус=НОРМА загрузка=0.53
+
+[I18N-0029]
+JA: 東京第2データセンター ノードJP-29 稼働率=99.98% 応答=23ms
+KO: 서울 리전 캐시 클러스터 KR-29 복제 지연=25ms 상태=정상
+DE: Werk-Sensor TURBINE_29 Betriebszustand=Stabil Druck=239bar
+ES: Lote bancario BCN-29 liquidación verificada importe=149.50EUR
+RU: Узел кластера MSK-29 статус=НОРМА загрузка=0.54
+
+[I18N-0030]
+JA: 東京第3データセンター ノードJP-30 稼働率=99.98% 応答=24ms
+KO: 서울 리전 캐시 클러스터 KR-30 복제 지연=11ms 상태=정상
+DE: Werk-Sensor TURBINE_30 Betriebszustand=Stabil Druck=240bar
+ES: Lote bancario BCN-30 liquidación verificada importe=150.50EUR
+RU: Узел кластера MSK-30 статус=НОРМА загрузка=0.55
+
+[I18N-0031]
+JA: 東京第4データセンター ノードJP-31 稼働率=99.98% 応答=25ms
+KO: 서울 리전 캐시 클러스터 KR-31 복제 지연=12ms 상태=정상
+DE: Werk-Sensor TURBINE_31 Betriebszustand=Stabil Druck=241bar
+ES: Lote bancario BCN-31 liquidación verificada importe=151.50EUR
+RU: Узел кластера MSK-31 статус=НОРМА загрузка=0.56
+
+[I18N-0032]
+JA: 東京第1データセンター ノードJP-32 稼働率=99.98% 応答=26ms
+KO: 서울 리전 캐시 클러스터 KR-32 복제 지연=13ms 상태=정상
+DE: Werk-Sensor TURBINE_32 Betriebszustand=Stabil Druck=242bar
+ES: Lote bancario BCN-32 liquidación verificada importe=152.50EUR
+RU: Узел кластера MSK-32 статус=НОРМА загрузка=0.57
+
+[I18N-0033]
+JA: 東京第2データセンター ノードJP-33 稼働率=99.98% 応答=27ms
+KO: 서울 리전 캐시 클러스터 KR-33 복제 지연=14ms 상태=정상
+DE: Werk-Sensor TURBINE_33 Betriebszustand=Stabil Druck=243bar
+ES: Lote bancario BCN-33 liquidación verificada importe=153.50EUR
+RU: Узел кластера MSK-33 статус=НОРМА загрузка=0.58
+
+[I18N-0034]
+JA: 東京第3データセンター ノードJP-34 稼働率=99.98% 応答=28ms
+KO: 서울 리전 캐시 클러스터 KR-34 복제 지연=15ms 상태=정상
+DE: Werk-Sensor TURBINE_34 Betriebszustand=Stabil Druck=244bar
+ES: Lote bancario BCN-34 liquidación verificada importe=154.50EUR
+RU: Узел кластера MSK-34 статус=НОРМА загрузка=0.59
+
+[I18N-0035]
+JA: 東京第4データセンター ノードJP-35 稼働率=99.98% 応答=29ms
+KO: 서울 리전 캐시 클러스터 KR-35 복제 지연=16ms 상태=정상
+DE: Werk-Sensor TURBINE_35 Betriebszustand=Stabil Druck=245bar
+ES: Lote bancario BCN-35 liquidación verificada importe=155.50EUR
+RU: Узел кластера MSK-35 статус=НОРМА загрузка=0.60
+
+[I18N-0036]
+JA: 東京第1データセンター ノードJP-36 稼働率=99.98% 応答=18ms
+KO: 서울 리전 캐시 클러스터 KR-36 복제 지연=17ms 상태=정상
+DE: Werk-Sensor TURBINE_36 Betriebszustand=Stabil Druck=246bar
+ES: Lote bancario BCN-36 liquidación verificada importe=156.50EUR
+RU: Узел кластера MSK-36 статус=НОРМА загрузка=0.61
+
+[I18N-0037]
+JA: 東京第2データセンター ノードJP-37 稼働率=99.98% 応答=19ms
+KO: 서울 리전 캐시 클러스터 KR-37 복제 지연=18ms 상태=정상
+DE: Werk-Sensor TURBINE_37 Betriebszustand=Stabil Druck=247bar
+ES: Lote bancario BCN-37 liquidación verificada importe=157.50EUR
+RU: Узел кластера MSK-37 статус=НОРМА загрузка=0.62
+
+[I18N-0038]
+JA: 東京第3データセンター ノードJP-38 稼働率=99.98% 応答=20ms
+KO: 서울 리전 캐시 클러스터 KR-38 복제 지연=19ms 상태=정상
+DE: Werk-Sensor TURBINE_38 Betriebszustand=Stabil Druck=248bar
+ES: Lote bancario BCN-38 liquidación verificada importe=158.50EUR
+RU: Узел кластера MSK-38 статус=НОРМА загрузка=0.63
+
+[I18N-0039]
+JA: 東京第4データセンター ノードJP-39 稼働率=99.98% 応答=21ms
+KO: 서울 리전 캐시 클러스터 KR-39 복제 지연=20ms 상태=정상
+DE: Werk-Sensor TURBINE_39 Betriebszustand=Stabil Druck=249bar
+ES: Lote bancario BCN-39 liquidación verificada importe=159.50EUR
+RU: Узел кластера MSK-39 статус=НОРМА загрузка=0.64
+
+[I18N-0040]
+JA: 東京第1データセンター ノードJP-40 稼働率=99.98% 応答=22ms
+KO: 서울 리전 캐시 클러스터 KR-40 복제 지연=21ms 상태=정상
+DE: Werk-Sensor TURBINE_40 Betriebszustand=Stabil Druck=210bar
+ES: Lote bancario BCN-40 liquidación verificada importe=160.50EUR
+RU: Узел кластера MSK-40 статус=НОРМА загрузка=0.65
+
+[I18N-0041]
+JA: 東京第2データセンター ノードJP-41 稼働率=99.98% 応答=23ms
+KO: 서울 리전 캐시 클러스터 KR-41 복제 지연=22ms 상태=정상
+DE: Werk-Sensor TURBINE_41 Betriebszustand=Stabil Druck=211bar
+ES: Lote bancario BCN-41 liquidación verificada importe=161.50EUR
+RU: Узел кластера MSK-41 статус=НОРМА загрузка=0.66
+
+[I18N-0042]
+JA: 東京第3データセンター ノードJP-42 稼働率=99.98% 応答=24ms
+KO: 서울 리전 캐시 클러스터 KR-42 복제 지연=23ms 상태=정상
+DE: Werk-Sensor TURBINE_42 Betriebszustand=Stabil Druck=212bar
+ES: Lote bancario BCN-42 liquidación verificada importe=162.50EUR
+RU: Узел кластера MSK-42 статус=НОРМА загрузка=0.67
+
+[I18N-0043]
+JA: 東京第4データセンター ノードJP-43 稼働率=99.98% 応答=25ms
+KO: 서울 리전 캐시 클러스터 KR-43 복제 지연=24ms 상태=정상
+DE: Werk-Sensor TURBINE_43 Betriebszustand=Stabil Druck=213bar
+ES: Lote bancario BCN-43 liquidación verificada importe=163.50EUR
+RU: Узел кластера MSK-43 статус=НОРМА загрузка=0.68
+
+[I18N-0044]
+JA: 東京第1データセンター ノードJP-44 稼働率=99.98% 応答=26ms
+KO: 서울 리전 캐시 클러스터 KR-44 복제 지연=25ms 상태=정상
+DE: Werk-Sensor TURBINE_44 Betriebszustand=Stabil Druck=214bar
+ES: Lote bancario BCN-44 liquidación verificada importe=164.50EUR
+RU: Узел кластера MSK-44 статус=НОРМА загрузка=0.69
+
+[I18N-0045]
+JA: 東京第2データセンター ノードJP-45 稼働率=99.98% 応答=27ms
+KO: 서울 리전 캐시 클러스터 KR-45 복제 지연=11ms 상태=정상
+DE: Werk-Sensor TURBINE_45 Betriebszustand=Stabil Druck=215bar
+ES: Lote bancario BCN-45 liquidación verificada importe=165.50EUR
+RU: Узел кластера MSK-45 статус=НОРМА загрузка=0.70
+
+[I18N-0046]
+JA: 東京第3データセンター ノードJP-46 稼働率=99.98% 応答=28ms
+KO: 서울 리전 캐시 클러스터 KR-46 복제 지연=12ms 상태=정상
+DE: Werk-Sensor TURBINE_46 Betriebszustand=Stabil Druck=216bar
+ES: Lote bancario BCN-46 liquidación verificada importe=166.50EUR
+RU: Узел кластера MSK-46 статус=НОРМА загрузка=0.71
+
+[I18N-0047]
+JA: 東京第4データセンター ノードJP-47 稼働率=99.98% 応答=29ms
+KO: 서울 리전 캐시 클러스터 KR-47 복제 지연=13ms 상태=정상
+DE: Werk-Sensor TURBINE_47 Betriebszustand=Stabil Druck=217bar
+ES: Lote bancario BCN-47 liquidación verificada importe=167.50EUR
+RU: Узел кластера MSK-47 статус=НОРМА загрузка=0.72
+
+[I18N-0048]
+JA: 東京第1データセンター ノードJP-48 稼働率=99.98% 応答=18ms
+KO: 서울 리전 캐시 클러스터 KR-48 복제 지연=14ms 상태=정상
+DE: Werk-Sensor TURBINE_48 Betriebszustand=Stabil Druck=218bar
+ES: Lote bancario BCN-48 liquidación verificada importe=168.50EUR
+RU: Узел кластера MSK-48 статус=НОРМА загрузка=0.73
+
+[I18N-0049]
+JA: 東京第2データセンター ノードJP-49 稼働率=99.98% 応答=19ms
+KO: 서울 리전 캐시 클러스터 KR-49 복제 지연=15ms 상태=정상
+DE: Werk-Sensor TURBINE_49 Betriebszustand=Stabil Druck=219bar
+ES: Lote bancario BCN-49 liquidación verificada importe=169.50EUR
+RU: Узел кластера MSK-49 статус=НОРМА загрузка=0.74
+
+[I18N-0050]
+JA: 東京第3データセンター ノードJP-50 稼働率=99.98% 応答=20ms
+KO: 서울 리전 캐시 클러스터 KR-50 복제 지연=16ms 상태=정상
+DE: Werk-Sensor TURBINE_50 Betriebszustand=Stabil Druck=220bar
+ES: Lote bancario BCN-50 liquidación verificada importe=170.50EUR
+RU: Узел кластера MSK-50 статус=НОРМА загрузка=0.25
+
+[I18N-0051]
+JA: 東京第4データセンター ノードJP-51 稼働率=99.98% 応答=21ms
+KO: 서울 리전 캐시 클러스터 KR-51 복제 지연=17ms 상태=정상
+DE: Werk-Sensor TURBINE_51 Betriebszustand=Stabil Druck=221bar
+ES: Lote bancario BCN-51 liquidación verificada importe=171.50EUR
+RU: Узел кластера MSK-51 статус=НОРМА загрузка=0.26
+
+[I18N-0052]
+JA: 東京第1データセンター ノードJP-52 稼働率=99.98% 応答=22ms
+KO: 서울 리전 캐시 클러스터 KR-52 복제 지연=18ms 상태=정상
+DE: Werk-Sensor TURBINE_52 Betriebszustand=Stabil Druck=222bar
+ES: Lote bancario BCN-52 liquidación verificada importe=172.50EUR
+RU: Узел кластера MSK-52 статус=НОРМА загрузка=0.27
+
+[I18N-0053]
+JA: 東京第2データセンター ノードJP-53 稼働率=99.98% 応答=23ms
+KO: 서울 리전 캐시 클러스터 KR-53 복제 지연=19ms 상태=정상
+DE: Werk-Sensor TURBINE_53 Betriebszustand=Stabil Druck=223bar
+ES: Lote bancario BCN-53 liquidación verificada importe=173.50EUR
+RU: Узел кластера MSK-53 статус=НОРМА загрузка=0.28
+
+[I18N-0054]
+JA: 東京第3データセンター ノードJP-54 稼働率=99.98% 応答=24ms
+KO: 서울 리전 캐시 클러스터 KR-54 복제 지연=20ms 상태=정상
+DE: Werk-Sensor TURBINE_54 Betriebszustand=Stabil Druck=224bar
+ES: Lote bancario BCN-54 liquidación verificada importe=174.50EUR
+RU: Узел кластера MSK-54 статус=НОРМА загрузка=0.29
+
+[I18N-0055]
+JA: 東京第4データセンター ノードJP-55 稼働率=99.98% 応答=25ms
+KO: 서울 리전 캐시 클러스터 KR-55 복제 지연=21ms 상태=정상
+DE: Werk-Sensor TURBINE_55 Betriebszustand=Stabil Druck=225bar
+ES: Lote bancario BCN-55 liquidación verificada importe=175.50EUR
+RU: Узел кластера MSK-55 статус=НОРМА загрузка=0.30
+
+[I18N-0056]
+JA: 東京第1データセンター ノードJP-56 稼働率=99.98% 応答=26ms
+KO: 서울 리전 캐시 클러스터 KR-56 복제 지연=22ms 상태=정상
+DE: Werk-Sensor TURBINE_56 Betriebszustand=Stabil Druck=226bar
+ES: Lote bancario BCN-56 liquidación verificada importe=176.50EUR
+RU: Узел кластера MSK-56 статус=НОРМА загрузка=0.31
+
+[I18N-0057]
+JA: 東京第2データセンター ノードJP-57 稼働率=99.98% 応答=27ms
+KO: 서울 리전 캐시 클러스터 KR-57 복제 지연=23ms 상태=정상
+DE: Werk-Sensor TURBINE_57 Betriebszustand=Stabil Druck=227bar
+ES: Lote bancario BCN-57 liquidación verificada importe=177.50EUR
+RU: Узел кластера MSK-57 статус=НОРМА загрузка=0.32
+
+[I18N-0058]
+JA: 東京第3データセンター ノードJP-58 稼働率=99.98% 応答=28ms
+KO: 서울 리전 캐시 클러스터 KR-58 복제 지연=24ms 상태=정상
+DE: Werk-Sensor TURBINE_58 Betriebszustand=Stabil Druck=228bar
+ES: Lote bancario BCN-58 liquidación verificada importe=178.50EUR
+RU: Узел кластера MSK-58 статус=НОРМА загрузка=0.33
+
+[I18N-0059]
+JA: 東京第4データセンター ノードJP-59 稼働率=99.98% 応答=29ms
+KO: 서울 리전 캐시 클러스터 KR-59 복제 지연=25ms 상태=정상
+DE: Werk-Sensor TURBINE_59 Betriebszustand=Stabil Druck=229bar
+ES: Lote bancario BCN-59 liquidación verificada importe=179.50EUR
+RU: Узел кластера MSK-59 статус=НОРМА загрузка=0.34
+
+[I18N-0060]
+JA: 東京第1データセンター ノードJP-60 稼働率=99.98% 応答=18ms
+KO: 서울 리전 캐시 클러스터 KR-60 복제 지연=11ms 상태=정상
+DE: Werk-Sensor TURBINE_60 Betriebszustand=Stabil Druck=230bar
+ES: Lote bancario BCN-60 liquidación verificada importe=180.50EUR
+RU: Узел кластера MSK-60 статус=НОРМА загрузка=0.35
+
+[I18N-0061]
+JA: 東京第2データセンター ノードJP-61 稼働率=99.98% 応答=19ms
+KO: 서울 리전 캐시 클러스터 KR-61 복제 지연=12ms 상태=정상
+DE: Werk-Sensor TURBINE_61 Betriebszustand=Stabil Druck=231bar
+ES: Lote bancario BCN-61 liquidación verificada importe=181.50EUR
+RU: Узел кластера MSK-61 статус=НОРМА загрузка=0.36
+
+[I18N-0062]
+JA: 東京第3データセンター ノードJP-62 稼働率=99.98% 応答=20ms
+KO: 서울 리전 캐시 클러스터 KR-62 복제 지연=13ms 상태=정상
+DE: Werk-Sensor TURBINE_62 Betriebszustand=Stabil Druck=232bar
+ES: Lote bancario BCN-62 liquidación verificada importe=182.50EUR
+RU: Узел кластера MSK-62 статус=НОРМА загрузка=0.37
+
+[I18N-0063]
+JA: 東京第4データセンター ノードJP-63 稼働率=99.98% 応答=21ms
+KO: 서울 리전 캐시 클러스터 KR-63 복제 지연=14ms 상태=정상
+DE: Werk-Sensor TURBINE_63 Betriebszustand=Stabil Druck=233bar
+ES: Lote bancario BCN-63 liquidación verificada importe=183.50EUR
+RU: Узел кластера MSK-63 статус=НОРМА загрузка=0.38
+
+[I18N-0064]
+JA: 東京第1データセンター ノードJP-64 稼働率=99.98% 応答=22ms
+KO: 서울 리전 캐시 클러스터 KR-64 복제 지연=15ms 상태=정상
+DE: Werk-Sensor TURBINE_64 Betriebszustand=Stabil Druck=234bar
+ES: Lote bancario BCN-64 liquidación verificada importe=184.50EUR
+RU: Узел кластера MSK-64 статус=НОРМА загрузка=0.39
+
+[I18N-0065]
+JA: 東京第2データセンター ノードJP-65 稼働率=99.98% 応答=23ms
+KO: 서울 리전 캐시 클러스터 KR-65 복제 지연=16ms 상태=정상
+DE: Werk-Sensor TURBINE_65 Betriebszustand=Stabil Druck=235bar
+ES: Lote bancario BCN-65 liquidación verificada importe=185.50EUR
+RU: Узел кластера MSK-65 статус=НОРМА загрузка=0.40
+
+[I18N-0066]
+JA: 東京第3データセンター ノードJP-66 稼働率=99.98% 応答=24ms
+KO: 서울 리전 캐시 클러스터 KR-66 복제 지연=17ms 상태=정상
+DE: Werk-Sensor TURBINE_66 Betriebszustand=Stabil Druck=236bar
+ES: Lote bancario BCN-66 liquidación verificada importe=186.50EUR
+RU: Узел кластера MSK-66 статус=НОРМА загрузка=0.41
+
+[I18N-0067]
+JA: 東京第4データセンター ノードJP-67 稼働率=99.98% 応答=25ms
+KO: 서울 리전 캐시 클러스터 KR-67 복제 지연=18ms 상태=정상
+DE: Werk-Sensor TURBINE_67 Betriebszustand=Stabil Druck=237bar
+ES: Lote bancario BCN-67 liquidación verificada importe=187.50EUR
+RU: Узел кластера MSK-67 статус=НОРМА загрузка=0.42
+
+[I18N-0068]
+JA: 東京第1データセンター ノードJP-68 稼働率=99.98% 応答=26ms
+KO: 서울 리전 캐시 클러스터 KR-68 복제 지연=19ms 상태=정상
+DE: Werk-Sensor TURBINE_68 Betriebszustand=Stabil Druck=238bar
+ES: Lote bancario BCN-68 liquidación verificada importe=188.50EUR
+RU: Узел кластера MSK-68 статус=НОРМА загрузка=0.43
+
+[I18N-0069]
+JA: 東京第2データセンター ノードJP-69 稼働率=99.98% 応答=27ms
+KO: 서울 리전 캐시 클러스터 KR-69 복제 지연=20ms 상태=정상
+DE: Werk-Sensor TURBINE_69 Betriebszustand=Stabil Druck=239bar
+ES: Lote bancario BCN-69 liquidación verificada importe=189.50EUR
+RU: Узел кластера MSK-69 статус=НОРМА загрузка=0.44
+
+[I18N-0070]
+JA: 東京第3データセンター ノードJP-70 稼働率=99.98% 応答=28ms
+KO: 서울 리전 캐시 클러스터 KR-70 복제 지연=21ms 상태=정상
+DE: Werk-Sensor TURBINE_70 Betriebszustand=Stabil Druck=240bar
+ES: Lote bancario BCN-70 liquidación verificada importe=190.50EUR
+RU: Узел кластера MSK-70 статус=НОРМА загрузка=0.45
+
+[I18N-0071]
+JA: 東京第4データセンター ノードJP-71 稼働率=99.98% 応答=29ms
+KO: 서울 리전 캐시 클러스터 KR-71 복제 지연=22ms 상태=정상
+DE: Werk-Sensor TURBINE_71 Betriebszustand=Stabil Druck=241bar
+ES: Lote bancario BCN-71 liquidación verificada importe=191.50EUR
+RU: Узел кластера MSK-71 статус=НОРМА загрузка=0.46
+
+[I18N-0072]
+JA: 東京第1データセンター ノードJP-72 稼働率=99.98% 応答=18ms
+KO: 서울 리전 캐시 클러스터 KR-72 복제 지연=23ms 상태=정상
+DE: Werk-Sensor TURBINE_72 Betriebszustand=Stabil Druck=242bar
+ES: Lote bancario BCN-72 liquidación verificada importe=192.50EUR
+RU: Узел кластера MSK-72 статус=НОРМА загрузка=0.47
+
+[I18N-0073]
+JA: 東京第2データセンター ノードJP-73 稼働率=99.98% 応答=19ms
+KO: 서울 리전 캐시 클러스터 KR-73 복제 지연=24ms 상태=정상
+DE: Werk-Sensor TURBINE_73 Betriebszustand=Stabil Druck=243bar
+ES: Lote bancario BCN-73 liquidación verificada importe=193.50EUR
+RU: Узел кластера MSK-73 статус=НОРМА загрузка=0.48
+
+[I18N-0074]
+JA: 東京第3データセンター ノードJP-74 稼働率=99.98% 応答=20ms
+KO: 서울 리전 캐시 클러스터 KR-74 복제 지연=25ms 상태=정상
+DE: Werk-Sensor TURBINE_74 Betriebszustand=Stabil Druck=244bar
+ES: Lote bancario BCN-74 liquidación verificada importe=194.50EUR
+RU: Узел кластера MSK-74 статус=НОРМА загрузка=0.49
+
+[I18N-0075]
+JA: 東京第4データセンター ノードJP-75 稼働率=99.98% 応答=21ms
+KO: 서울 리전 캐시 클러스터 KR-75 복제 지연=11ms 상태=정상
+DE: Werk-Sensor TURBINE_75 Betriebszustand=Stabil Druck=245bar
+ES: Lote bancario BCN-75 liquidación verificada importe=195.50EUR
+RU: Узел кластера MSK-75 статус=НОРМА загрузка=0.50
+
+[I18N-0076]
+JA: 東京第1データセンター ノードJP-76 稼働率=99.98% 応答=22ms
+KO: 서울 리전 캐시 클러스터 KR-76 복제 지연=12ms 상태=정상
+DE: Werk-Sensor TURBINE_76 Betriebszustand=Stabil Druck=246bar
+ES: Lote bancario BCN-76 liquidación verificada importe=196.50EUR
+RU: Узел кластера MSK-76 статус=НОРМА загрузка=0.51
+
+[I18N-0077]
+JA: 東京第2データセンター ノードJP-77 稼働率=99.98% 応答=23ms
+KO: 서울 리전 캐시 클러스터 KR-77 복제 지연=13ms 상태=정상
+DE: Werk-Sensor TURBINE_77 Betriebszustand=Stabil Druck=247bar
+ES: Lote bancario BCN-77 liquidación verificada importe=197.50EUR
+RU: Узел кластера MSK-77 статус=НОРМА загрузка=0.52
+
+[I18N-0078]
+JA: 東京第3データセンター ノードJP-78 稼働率=99.98% 応答=24ms
+KO: 서울 리전 캐시 클러스터 KR-78 복제 지연=14ms 상태=정상
+DE: Werk-Sensor TURBINE_78 Betriebszustand=Stabil Druck=248bar
+ES: Lote bancario BCN-78 liquidación verificada importe=198.50EUR
+RU: Узел кластера MSK-78 статус=НОРМА загрузка=0.53
+
+[I18N-0079]
+JA: 東京第4データセンター ノードJP-79 稼働率=99.98% 応答=25ms
+KO: 서울 리전 캐시 클러스터 KR-79 복제 지연=15ms 상태=정상
+DE: Werk-Sensor TURBINE_79 Betriebszustand=Stabil Druck=249bar
+ES: Lote bancario BCN-79 liquidación verificada importe=199.50EUR
+RU: Узел кластера MSK-79 статус=НОРМА загрузка=0.54
+
+[I18N-0080]
+JA: 東京第1データセンター ノードJP-80 稼働率=99.98% 応答=26ms
+KO: 서울 리전 캐시 클러스터 KR-80 복제 지연=16ms 상태=정상
+DE: Werk-Sensor TURBINE_80 Betriebszustand=Stabil Druck=210bar
+ES: Lote bancario BCN-80 liquidación verificada importe=200.50EUR
+RU: Узел кластера MSK-80 статус=НОРМА загрузка=0.55
+
+[I18N-0081]
+JA: 東京第2データセンター ノードJP-81 稼働率=99.98% 応答=27ms
+KO: 서울 리전 캐시 클러스터 KR-81 복제 지연=17ms 상태=정상
+DE: Werk-Sensor TURBINE_81 Betriebszustand=Stabil Druck=211bar
+ES: Lote bancario BCN-81 liquidación verificada importe=201.50EUR
+RU: Узел кластера MSK-81 статус=НОРМА загрузка=0.56
+
+[I18N-0082]
+JA: 東京第3データセンター ノードJP-82 稼働率=99.98% 応答=28ms
+KO: 서울 리전 캐시 클러스터 KR-82 복제 지연=18ms 상태=정상
+DE: Werk-Sensor TURBINE_82 Betriebszustand=Stabil Druck=212bar
+ES: Lote bancario BCN-82 liquidación verificada importe=202.50EUR
+RU: Узел кластера MSK-82 статус=НОРМА загрузка=0.57
+
+[I18N-0083]
+JA: 東京第4データセンター ノードJP-83 稼働率=99.98% 応答=29ms
+KO: 서울 리전 캐시 클러스터 KR-83 복제 지연=19ms 상태=정상
+DE: Werk-Sensor TURBINE_83 Betriebszustand=Stabil Druck=213bar
+ES: Lote bancario BCN-83 liquidación verificada importe=203.50EUR
+RU: Узел кластера MSK-83 статус=НОРМА загрузка=0.58
+
+[I18N-0084]
+JA: 東京第1データセンター ノードJP-84 稼働率=99.98% 応答=18ms
+KO: 서울 리전 캐시 클러스터 KR-84 복제 지연=20ms 상태=정상
+DE: Werk-Sensor TURBINE_84 Betriebszustand=Stabil Druck=214bar
+ES: Lote bancario BCN-84 liquidación verificada importe=204.50EUR
+RU: Узел кластера MSK-84 статус=НОРМА загрузка=0.59
+
+[I18N-0085]
+JA: 東京第2データセンター ノードJP-85 稼働率=99.98% 応答=19ms
+KO: 서울 리전 캐시 클러스터 KR-85 복제 지연=21ms 상태=정상
+DE: Werk-Sensor TURBINE_85 Betriebszustand=Stabil Druck=215bar
+ES: Lote bancario BCN-85 liquidación verificada importe=205.50EUR
+RU: Узел кластера MSK-85 статус=НОРМА загрузка=0.60
+
+[I18N-0086]
+JA: 東京第3データセンター ノードJP-86 稼働率=99.98% 応答=20ms
+KO: 서울 리전 캐시 클러스터 KR-86 복제 지연=22ms 상태=정상
+DE: Werk-Sensor TURBINE_86 Betriebszustand=Stabil Druck=216bar
+ES: Lote bancario BCN-86 liquidación verificada importe=206.50EUR
+RU: Узел кластера MSK-86 статус=НОРМА загрузка=0.61
+
+[I18N-0087]
+JA: 東京第4データセンター ノードJP-87 稼働率=99.98% 応答=21ms
+KO: 서울 리전 캐시 클러스터 KR-87 복제 지연=23ms 상태=정상
+DE: Werk-Sensor TURBINE_87 Betriebszustand=Stabil Druck=217bar
+ES: Lote bancario BCN-87 liquidación verificada importe=207.50EUR
+RU: Узел кластера MSK-87 статус=НОРМА загрузка=0.62
+
+[I18N-0088]
+JA: 東京第1データセンター ノードJP-88 稼働率=99.98% 応答=22ms
+KO: 서울 리전 캐시 클러스터 KR-88 복제 지연=24ms 상태=정상
+DE: Werk-Sensor TURBINE_88 Betriebszustand=Stabil Druck=218bar
+ES: Lote bancario BCN-88 liquidación verificada importe=208.50EUR
+RU: Узел кластера MSK-88 статус=НОРМА загрузка=0.63
+
+[I18N-0089]
+JA: 東京第2データセンター ノードJP-89 稼働率=99.98% 応答=23ms
+KO: 서울 리전 캐시 클러스터 KR-89 복제 지연=25ms 상태=정상
+DE: Werk-Sensor TURBINE_89 Betriebszustand=Stabil Druck=219bar
+ES: Lote bancario BCN-89 liquidación verificada importe=209.50EUR
+RU: Узел кластера MSK-89 статус=НОРМА загрузка=0.64
+
+[I18N-0090]
+JA: 東京第3データセンター ノードJP-90 稼働率=99.98% 応答=24ms
+KO: 서울 리전 캐시 클러스터 KR-90 복제 지연=11ms 상태=정상
+DE: Werk-Sensor TURBINE_90 Betriebszustand=Stabil Druck=220bar
+ES: Lote bancario BCN-90 liquidación verificada importe=120.50EUR
+RU: Узел кластера MSK-90 статус=НОРМА загрузка=0.65
+
+[I18N-0091]
+JA: 東京第4データセンター ノードJP-91 稼働率=99.98% 応答=25ms
+KO: 서울 리전 캐시 클러스터 KR-91 복제 지연=12ms 상태=정상
+DE: Werk-Sensor TURBINE_91 Betriebszustand=Stabil Druck=221bar
+ES: Lote bancario BCN-91 liquidación verificada importe=121.50EUR
+RU: Узел кластера MSK-91 статус=НОРМА загрузка=0.66
+
+[I18N-0092]
+JA: 東京第1データセンター ノードJP-92 稼働率=99.98% 応答=26ms
+KO: 서울 리전 캐시 클러스터 KR-92 복제 지연=13ms 상태=정상
+DE: Werk-Sensor TURBINE_92 Betriebszustand=Stabil Druck=222bar
+ES: Lote bancario BCN-92 liquidación verificada importe=122.50EUR
+RU: Узел кластера MSK-92 статус=НОРМА загрузка=0.67
+
+[I18N-0093]
+JA: 東京第2データセンター ノードJP-93 稼働率=99.98% 応答=27ms
+KO: 서울 리전 캐시 클러스터 KR-93 복제 지연=14ms 상태=정상
+DE: Werk-Sensor TURBINE_93 Betriebszustand=Stabil Druck=223bar
+ES: Lote bancario BCN-93 liquidación verificada importe=123.50EUR
+RU: Узел кластера MSK-93 статус=НОРМА загрузка=0.68
+
+[I18N-0094]
+JA: 東京第3データセンター ノードJP-94 稼働率=99.98% 応答=28ms
+KO: 서울 리전 캐시 클러스터 KR-94 복제 지연=15ms 상태=정상
+DE: Werk-Sensor TURBINE_94 Betriebszustand=Stabil Druck=224bar
+ES: Lote bancario BCN-94 liquidación verificada importe=124.50EUR
+RU: Узел кластера MSK-94 статус=НОРМА загрузка=0.69
+
+[I18N-0095]
+JA: 東京第4データセンター ノードJP-95 稼働率=99.98% 応答=29ms
+KO: 서울 리전 캐시 클러스터 KR-95 복제 지연=16ms 상태=정상
+DE: Werk-Sensor TURBINE_95 Betriebszustand=Stabil Druck=225bar
+ES: Lote bancario BCN-95 liquidación verificada importe=125.50EUR
+RU: Узел кластера MSK-95 статус=НОРМА загрузка=0.70
+
+[I18N-0096]
+JA: 東京第1データセンター ノードJP-96 稼働率=99.98% 応答=18ms
+KO: 서울 리전 캐시 클러스터 KR-96 복제 지연=17ms 상태=정상
+DE: Werk-Sensor TURBINE_96 Betriebszustand=Stabil Druck=226bar
+ES: Lote bancario BCN-96 liquidación verificada importe=126.50EUR
+RU: Узел кластера MSK-96 статус=НОРМА загрузка=0.71
+
+[I18N-0097]
+JA: 東京第2データセンター ノードJP-97 稼働率=99.98% 応答=19ms
+KO: 서울 리전 캐시 클러스터 KR-97 복제 지연=18ms 상태=정상
+DE: Werk-Sensor TURBINE_97 Betriebszustand=Stabil Druck=227bar
+ES: Lote bancario BCN-97 liquidación verificada importe=127.50EUR
+RU: Узел кластера MSK-97 статус=НОРМА загрузка=0.72
+
+[I18N-0098]
+JA: 東京第3データセンター ノードJP-98 稼働率=99.98% 応答=20ms
+KO: 서울 리전 캐시 클러스터 KR-98 복제 지연=19ms 상태=정상
+DE: Werk-Sensor TURBINE_98 Betriebszustand=Stabil Druck=228bar
+ES: Lote bancario BCN-98 liquidación verificada importe=128.50EUR
+RU: Узел кластера MSK-98 статус=НОРМА загрузка=0.73
+
+[I18N-0099]
+JA: 東京第4データセンター ノードJP-99 稼働率=99.98% 応答=21ms
+KO: 서울 리전 캐시 클러스터 KR-99 복제 지연=20ms 상태=정상
+DE: Werk-Sensor TURBINE_99 Betriebszustand=Stabil Druck=229bar
+ES: Lote bancario BCN-99 liquidación verificada importe=129.50EUR
+RU: Узел кластера MSK-99 статус=НОРМА загрузка=0.74
+
+[I18N-0100]
+JA: 東京第1データセンター ノードJP-100 稼働率=99.98% 応答=22ms
+KO: 서울 리전 캐시 클러스터 KR-100 복제 지연=21ms 상태=정상
+DE: Werk-Sensor TURBINE_100 Betriebszustand=Stabil Druck=230bar
+ES: Lote bancario BCN-100 liquidación verificada importe=130.50EUR
+RU: Узел кластера MSK-100 статус=НОРМА загрузка=0.25
+
+[I18N-0101]
+JA: 東京第2データセンター ノードJP-101 稼働率=99.98% 応答=23ms
+KO: 서울 리전 캐시 클러스터 KR-101 복제 지연=22ms 상태=정상
+DE: Werk-Sensor TURBINE_101 Betriebszusta

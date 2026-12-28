@@ -1,0 +1,17 @@
+{
+  "tag": "glimmer_meta_q4k",
+  "shard": "stem_only",
+  "model": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+  "stem_phd_80": {
+    "suite": "MMLU-Pro-STEM-10Choice-80",
+    "passed": 72,
+    "total": 80,
+    "truncated": 1,
+    "accuracy_pct": 90.0,
+    "by_category_pct": {
+      "chemistry": 85.4,
+      "math": 96.9
+    }
+  },
+  "elapsed_s": 602.3
+}

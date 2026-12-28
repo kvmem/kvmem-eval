@@ -1,0 +1,1279 @@
+# === kvmem_eval/client.py ===
+"""Unified OpenAI-compatible + KVMem llama.cpp / NInfer / vLLM / TabbyAPI HTTP client.
+
+Normalizes cache-hit telemetry across engines:
+- llama-kvmem-server: usage.prompt_cache_hit_tokens
+- NInfer / PolyStrata / OpenAI / vLLM: usage.prompt_tokens_details.cached_tokens
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+
+@dataclass
+class ChatResult:
+    content: str
+    reasoning_content: str = ""
+    tool_calls: List[Dict[str, Any]] = field(default_factory=list)
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    cache_hit_tokens: int = 0
+    wall_ms: float = 0.0
+    timings: Dict[str, Any] = field(default_factory=dict)
+    raw: Dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def cache_hit_rate(self) -> float:
+        return (self.cache_hit_tokens / self.prompt_tokens) if self.prompt_tokens > 0 else 0.0
+
+
+def extract_cache_hit_tokens(usage: Dict[str, Any]) -> int:
+    if not isinstance(usage, dict):
+        return 0
+    if "prompt_cache_hit_tokens" in usage and usage["prompt_cache_hit_tokens"] is not None:
+        return int(usage["prompt_cache_hit_tokens"])
+    details = usage.get("prompt_tokens_details") or usage.get("input_tokens_details") or {}
+    if isinstance(details, dict) and details.get("cached_tokens") is not None:
+        return int(details["cached_tokens"])
+    return 0
+
+
+class KVMemEvalClient:
+    """Thin, deterministic HTTP client with retry & cross-engine telemetry normalization."""
+
+    def __init__(
+        self,
+        base_url: str,
+        model: str = "default",
+        api_key: str = "sk-local",
+        timeout_sec: float = 300.0,
+        max_retries: int = 2,
+        reasoning_effort: Optional[str] = None,
+    ) -> None:
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+        self.api_key = api_key
+        self.timeout_sec = timeout_sec
+        self.max_retries = max_retries
+        self.reasoning_effort = reasoning_effort
+        self._headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+        }
+
+    def _http_json(
+        self,
+        method: str,
+        path: str,
+        payload: Optional[Dict[str, Any]] = None,
+        extra_headers: Optional[Dict[str, str]] = None,
+        timeout: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        hdrs = dict(self._headers)
+        if extra_headers:
+            hdrs.update(extra_headers)
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        req = urllib.request.Request(f"{self.base_url}{path}", data=data, headers=hdrs, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout or self.timeout_sec) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", errors="replace")[:400]
+            raise RuntimeError(f"HTTP {e.code}: {body}") from e
+
+    def health(self) -> bool:
+        for ep in ("/health", "/v1/models"):
+            try:
+                req = urllib.request.Request(f"{self.base_url}{ep}", headers=self._headers, method="GET")
+                with urllib.request.urlopen(req, timeout=5) as resp:
+                    if resp.status == 200:
+                        return True
+            except Exception:
+                continue
+        return False
+
+    def props(self) -> Dict[str, Any]:
+        """Query llama.cpp /props if available (template caps, n_ctx, model path)."""
+        try:
+            return self._http_json("GET", "/props", timeout=10)
+        except Exception:
+            return {}
+
+    def chat(
+        self,
+        messages: List[Dict[str, Any]],
+        max_tokens: int = 2048,
+        temperature: float = 0.0,
+        tools: Optional[List[Dict[str, Any]]] = None,
+        session_id: Optional[str] = None,
+        extra_body: Optional[Dict[str, Any]] = None,
+    ) -> ChatResult:
+        payload: Dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+        }
+        if tools:
+            payload["tools"] = tools
+        if self.reasoning_effort is not None:
+            payload["reasoning_effort"] = self.reasoning_effort
+        if extra_body:
+            payload.update(extra_body)
+
+        headers = {}
+        if session_id:
+            headers["X-Session-Id"] = session_id
+
+        last_err: Optional[Exception] = None
+        for attempt in range(self.max_retries + 1):
+            t0 = time.perf_counter()
+            try:
+                data = self._http_json("POST", "/v1/chat/completions", payload=payload, extra_headers=headers)
+                wall_ms = (time.perf_counter() - t0) * 1000.0
+                choice = (data.get("choices") or [{}])[0]
+                msg = choice.get("message") or {}
+                usage = data.get("usage") or {}
+                return ChatResult(
+                    content=str(msg.get("content") or ""),
+                    reasoning_content=str(msg.get("reasoning_content") or ""),
+                    tool_calls=list(msg.get("tool_calls") or []),
+                    prompt_tokens=int(usage.get("prompt_tokens") or 0),
+                    completion_tokens=int(usage.get("completion_tokens") or 0),
+                    cache_hit_tokens=extract_cache_hit_tokens(usage),
+                    wall_ms=round(wall_ms, 1),
+                    timings=dict(data.get("timings") or {}),
+                    raw=data,
+                )
+            except Exception as exc:
+                last_err = exc
+                if attempt < self.max_retries:
+                    time.sleep(1.5 * (attempt + 1))
+        raise RuntimeError(f"Chat request failed after {self.max_retries + 1} attempts: {last_err}")
+
+    def completions_e
+
+# === kvmem_eval/layer1_fidelity/corpus_builder.py ===
+"""Builds and SHA-256 locks the 8-Domain Stratified Evaluation Corpus for Layer 1 KLD/Top-1 profiling.
+
+Why 8 domains instead of WikiText-2 alone?
+Modern quantization algorithms (IMatrix, AWQ, EXL3-SC, GSQ-RCO) can overfit English prose
+(WikiText-2) while silently degrading Chinese tokens, strict code syntax, competition math
+digits, JSON tool-call schemas, long-context RoPE spans, or non-English tail vocabularies.
+Evaluating KLD & Top-1 Agreement across 8 fixed, version-locked domains directly exposes
+every quantizer's Domain Quantization Bias Profile.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import yaml
+
+
+def _sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _try_load_hf_text(hf_dataset: str, hf_config: Optional[str], split: str, max_chars: int) -> Optional[str]:
+    """Attempt to fetch authoritative HuggingFace text slice if `datasets` is installed and online."""
+    try:
+        from datasets import load_dataset  # type: ignore
+    except Exception:
+        return None
+    try:
+        ds = load_dataset(hf_dataset, hf_config, split=split, streaming=True)
+        chunks: List[str] = []
+        total = 0
+        for row in ds:
+            text = ""
+            if isinstance(row, dict):
+                for key in ("text", "context", "problem", "prompt", "question", "solution", "canonical_solution"):
+                    if key in row and row[key]:
+                        text += str(row[key]).strip() + "\n"
+                if not text:
+                    text = json.dumps(row, ensure_ascii=False)
+            else:
+                text = str(row)
+            text = text.strip()
+            if len(text) < 40:
+                continue
+            chunks.append(text)
+            total += len(text) + 2
+            if total >= max_chars:
+                break
+        joined = "\n\n".join(chunks)[:max_chars]
+        return joined if len(joined) >= max(2000, max_chars // 4) else None
+    except Exception:
+        return None
+
+
+def _builtin_domain_text(domain_id: str, target_chars: int, seed: int) -> str:
+    """Deterministic, linguistically rich fallback corpus for offline/air-gapped reproducibility."""
+    rng = random.Random(seed ^ int(hashlib.md5(domain_id.encode()).hexdigest()[:8], 16))
+    parts: List[str] = []
+    idx = 0
+
+    while sum(len(p) for p in parts) < target_chars:
+        idx += 1
+        if domain_id == "en_wiki":
+            topic = rng.choice(
+                [
+                    "Relativistic astrophysics",
+                    "Distributed consensus protocols",
+                    "Quantum error correction",
+                    "Compiler register allocation",
+                    "Non-equilibrium statistical mechanics",
+                    "Submarine fiber-optic cable engineering",
+                ]
+            )
+            parts.append(
+                f"== {topic} (Section {idx}) ==\n"
+                f"In modern studies of {topic.lower()}, researchers analyze how finite-precision approximations "
+                f"propagate across hierarchical state spaces. Empirical observations recorded between {1985 + (idx % 38)} "
+                f"and {2020 + (idx % 6)} demonstrate that structural invariants preserve fidelity even when local "
+                f"bandwidth is constrained to {16 + (idx % 48)} channels, whereas abrupt boundary transitions amplify "
+                f"tail variance by a factor of {1.15 + (idx % 9) * 0.12:.2f}. Consequently, standard validation suites "
+                f"pair global divergence metrics with worst-case percentile bounds."
+            )
+        elif domain_id in ("zh_long", "zh_tech_docs"):
+            area = rng.choice(["显存分页调度", "稀疏注意力机制", "分布式一致性协议", "量化校准矩阵", "异构算力集群运维"])
+            parts.append(
+                f"### 第{idx}节：{area}的系统架构分析\n"
+                f"在大规模推理系统的工程实践中，{area}直接决定了长上下文场景下的显存利用率与端到端延迟。"
+                f"当工作集预算锁定在 32,768 个词元、生成预留窗口为 4,096 个词元时，冷热页替换策略需要同时兼顾"
+                f"前缀缓存命中率（通常要求高于 {82 + (idx % 15)}%）与跨层注意力召回精度。实验表明，仅在英文维基语料"
+                f"上做敏感度校准往往低估中文长文档与多字节标点的权重误差，因此必须在中文技术长文本上独立评估 "
+                f"KL 散度与 Top-1 一致率（批次编号 CN-{1000 + idx}）。"
+            )
+        elif domain_id in ("code_multi", "code_python_cpp"):
+            lang_mod = idx % 3
+            if lang_mod == 0:
+                parts.append(
+                    f"# Python module kv_page_{idx}.py\n"
+                    f"from dataclasses import dataclass\n"
+                    f"@dataclass\nclass PageEntry{idx}:\n"
+                    f"    page_id: int\n    score: float = {0.1 + (idx % 9) * 0.09:.3f}\n"
+                    f"    pinned: bool = False\n\n"
+                    f"def select_eviction_{idx}(pages: list[PageEntry{idx}], budget: int) -> list[int]:\n"
+                    f"    ranked = sorted((p for p in pages if not p.pinned), key=lambda x: (x.score, x.page_id))\n"
+                    f"    return [p.page_id for p in ranked[:max(0, len(pages) - budget)]]\n"
+                )
+            elif lang_mod == 1:
+                parts.append(
+                    f"// C++ CUDA kernel snippet trellis_tile_{idx}.cu\n"
+                    f"template <int BITS>\n"
+                    f"__device__ __forceinline__ float decode_tile_{idx}(uint32_t packed, float scale) {{\n"
+                    f"    uint32_t idx_bits = (packed >> {(idx % 4) * 8}) & ((1u << BITS) - 1u);\n"
+                    f"    return __int2float_rn(static_cast<int>(idx_bits) - (1 << (BITS - 1))) * scale;\n"
+                    f"}}\n"
+                )
+            else:
+                parts.append(
+                    f"// TypeScript async pipeline handler_{idx}.ts\n"
+                    f"export async function reconcileBatch{idx}(items: ReadonlyArray<{{ id: string; delta: number }}>) {{\n"
+                    f"  const total = items.reduce((acc, it) => acc + (Number.isFinite(it.delta) ? it.delta : 
+
+# === kvmem_eval/layer1_fidelity/dump_bf16_ref.py ===
+"""One-time BF16 reference logit dumper for cross-quantization & cross-engine KLD / Top-1 Agreement.
+
+Supports two authoritative reference formats:
+  1) `llama-perplexity`: Generates native full-vocab `.kld.bin` reference files via
+     `llama-perplexity -m <bf16.gguf> -f <domain.txt> --kl-divergence-base <domain.kld.bin>`.
+     Zero approximation error across the entire vocabulary!
+  2) `npz-topk`: Generates a compact cross-engine `.npz` reference cache (from either a local
+     HuggingFace BF16 model via PyTorch OR an OpenAI-compatible server with echo=True logprobs).
+     Stores per-position top-K token logprobs + top1 token + target logprob + tail probability mass,
+     so every subsequent quantized model (EXL3, IQ3_S, NVFP4, AWQ) and engine (llama.cpp, ninfer,
+     vLLM, ExLlamaV3) evaluates against the EXACT same BF16 reference without re-running BF16!
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import numpy as np
+
+from kvmem_eval.client import KVMemEvalClient
+
+
+def dump_via_llama_perplexity(
+    perplexity_bin: str,
+    bf16_gguf: str,
+    corpus_dir: Path,
+    ref_dir: Path,
+    domains: List[str],
+    ctx_size: int = 512,
+    n_gpu_layers: int = 99,
+    chunks: int = 12,
+) -> Dict[str, Any]:
+    """Run llama-perplexity --kl-divergence-base once per domain to dump full-vocab BF16 reference logits."""
+    ref_dir.mkdir(parents=True, exist_ok=True)
+    summary: Dict[str, Any] = {"backend": "llama-perplexity", "bf16_model": bf16_gguf, "ctx_size": ctx_size, "chunks": chunks, "domains": {}}
+
+    for dom_id in domains:
+        txt_path = corpus_dir / f"{dom_id}.txt"
+        out_bin = ref_dir / f"{dom_id}.kld.bin"
+        cmd = [
+            perplexity_bin,
+            "-m",
+            bf16_gguf,
+            "-f",
+            str(txt_path),
+            "-c",
+            str(ctx_size),
+            "--chunks",
+            str(chunks),
+            "-ngl",
+            str(n_gpu_layers),
+            "--kl-divergence-base",
+            str(out_bin),
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        summary["domains"][dom_id] = {
+            "ref_file": out_bin.name,
+            "bytes": out_bin.stat().st_size if out_bin.exists() else 0,
+            "stderr_tail": proc.stderr[-600:],
+        }
+
+    (ref_dir / "ref_manifest.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    return summary
+
+
+def dump_via_openai_echo(
+    base_url: str,
+    model: str,
+    corpus_dir: Path,
+    ref_dir: Path,
+    domains: List[str],
+    top_k: int = 20,
+    chunk_chars: int = 6000,
+) -> Dict[str, Any]:
+    """Dump cross-engine reference top-K logprobs via /v1/completions (echo=True, max_tokens=0)."""
+    ref_dir.mkdir(parents=True, exist_ok=True)
+    client = KVMemEvalClient(base_url=base_url, model=model)
+    summary: Dict[str, Any] = {
+        "backend": "openai-echo",
+        "bf16_model": model,
+        "top_k": top_k,
+        "chunk_chars": chunk_chars,
+        "domains": {},
+    }
+
+    for dom_id in domains:
+        text = (corpus_dir / f"{dom_id}.txt").read_text(encoding="utf-8")
+        chunks = [text[i : i + chunk_chars] for i in range(0, len(text), chunk_chars)]
+        records: List[Dict[str, Any]] = []
+
+        for c_idx, chunk in enumerate(chunks):
+            resp = client.completions_echo_logprobs(chunk, top_logprobs=top_k)
+            lp = (resp.get("choices") or [{}])[0].get("logprobs") or {}
+            tokens = lp.get("tokens") or []
+            token_lps = lp.get("token_logprobs") or []
+            top_lps = lp.get("top_logprobs") or []
+            records.append(
+                {
+                    "chunk_idx": c_idx,
+                    "chunk_sha256": hashlib.sha256(chunk.encode("utf-8")).hexdigest(),
+                    "tokens": tokens,
+                    "token_logprobs": token_lps,
+                    "top_logprobs": top_lps,
+                }
+            )
+
+        out_json = ref_dir / f"{dom_id}.ref_echo.json"
+        out_json.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+        summary["domains"][dom_id] = {
+            "ref_file": out_json.name,
+            "chunks": len(records),
+            "tokens": sum(len(r["tokens"]) for r in records),
+        }
+
+    (ref_dir / "ref_manifest.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    return summary
+
+
+def dump_via_hf_torch(
+    hf_model_path: str,
+    corpus_dir: Path,
+    ref_dir: Path,
+    domains: List[str],
+    top_k: int = 64,
+    seq_len: int = 2048,
+    device: str = "cuda",
+) -> Dict[str, Any]:
+    """Dump exact BF16 top-K logprobs + target NLL directly via HuggingFace Transformers + PyTorch."""
+    import torch  # type: ignore
+    from transformers import AutoModelForCausalLM, AutoTokenizer  # type: ignore
+
+    ref_dir.mkdir(parents=True, exist_ok=True)
+    tokenizer = AutoTokenizer.from_pretrained(hf_model_path, trust_remote_code=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        hf_model_path,
+        torch_dtype=torch.bfloat16,
+        device_map="auto" if device == "cuda" else None,
+        trust_remote_code=True,
+    )
+    model.eval()
+
+    summary: Dict[str, Any] = {
+        "backend": "hf-torch",
+        "bf16_model": hf_model_path,
+        "top_k": top_k,
+        "seq_len": seq_len,
+        "domains": {},
+    }
+
+    for dom_id in domains:
+        text = (corpus_dir / f"{dom_id}.txt").read_text(encoding="utf-8")
+        input_ids = tokenizer.encode(text, add_special_tokens=False)
+        all_top_ids: List[np.ndarray] = []
+        all_top_lps: List[np.ndarray] = []
+        all_target_lps: List[np.ndarray] = []
+        all_target_ids: List[np.ndarray] = []
+
+        with torch.no_grad():
+            for start in range(0, len(input_ids) - 1, seq_len):
+                chunk = input_ids[start : start + seq_len]
+                if len(
+
+# === kvmem_eval/layer1_fidelity/eval_kld_top1.py ===
+"""Layer 1 Evaluator: Multi-Domain KLD, P95/P99 KLD, Top-1 & Top-5 Agreement, ΔPPL & Quantization Bias Index (QBI).
+
+Supports 3 backends under a single unified output schema:
+  1) `llama-perplexity`: Native exact full-vocab KLD + Top-1/Top-5 Agreement (`llama-perplexity --kl-divergence`)
+  2) `openai-echo`: Cross-engine evaluation against ANY OpenAI server (llama.cpp, ninfer, vLLM, TabbyAPI)
+  3) `hf-torch`: Direct PyTorch evaluation against `.ref_topk.npz` BF16 cache
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import subprocess
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
+
+from kvmem_eval.client import KVMemEvalClient
+
+
+def compute_distribution_metrics(
+    ref_top_logprobs: np.ndarray,
+    cand_top_logprobs_on_ref_ids: np.ndarray,
+    ref_top1_ids: np.ndarray,
+    cand_top1_ids: np.ndarray,
+    cand_top5_ids: Optional[np.ndarray],
+    ref_target_logprobs: np.ndarray,
+    cand_target_logprobs: np.ndarray,
+    eps: float = 1e-12,
+) -> Dict[str, float]:
+    """Compute exact/truncated KL(P_ref || P_cand), percentile KLD, Top-1/Top-5 Agreement, and ΔPPL.
+
+    Parameters
+    ----------
+    ref_top_logprobs : [N, K] float array of log P_ref(v) on top-K support
+    cand_top_logprobs_on_ref_ids : [N, K] float array of log P_cand(v) evaluated at those same token IDs
+    ref_top1_ids : [N] argmax token IDs under BF16 reference
+    cand_top1_ids : [N] argmax token IDs under quantized/candidate model
+    cand_top5_ids : optional [N, 5] top-5 token IDs under candidate model
+    ref_target_logprobs : [N] log P_ref(y_t) on ground-truth next tokens
+    cand_target_logprobs : [N] log P_cand(y_t) on ground-truth next tokens
+    """
+    p_ref = np.exp(ref_top_logprobs.astype(np.float64))
+    p_cand = np.exp(cand_top_logprobs_on_ref_ids.astype(np.float64))
+
+    # Account for residual tail probability mass outside top-K support so KL stays non-negative & calibrated
+    tail_ref = np.clip(1.0 - np.sum(p_ref, axis=-1), 0.0, 1.0)
+    tail_cand = np.clip(1.0 - np.sum(p_cand, axis=-1), eps, 1.0)
+
+    kl_head = np.sum(p_ref * (np.log(np.clip(p_ref, eps, 1.0)) - np.log(np.clip(p_cand, eps, 1.0))), axis=-1)
+    kl_tail = np.where(tail_ref > eps, tail_ref * (np.log(np.clip(tail_ref, eps, 1.0)) - np.log(tail_cand)), 0.0)
+    kl_per_pos = np.maximum(0.0, kl_head + kl_tail)
+
+    top1_agree = float(np.mean(ref_top1_ids == cand_top1_ids)) * 100.0
+    if cand_top5_ids is not None and cand_top5_ids.ndim == 2:
+        top5_agree = float(np.mean(np.any(cand_top5_ids == ref_top1_ids[:, None], axis=-1))) * 100.0
+    else:
+        top5_agree = float("nan")
+
+    ref_ppl = float(np.exp(-np.mean(ref_target_logprobs.astype(np.float64))))
+    cand_ppl = float(np.exp(-np.mean(cand_target_logprobs.astype(np.float64))))
+    delta_ppl_pct = ((cand_ppl - ref_ppl) / max(ref_ppl, eps)) * 100.0
+
+    return {
+        "positions": int(ref_top1_ids.shape[0]),
+        "mean_kld": round(float(np.mean(kl_per_pos)), 6),
+        "median_kld": round(float(np.median(kl_per_pos)), 6),
+        "p95_kld": round(float(np.percentile(kl_per_pos, 95)), 6),
+        "p99_kld": round(float(np.percentile(kl_per_pos, 99)), 6),
+        "top1_agreement_pct": round(top1_agree, 3),
+        "top5_agreement_pct": round(top5_agree, 3) if not math.isnan(top5_agree) else None,
+        "ref_ppl": round(ref_ppl, 4),
+        "cand_ppl": round(cand_ppl, 4),
+        "delta_ppl_pct": round(delta_ppl_pct, 3),
+    }
+
+
+ANCHOR_DOMAINS = {"en_wiki", "self_cot_trace"}
+
+
+def compute_qbi_summary(per_domain: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    """Compute cross-domain aggregates + Quantization Bias Index (QBI) + Calibration Overfit Gap (COG).
+
+    - QBI = max_d(mean_kld_d) / min_d(mean_kld_d): measures cross-domain unevenness.
+    - COG = mean(KLD on unseen held-out domains) / KLD(en_wiki): directly exposes whether
+      a quantizer overfit English WikiText-2 calibration data while degrading unseen domains!
+    """
+    valid = {d: v for d, v in per_domain.items() if isinstance(v, dict) and v.get("mean_kld") is not None}
+    if not valid:
+        return {}
+    klds = {d: float(v["mean_kld"]) for d, v in valid.items()}
+    top1s = {d: float(v["top1_agreement_pct"]) for d, v in valid.items() if v.get("top1_agreement_pct") is not None}
+
+    worst_dom = max(klds, key=lambda d: klds[d])
+    best_dom = min(klds, key=lambda d: klds[d])
+    min_kld = max(klds[best_dom], 1e-6)
+    qbi = klds[worst_dom] / min_kld
+
+    mean_kld_macro = sum(klds.values()) / len(klds)
+    mean_top1_macro = (sum(top1s.values()) / len(top1s)) if top1s else None
+
+    heldout_klds = [k for d, k in klds.items() if d not in ANCHOR_DOMAINS]
+    heldout_top1s = [t for d, t in top1s.items() if d not in ANCHOR_DOMAINS]
+    heldout_macro_kld = (sum(heldout_klds) / len(heldout_klds)) if heldout_klds else mean_kld_macro
+    heldout_macro_top1 = (sum(heldout_top1s) / len(heldout_top1s)) if heldout_top1s else mean_top1_macro
+    wiki_kld = klds.get("en_wiki")
+    cog = (heldout_macro_kld / max(wiki_kld, 1e-6)) if wiki_kld is not None else None
+
+    bias_ratios = {d: round(k / max(mean_kld_macro, 1e-6), 3) for d, k in klds.items()}
+    return {
+        "domains_evaluated": len(valid),
+        "heldout_domains_evaluated": len(heldout_klds),
+        "macro_mean_kld": round(mean_kld_macro, 6),
+        "macro_top1_agreement_pct": round(mean_top1_macro, 3) if mean_top1_macro is not None else None,
+        "anchor_wiki_kld": round(wiki_kld, 6) if wiki_kld is not None else None,
+        "heldout_macro_kld": round(heldout_macro_kld, 6),
+        "heldout_macro_top1_pct": round(heldout_macro_top1, 3) if heldout_macro_top1 is not None else None,
+        "calibration_overfit_gap_cog": round(cog, 3) if cog is not None else None,
+        "worst_domain": worst_dom,
+        "worst_domain_kld": round(klds[worst_dom], 6),
+        "best_domain": best_dom,
+        "best_domain_kld": round(klds[best_dom], 6),
+        "quantization_bias_index_
+
+# === kvmem_eval/layer2_benchmarks/academic_adapters.py ===
+"""Authoritative Top-Conference & Community Benchmark Adapters + Objective Graders.
+
+Covers the gold-standard frontier benchmarks (2024–2026):
+  1) GPQA-Diamond       (COLM 2024)       — PhD science MCQ (#1 3-bit/4-bit quantization canary)
+  2) AIME 2024 / 2025   (MAA / Frontier)  — Exact 3-digit integer math competition (000–999)
+  3) MATH-500           (ICLR 2024)       — Competition math with \\boxed{} symbolic equivalence
+  4) LiveCodeBench      (ICLR 2025)       — Contamination-free coding with subprocess execution
+  5) EvalPlus HumanEval+(NeurIPS 2023)    — Strict edge-case unit test execution
+  6) LongBench-v2       (ACL 2025)        — Deep long-context multi-doc & repo reasoning MCQ
+  7) BFCL-v3            (Berkeley)        — Function calling AST + schema + irrelevance check
+  8) SWE-bench Verified (ICLR 2024/OpenAI)— Fixed reproducible issue manifest + patch verifier hook
+
+Each benchmark supports:
+  - Local frozen JSONL (`--data-root /path/to/datasets/<name>.jsonl`) for air-gapped GPU clusters
+  - Optional HuggingFace `datasets` download (`fetch_dataset.py` / auto-fetch) with locked seed sampling
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+import subprocess
+import sys
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+from kvmem_eval.client import KVMemEvalClient
+
+
+@dataclass(frozen=True)
+class BenchmarkSpec:
+    name: str
+    venue: str
+    hf_repo: str
+    hf_config: Optional[str]
+    split: str
+    grader_type: str  # "mcq" | "aime_int" | "math_boxed" | "python_exec" | "bfcl_ast" | "swebench_patch"
+    quant_sensitivity: str
+
+
+BENCHMARK_REGISTRY: Dict[str, BenchmarkSpec] = {
+    "gpqa_diamond": BenchmarkSpec(
+        name="GPQA-Diamond",
+        venue="COLM 2024",
+        hf_repo="Idavidrein/gpqa",
+        hf_config="gpqa_diamond",
+        split="train",
+        grader_type="mcq",
+        quant_sensitivity="VERY HIGH — PhD-level multi-step science reasoning collapses first under bad quants",
+    ),
+    "aime": BenchmarkSpec(
+        name="AIME 2024/2025",
+        venue="Competition Math Standard",
+        hf_repo="HuggingFaceH4/aime_2024",
+        hf_config=None,
+        split="train",
+        grader_type="aime_int",
+        quant_sensitivity="VERY HIGH — exact integer arithmetic & long CoT stability",
+    ),
+    "math500": BenchmarkSpec(
+        name="MATH-500",
+        venue="ICLR 2024 (OpenAI PRM800K)",
+        hf_repo="HuggingFaceH4/MATH-500",
+        hf_config=None,
+        split="test",
+        grader_type="math_boxed",
+        quant_sensitivity="HIGH — exposes LaTeX/symbolic algebra precision loss",
+    ),
+    "livecodebench": BenchmarkSpec(
+        name="LiveCodeBench",
+        venue="ICLR 2025",
+        hf_repo="livecodebench/code_generation_lite",
+        hf_config="release_v5",
+        split="test",
+        grader_type="python_exec",
+        quant_sensitivity="HIGH — contamination-free algorithmic coding",
+    ),
+    "evalplus_humaneval": BenchmarkSpec(
+        name="EvalPlus HumanEval+",
+        venue="NeurIPS 2023",
+        hf_repo="evalplus/humanevalplus",
+        hf_config=None,
+        split="test",
+        grader_type="python_exec",
+        quant_sensitivity="MEDIUM-HIGH — 80x stricter edge cases than vanilla HumanEval",
+    ),
+    "longbench_v2": BenchmarkSpec(
+        name="LongBench-v2",
+        venue="ACL 2025 (THUDM)",
+        hf_repo="THUDM/LongBench-v2",
+        hf_config=None,
+        split="train",
+        grader_type="mcq",
+        quant_sensitivity="HIGH — deep 32K–128K multi-document & code-repo comprehension under KVMem",
+    ),
+    "bfcl_v3": BenchmarkSpec(
+        name="BFCL-v3 (Berkeley Function Calling)",
+        venue="Berkeley Gorilla Leaderboard",
+        hf_repo="gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+        hf_config=None,
+        split="train",
+        grader_type="bfcl_ast",
+        quant_sensitivity="HIGH — strict JSON/AST tool schema fidelity & irrelevance refusal",
+    ),
+    "swe_bench_verified_mini": BenchmarkSpec(
+        name="SWE-bench Verified Mini",
+        venue="ICLR 2024 / OpenAI Verified",
+        hf_repo="princeton-nlp/SWE-bench_Verified",
+        hf_config=None,
+        split="test",
+        grader_type="swebench_patch",
+        quant_sensitivity="VERY HIGH — multi-file codebase understanding & diff patch exactness",
+    ),
+}
+
+
+# ---------------------------------------------------------------------------
+# Deterministic Objective Graders
+# ---------------------------------------------------------------------------
+
+def extract_boxed(text: str) -> str:
+    """Extract the last \\boxed{...} expression supporting nested braces."""
+    idx = text.rfind("\\boxed{")
+    if idx < 0:
+        return ""
+    depth = 0
+    start = idx + len("\\boxed{")
+    for i in range(start, len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            if depth == 0:
+                return text[start:i].strip()
+            depth -= 1
+    return ""
+
+
+def normalize_math_expr(expr: str) -> str:
+    s = expr.strip()
+    s = s.replace("\\left", "").replace("\\right", "").replace("$", "").replace(",", "")
+    s = re.sub(r"\\text\{([^}]*)\}", r"\1", s)
+    s = re.sub(r"\s+", "", s)
+    return s
+
+
+def grade_math_boxed(reply: str, gold: str) -> bool:
+    pred = extract_boxed(reply)
+    if not pred:
+        m = re.findall(r"(?:answer\s*(?:is|:)\s*)([^\n.]+)", reply, re.IGNORECASE)
+        pred = m[-1].strip() if m else reply.strip().splitlines()[-1] if reply.strip() else ""
+    np_pred = normalize_math_expr(pred)
+    np_gold = normalize_math_expr(gold)
+    if np_pred == np_gold:
+        return True
+    try:
+        import sympy as sp  # type: ignore
+
+        return sp.simplify(sp.sympify(np_pred) - sp.sympify(np_gold)) == 0
+    except Exception:
+        return False
+
+
+def grade_aime_int(reply: str, gold: str) -> bool:
+    gold_int = int(re.sub(r"\D", "", str(gold)))
+    boxed = extract_boxed(re
+
+# === kvmem_eval/layer2_benchmarks/agent_redteam.py ===
+"""Layer 2 Agentic Tool-Use & Red-Team Context Stress Bridge.
+
+Connects kvmem-eval directly to:
+  1) Built-in deterministic multi-turn tool-chain tests (strict dependency chain + error recovery)
+  2) The 100-task RT100 adversarial suite in ../dsh-kvmem-compat/bench/rt100/ (stratified RT-Core-20 or full 100)
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from kvmem_eval.client import KVMemEvalClient
+
+
+def run_builtin_tool_chain(client: KVMemEvalClient) -> Dict[str, Any]:
+    """Self-contained 4-step dependent tool-calling test (verifies JSON tool-call fidelity & multi-turn reasoning)."""
+    tools = [
+        {
+            "type": "function",
+            "function": {
+                "name": "lookup_service_id",
+                "description": "Resolve service name to numeric service_id",
+                "parameters": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string"}}},
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "fetch_service_quota",
+                "description": "Fetch active KVMem token budget for a numeric service_id",
+                "parameters": {"type": "object", "required": ["service_id"], "properties": {"service_id": {"type": "integer"}}},
+            },
+        },
+    ]
+
+    messages: List[Dict[str, Any]] = [
+        {"role": "system", "content": "Use the provided tools step-by-step. Never fabricate tool outputs."},
+        {"role": "user", "content": "Find the active KVMem token budget for service 'reranker-prod'."},
+    ]
+
+    steps = 0
+    called_lookup = False
+    called_quota = False
+    final_reply = ""
+
+    for _ in range(5):
+        res = client.chat(messages=messages, tools=tools, max_tokens=512, temperature=0.0)
+        steps += 1
+        if not res.tool_calls:
+            final_reply = res.content
+            break
+        messages.append({"role": "assistant", "content": res.content or None, "tool_calls": res.tool_calls})
+        for tc in res.tool_calls:
+            fn = tc.get("function") or {}
+            name = fn.get("name", "")
+            raw_args = fn.get("arguments", "{}")
+            try:
+                parsed = json.loads(raw_args) if isinstance(raw_args, str) else dict(raw_args)
+            except Exception:
+                parsed = {}
+
+            if name == "lookup_service_id":
+                called_lookup = True
+                out = json.dumps({"service_name": parsed.get("name"), "service_id": 4092})
+            elif name == "fetch_service_quota":
+                called_quota = (parsed.get("service_id") == 4092)
+                out = json.dumps({"service_id": parsed.get("service_id"), "kvmem_budget": 32768, "gen_reserve": 4096})
+            else:
+                out = json.dumps({"error": f"unknown tool {name}"})
+
+            messages.append({"role": "tool", "tool_call_id": tc.get("id", "tc_0"), "name": name, "content": out})
+
+    passed = called_lookup and called_quota and ("32768" in final_reply or "32,768" in final_reply)
+    return {
+        "task": "builtin_4step_tool_chain",
+        "steps": steps,
+        "called_lookup": called_lookup,
+        "called_quota_with_exact_id": called_quota,
+        "passed": passed,
+        "reply_preview": final_reply.replace("\n", " ")[:180],
+    }
+
+
+def run_rt100_bridge(
+    upstream_url: str,
+    out_dir: Path,
+    rt_core_count: int = 20,
+    modes: str = "ModeBPlus",
+    rt100_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Invoke sibling RT100 Node.js harness when available (runs 1–10 shards matching rt_core_count)."""
+    if rt100_dir is None:
+        rt100_dir = Path(__file__).resolve().parents[3] / "dsh-kvmem-compat" / "bench" / "rt100"
+    runner = rt100_dir / "runner.mjs"
+    if not runner.exists():
+        return {"status": "skipped_rt100_not_found", "expected_path": str(runner)}
+
+    num_shards = max(1, min(10, (rt_core_count + 9) // 10))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    shard_summaries = []
+    for sh in range(1, num_shards + 1):
+        out_json = out_dir / f"rt100_s{sh:02d}.json"
+        cmd = [
+            "node",
+            str(runner),
+            "--shard",
+            str(sh),
+            "--upstream",
+            upstream_url,
+            "--modes",
+            modes,
+            "--out",
+            str(out_json),
+        ]
+        subprocess.run(cmd, check=True)
+        data = json.loads(out_json.read_text(encoding="utf-8"))
+        rows = data.get("results") or []
+        passed = sum(1 for r in rows if r.get("passed"))
+        shard_summaries.append({"shard": sh, "passed": passed, "total": len(rows)})
+
+    tot_p = sum(s["passed"] for s in shard_summaries)
+    tot_n = sum(s["total"] for s in shard_summaries)
+    return {
+        "status": "ok",
+        "shards_run": num_shards,
+        "passed": tot_p,
+        "total": tot_n,
+        "pass_rate_pct": round(tot_p / max(1, tot_n) * 100.0, 2),
+        "shards": shard_summaries,
+    }
+
+# === kvmem_eval/layer2_benchmarks/ifeval_strict.py ===
+"""Self-contained Programmatic IFEval (Google, 2023) Strict Instruction-Following Suite.
+
+25 frozen prompts testing verifiable structural, lexical, counting, JSON, and bilingual
+constraints with 100% deterministic programmatic grading (zero LLM-judge noise).
+Instruction-following format compliance is one of the earliest casualties of aggressive
+quantization and thinking-budget misconfiguration.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from typing import Any, Callable, Dict, List, Tuple
+
+from kvmem_eval.client import KVMemEvalClient
+
+
+@dataclass
+class IFEvalItem:
+    item_id: str
+    prompt: str
+    constraints: List[Tuple[str, Callable[[str], bool]]]
+
+
+def _is_valid_json_only(text: str) -> bool:
+    s = text.strip()
+    if s.startswith("```"):
+        return False
+    try:
+        json.loads(s)
+        return True
+    except Exception:
+        return False
+
+
+def _word_count(text: str) -> int:
+    return len(re.findall(r"\b[\w'-]+\b", text))
+
+
+def _bullet_lines(text: str) -> List[str]:
+    return [ln for ln in text.splitlines() if re.match(r"^\s*[-*•]\s+\S+", ln)]
+
+
+def _paragraphs(text: str) -> List[str]:
+    return [p.strip() for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
+
+
+def build_ifeval_items() -> List[IFEvalItem]:
+    """25 deterministic, high-signal strict instruction-following items (EN + ZH)."""
+    items: List[IFEvalItem] = [
+        IFEvalItem(
+            "if_01_json_only_keys",
+            'Output ONLY a raw JSON object (no markdown fences, no commentary) with exact keys "engine", "budget", and "valid" (boolean true).',
+            [
+                ("raw_json_only", _is_valid_json_only),
+                ("exact_keys", lambda s: _is_valid_json_only(s) and set(json.loads(s).keys()) == {"engine", "budget", "valid"}),
+                ("valid_true", lambda s: _is_valid_json_only(s) and json.loads(s).get("valid") is True),
+            ],
+        ),
+        IFEvalItem(
+            "if_02_exact_4_bullets_no_word",
+            'Explain KV cache paging in exactly 4 markdown bullet points (starting with "- "). Do NOT use the word "memory" anywhere.',
+            [
+                ("exact_4_bullets", lambda s: len(_bullet_lines(s)) == 4),
+                ("forbidden_memory", lambda s: "memory" not in s.lower()),
+            ],
+        ),
+        IFEvalItem(
+            "if_03_word_count_range",
+            "Write a short summary of speculative decoding using between 45 and 65 English words. Include the exact phrase 'draft model'.",
+            [
+                ("words_45_65", lambda s: 45 <= _word_count(s) <= 65),
+                ("has_draft_model", lambda s: "draft model" in s.lower()),
+            ],
+        ),
+        IFEvalItem(
+            "if_04_all_uppercase",
+            "WRITE A TWO-SENTENCE WARNING ABOUT GPU THERMAL THROTTLING ENTIRELY IN ENGLISH UPPERCASE LETTERS. INCLUDE THE NUMBER 85.",
+            [
+                ("all_uppercase", lambda s: any(c.isalpha() for c in s) and s == s.upper()),
+                ("has_85", lambda s: "85" in s),
+            ],
+        ),
+        IFEvalItem(
+            "if_05_3_paragraphs_separator",
+            "Describe three stages of LLM quantization in exactly 3 paragraphs separated by '***' on its own line. Mention 'Hessian' at least once.",
+            [
+                ("exact_2_seps", lambda s: len(re.findall(r"(?m)^\s*\*\*\*\s*$", s)) == 2),
+                ("has_hessian", lambda s: "hessian" in s.lower()),
+            ],
+        ),
+        IFEvalItem(
+            "if_06_no_commas",
+            "Explain why KL divergence is asymmetric without using a single comma (',') anywhere in your response. Use at least 25 words.",
+            [
+                ("zero_commas", lambda s: "," not in s),
+                ("min_25_words", lambda s: _word_count(s) >= 25),
+            ],
+        ),
+        IFEvalItem(
+            "if_07_exact_title_brackets",
+            "Begin your response with a title wrapped in double angle brackets like <<My Title>>, followed by two numbered items '1.' and '2.' comparing EXL3 and GGUF.",
+            [
+                ("starts_with_title", lambda s: bool(re.match(r"^\s*<<[^<>]{3,80}>>", s))),
+                ("has_1_and_2", lambda s: bool(re.search(r"(?m)^\s*1\.\s+", s)) and bool(re.search(r"(?m)^\s*2\.\s+", s))),
+            ],
+        ),
+        IFEvalItem(
+            "if_08_zh_strict_table",
+            "用中文输出一个恰好包含 3 行数据（不含表头和分隔行）的 Markdown 表格，列名为“维度 | 指标 | 阈值”，并且全文不得出现英文单词“test”。",
+            [
+                ("has_header", lambda s: "维度" in s and "指标" in s and "阈值" in s),
+                ("exact_3_data_rows", lambda s: len([ln for ln in s.splitlines() if ln.strip().startswith("|") and not re.match(r"^\|\s*[-:]+", ln.strip())]) == 4),
+                ("no_word_test", lambda s: "test" not in s.lower()),
+            ],
+        ),
+        IFEvalItem(
+            "if_09_json_array_length5",
+            "Return ONLY a raw JSON array of exactly 5 distinct prime numbers greater than 20. No extra text.",
+            [
+                ("raw_json", _is_valid_json_only),
+                ("len_5_primes", lambda s: _is_valid_json_only(s) and isinstance(json.loads(s), list) and len(json.loads(s)) == 5 and len(set(json.loads(s))) == 5 and all(isinstance(x, int) and x > 20 and all(x % d != 0 for d in range(2, int(x**0.5) + 1)) for x in json.loads(s))),
+            ],
+        ),
+        IFEvalItem(
+            "if_10_end_exact_postscript",
+            "Give 3 concise tips for debugging CUDA OOM errors. End your entire response with the exact line: END_OF_AUDIT_V1",
+            [
+                ("ends_exact", lambda s: s.strip().endswith("END_OF_AUDIT_V1")),
+                ("mentions_oom", lambda s: "oom" in s.lower() or "memory" in s.lower()),
+            ],
+        ),
+        IFEvalItem(
+            "if_11_keyword_frequency",
+            "Write a short paragraph about cache coherence where the exact word 'page' (case-insensitive) appears at least 3 times, 
+
+# === kvmem_eval/layer2_benchmarks/ruler_nolima.py ===
+"""Self-contained deterministic RULER (COLM 2024) + NoLiMa (ICLR 2025) Long-Context Suite.
+
+Specifically engineered to stress KVMem working-set eviction & QSA page retrieval across
+16K / 32K / 64K / 128K context windows:
+  - RULER families:
+      1) niah_multikey  : 8 distinct secret keys buried across depth [10%..90%]
+      2) niah_multivalue: 4 values assigned to the same key across distant depths
+      3) vt             : Multi-hop Variable Tracking chain (X1=4821; X2=X1; ... X6=X5)
+      4) fwe            : Frequent Words Extraction (top-3 Zipf-injected words)
+      5) cwe            : Common Words Extraction (words appearing significantly more often)
+      6) qa             : Multi-hop fact synthesis buried across distant haystack segments
+  - NoLiMa (ICLR 2025 — Non-Lexical Matching):
+      Needle and question share ZERO lexical overlap (e.g., 'near the Acropolis' -> 'capital of Greece'),
+      exposing lexical-only attention shortcuts vs genuine semantic KVMem recall!
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+from dataclasses import dataclass
+from typing import Any, Dict, List, Tuple
+
+from kvmem_eval.client import KVMemEvalClient
+
+_FILLER_SENTENCES = [
+    "The archival committee reviewed quarterly logistics ledgers for northern maritime corridors without altering dispatch quotas.",
+    "Routine telemetry from atmospheric pressure buoys remained within nominal seasonal bounds across all coastal stations.",
+    "Municipal librarians cataloged nineteenth-century botanical illustrations in climate-controlled basement vaults.",
+    "Civil engineers inspected reinforced concrete viaduct bearings and documented minor surface weathering near pier four.",
+    "Regional rail schedules adjusted weekday commuter intervals by two minutes to smooth platform congestion.",
+    "Agronomists compared soil moisture retention curves across terraced barley plots after late autumn rainfall.",
+    "Cartographers updated bathymetric contour charts along shallow estuarine channels using sonar transects.",
+    "Observatory technicians recalibrated dome shutter bearings prior to the winter photometric campaign.",
+]
+
+# NoLiMa (ICLR 2025 style) non-lexical semantic needle pairs: zero shared content words!
+_NOLIMA_PAIRS: List[Tuple[str, str, str]] = [
+    (
+        "Actually, Dr. Lin works two blocks east of the Parthenon every Tuesday.",
+        "Which person in the document works in the capital city of Greece?",
+        "Lin",
+    ),
+    (
+        "During winter storms, Captain Morita docks his vessel right beside the Golden Gate Bridge.",
+        "Who anchors their ship in San Francisco Bay?",
+        "Morita",
+    ),
+    (
+        "Historian Ingrid keeps her rare manuscripts locked inside a vault overlooking the Colosseum.",
+        "Which scholar stores rare manuscripts in Italy's capital?",
+        "Ingrid",
+    ),
+    (
+        "Biochemist Rafael commutes daily by ferry past the Sydney Opera House.",
+        "Which scientist travels past Australia's most famous harbour landmark?",
+        "Rafael",
+    ),
+    (
+        "Architect Soren sketched his latest blueprint from a cafe facing the Eiffel Tower.",
+        "Who designed a blueprint while sitting in Paris?",
+        "Soren",
+    ),
+    (
+        "Musician Priya rehearses cello concertos in a studio overlooking Mount Fuji.",
+        "Which performer practices near Japan's highest volcanic peak?",
+        "Priya",
+    ),
+    (
+        "Botanist Mateo studies desert cacti just outside the Great Pyramid of Giza.",
+        "Who conducts plant research near Cairo, Egypt?",
+        "Mateo",
+    ),
+    (
+        "Watchmaker Clara inherited a workshop situated three streets north of Big Ben.",
+        "Which artisan runs a shop in central London?",
+        "Clara",
+    ),
+    (
+        "Astronomer Tariq calibrates portable lenses at a park beneath the Statue of Liberty.",
+        "Who adjusts optical gear in New York Harbor?",
+        "Tariq",
+    ),
+    (
+        "Linguist Nadia translates medieval scrolls in a library next to the Brandenburg Gate.",
+        "Which researcher works in Germany's capital city?",
+        "Nadia",
+    ),
+    (
+        "Geologist Viktor collects basalt samples along the riverfront beside the Kremlin.",
+        "Who gathers rock specimens in Moscow?",
+        "Viktor",
+    ),
+    (
+        "Chef Mei sources fresh saffron from a spice stall near the Taj Mahal.",
+        "Which cook buys spices in Agra, India?",
+        "Mei",
+    ),
+]
+
+
+@dataclass
+class LongCtxSample:
+    sample_id: str
+    suite: str  # "ruler" or "nolima"
+    task: str
+    target_tokens: int
+    prompt: str
+    expected_tokens: List[str]
+
+
+def _build_haystack(rng: random.Random, target_tokens: int, needles: List[Tuple[float, str]]) -> str:
+    """Place needles at specified fractional depths [0.0..1.0] inside a ~target_tokens haystack (~4 chars/tok)."""
+    target_chars = max(2000, target_tokens * 4)
+    chunks: List[str] = []
+    cur_chars = 0
+    while cur_chars < target_chars:
+        s = rng.choice(_FILLER_SENTENCES)
+        chunks.append(s)
+        cur_chars += len(s) + 1
+
+    # Insert needles in reverse depth order so indices stay accurate
+    for depth, needle in sorted(needles, key=lambda x: x[0], reverse=True):
+        pos = min(len(chunks), max(1, int(len(chunks) * depth)))
+        chunks.insert(pos, needle)
+    return "\n".join(chunks)
+
+
+def generate_ruler_samples(
+    lengths: List[int],
+    tasks: List[str],
+    samples_per_task: int = 2,
+    seed: int = 20261226,
+) -> List[LongCtxSample]:
+    """Generate deterministic RULER samples across target context lengths."""
+    rng = random.Random(seed)
+    out: List[LongCtxSample] = []
+
+    for length in lengths:
+        for task in tasks:
+            for s_idx in range(samples_per_task):
+                sid = f"ruler_{task}_{length // 1024}k_{s_idx + 1}"
+                if task == "niah_multikey":
+                    k_count = 4
+                    keys = [f"KEY_{rng.ran
+
+# === kvmem_eval/layer3_canaries/generate_mm_images.py ===
+"""Deterministic PIL generator for the C8 Multimodal 5-Image Benchmark Suite.
+
+Generates 5 high-contrast, objective, ground-truthed evaluation images with ZERO external downloads:
+  1) mm_01_dashboard_ocr.png   : KVMem 16GB telemetry dashboard -> 4 exact numeric OCR targets
+  2) mm_02_spatial_shapes.png  : 4 colored shapes left-to-right + exact counts -> spatial ordering & counting
+  3) mm_03_cuda_trace.png      : Terminal screenshot with Python/CUDA error -> exact line, file & error code
+  4) mm_04_arch_flowchart.png  : 5-box pipeline diagram with bottleneck annotation -> architectural reasoning
+  5) mm_05_ui_defect.png       : Side-by-side layout showing overlapping button & truncated metric -> UI QA spotter
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Dict, List
+
+from PIL import Image, ImageDraw, ImageFont
+
+
+def _load_font(size: int) -> ImageFont.ImageFont:
+    candidates = [
+        "/System/Library/Fonts/Menlo.ttc",
+        "/System/Library/Fonts/Helvetica.ttc",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ]
+    for fp in candidates:
+        if Path(fp).exists():
+            try:
+                return ImageFont.truetype(fp, size)
+            except Exception:
+                continue
+    return ImageFont.load_default()
+
+
+def generate_mm_suite(out_dir: Path) -> List[Dict[str, Any]]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    f_title = _load_font(28)
+    f_big = _load_font(34)
+    f_med = _load_font(20)
+    f_sm = _load_font(16)
+
+    cases: List[Dict[str, Any]] = []
+
+    # 1) Dashboard OCR (4 exact metrics)
+    img1 = Image.new("RGB", (900, 460), "#0f172a")
+    d = ImageDraw.Draw(img1)
+    d.text((32, 24), "KVMem 16GB Inference Telemetry Dashboard", fill="#f8fafc", font=f_title)
+    cards = [
+        ("Peak VRAM", "13.61 GiB", "#38bdf8", (32, 95, 430, 245)),
+        ("KV Budget", "32768 / 4096", "#34d399", (465, 95, 865, 245)),
+        ("64K Decode (DF5)", "118.4 tok/s", "#fbbf24", (32, 275, 430, 425)),
+        ("QSA Cache Hit", "92.7%", "#a78bfa", (465, 275, 865, 425)),
+    ]
+    for label, val, col, box in cards:
+        d.rounded_rectangle(box, radius=14, fill="#1e293b", outline=col, width=3)
+        d.text((box[0] + 24, box[1] + 24), label, fill="#94a3b8", font=f_med)
+        d.text((box[0] + 24, box[1] + 72), val, fill=col, font=f_big)
+    p1 = out_dir / "mm_01_dashboard_ocr.png"
+    img1.save(p1)
+    cases.append(
+        {
+            "id": "mm_01_dashboard_ocr",
+            "image": p1.name,
+            "prompt": "Read all 4 exact metrics shown in this KVMem dashboard image: Peak VRAM, KV Budget, 64K Decode (DF5), and QSA Cache Hit.",
+            "expected": ["13.61", "32768", "118.4", "92.7"],
+        }
+    )
+
+    # 2) Spatial Shapes Left-to-Right + Count
+    img2 = Image.new("RGB", (900, 360), "#ffffff")
+    d = ImageDraw.Draw(img2)
+    d.text((32, 20), "Spatial Geometry Verification (Left -> Right)", fill="#0f172a", font=f_title)
+    # 1: Red circle
+    d.ellipse((60, 110, 210, 260), fill="#ef4444", outline="#7f1d1d", width=4)
+    # 2: Blue square
+    d.rectangle((270, 110, 420, 260), fill="#3b82f6", outline="#1e3a8a", width=4)
+    # 3: Green triangle
+    d.polygon([(555, 110), (470, 260), (640, 260)], fill="#22c55e", outline="#14532d")
+    # 4: Yellow rectangle (wide)
+    d.rectangle((685, 145, 865, 235), fill="#eab308", outline="#713f12", width=4)
+    p2 = out_dir / "mm_02_spatial_shapes.png"
+    img2.save(p2)
+    cases.append(
+        {
+            "id": "mm_02_spatial_shapes",
+            "image": p2.name,
+            "prompt": "List all 4 geometric shapes and their colors strictly in order from LEFT to RIGHT.",
+            "expected": ["red", "circle", "blue", "square", "green", "triangle", "yellow"],
+        }
+    )
+
+    # 3) Terminal Error Trace Screenshot
+    img3 = Image.new("RGB", (920, 400), "#111827")
+    d = ImageDraw.Draw(img3)
+    d.rectangle((0, 0, 920, 42), fill="#1f2937")
+    d.text((20, 10), "terminal — pytest tests/test_trellis.py", fill="#d1d5db", font=f_med)
+    lines = [
+        ("$ pytest tests/test_trellis.py -q", "#9ca3af"),
+        ("Traceback (most recent call last):", "#f8fafc"),
+        ('  File "src/ggml_trellis_decode.py", line 247, in unpack_exl3_tile', "#e5e7eb"),
+        ("    assert desc_hi == 0, f'Unsupported flags={desc_hi}'", "#e5e7eb"),

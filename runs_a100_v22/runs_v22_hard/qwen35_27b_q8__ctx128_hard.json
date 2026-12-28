@@ -1,0 +1,18 @@
+{
+  "tag": "qwen35_27b_q8",
+  "shard": "ctx128_hard",
+  "model": "Qwen3.5-27B-Q8_0.gguf",
+  "longctx_hard_128k": {
+    "suite": "LongCtx-Hard-128K",
+    "samples": 20,
+    "exact_pass_pct": 100.0,
+    "recall_pct": 100.0,
+    "by_task_exact_pct": {
+      "mk12_q4": 100.0,
+      "vt_10hop": 100.0,
+      "nolima_hard": 100.0
+    },
+    "avg_wall_s": 79.7
+  },
+  "elapsed_s": 1594.9
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kvmem-eval"
+version = "1.0.0"
+description = "Standardized cross-model, cross-quantization, and cross-engine evaluation suite for KVMem (KLD/Top-1 domain profiling, top-conference benchmarks, Golden Canaries with Chrome CDP verification, and VRAM/speed telemetry)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "matplotlib>=3.7",
+  "Pillow>=10.0",
+  "PyYAML>=6.0",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+hf = ["datasets>=2.18", "transformers>=4.44", "torch>=2.3", "sympy>=1.12"]
+
+[project.scripts]
+kvmem-eval = "run_eval:main"

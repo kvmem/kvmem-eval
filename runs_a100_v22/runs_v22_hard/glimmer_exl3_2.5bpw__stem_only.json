@@ -1,0 +1,17 @@
+{
+  "tag": "glimmer_exl3_2.5bpw",
+  "shard": "stem_only",
+  "model": "Muse-Glimmer-1.5-30B-exl3-2.5bpw.gguf",
+  "stem_phd_80": {
+    "suite": "MMLU-Pro-STEM-10Choice-80",
+    "passed": 70,
+    "total": 80,
+    "truncated": 1,
+    "accuracy_pct": 87.5,
+    "by_category_pct": {
+      "chemistry": 83.3,
+      "math": 93.8
+    }
+  },
+  "elapsed_s": 596.7
+}
