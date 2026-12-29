@@ -622,7 +622,7 @@ function renderScatter() {
   dimBox.innerHTML = `<strong>🔍 当前纵轴测什么能力？</strong> ${yOpt.desc || "衡量所选评测维度的真实表现；纵轴方向见下拉菜单箭头（↑越高越好 / ↓越低越好）。"}`;
   const note = document.getElementById("anchor-note");
   if (STATE.tab === "qwen4_bf16") {
-    note.innerHTML = `<strong>✅ 原生 BF16 绝对基准（106 GiB 全量权重实测，可立即公开发布）</strong>：全部 3 个 Qwen4-35B-A3B 量化方案均直接对齐 106 GiB 原厂无损 <code>Qwen4-35B-A3B-BF16</code>（12 域 73,728 tokens）。<b>Unsloth UD-Q4_K_M</b> 对原生 BF16 忠实度最高（KLD <b>0.02192</b> / Top-1 <b>95.43%</b>）；<b>Ora 3.5bpw</b> 相对原生 BF16 的 KLD 为 <b>0.06893</b>（3.14× 漂移 / Top-1 <b>91.61%</b>）；<b>Ora 2.6bpw</b> 以 <b>13.22 GiB</b> 塞进 16G 显存（KLD 0.14988 / Top-1 87.96%）。`;
+    note.innerHTML = `<strong>✅ 原生 BF16 绝对基准（106 GiB 全量权重实测，可立即公开发布）</strong>：全部 <b>9 款</b> Qwen4-35B-A3B 热门量化（覆盖 <b>Unsloth Dynamic 2.0</b> / <b>ISTA-DASLab GSQ-RCO</b> / <b>Ora</b> 三大阵营，统一同份 11.52 GB PLE 分片）均直接对齐 106 GiB 原厂无损 <code>Qwen4-35B-A3B-BF16</code>（12 域 73,728 tokens）。当前帕累托前沿由 <b>Unsloth Dynamic 2.0</b> 全面领跑：16G 卡甜点 <b>UD-IQ2_S</b>（14.02 GB, KLD <b>0.07335</b>）与 <b>UD-Q2_K_XL</b>（16.16 GB, KLD <b>0.05772</b>）双双打穿同体积 GSQ-RCO 与 Ora；24G 档 <b>UD-Q4_K_M</b>（KLD <b>0.02192</b> / Top-1 <b>95.43%</b>）最接近原厂 BF16。`;
   } else if (STATE.tab === "glimmer_quants") {
     note.innerHTML = DATA.glimmer_anchor_is_bf16
       ? `<strong>✅ 原生 BF16 绝对基准（可立即公开发布）</strong>：全部 10 个 Glimmer-1.5 量化方案（含 <code>Q8_0</code> / <code>EXL3 3.5–2.5</code> / <code>Ora</code> / <code>GSQ-RCO</code> / <code>Q4_K</code>）均直接对齐 51.9 GiB 原厂无损 <code>Muse-Glimmer-1.5-30B-BF16.gguf</code>；横轴支持严格同口径切换 Solo / +DFlash2 显存与磁盘体积。`
