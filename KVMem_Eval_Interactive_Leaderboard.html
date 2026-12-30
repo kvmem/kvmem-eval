@@ -186,6 +186,19 @@
   .g-item h3 { margin: 0 0 6px; font-size: 13.5px; color: #0f172a; }
   .g-item ul { margin: 0; padding-left: 16px; }
   .g-item li { margin-bottom: 4px; }
+
+  .fam-group { display: flex; align-items: flex-start; gap: 8px; width: 100%; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px dashed #e2e8f0; }
+  .fam-group:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .fam-lbl { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-top: 1px; white-space: nowrap; }
+  .fam-lbl.glim { background: #ede9fe; color: #5b21b6; }
+  .fam-lbl.q4 { background: #dcfce7; color: #166534; }
+  .fam-lbl.q38 { background: #e0f2fe; color: #075985; }
+  .fam-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  tr.fam-sep td { background: #f1f5f9 !important; font-weight: 800; font-size: 12px; color: #0f172a; padding: 7px 12px; border-top: 1.5px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
+  .fam-tag { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 6px; margin-right: 6px; vertical-align: middle; }
+  .fam-tag.glim { background: #ede9fe; color: #5b21b6; }
+  .fam-tag.q4 { background: #dcfce7; color: #166534; }
+  .fam-tag.q38 { background: #e0f2fe; color: #075985; }
 </style>
 </head>
 <body>
@@ -810,11 +823,28 @@ function renderScatter() {
 function renderRadar() {
   const rows = DATA[STATE.tab];
   const picks = document.getElementById("radar-picks");
-  picks.innerHTML = rows.map(r => {
-    const on = STATE.selectedRadar.has(r.id);
-    const lbl = r.name;
-    return `<span class="rpick ${on ? "on" : ""}" data-id="${r.id}"><span class="dot" style="background:${r.color}"></span>${lbl}</span>`;
-  }).join("");
+  if (STATE.tab === "full_models") {
+    const famDefs = [
+      { key: "Glimmer-1.5", label: "✨ Glimmer-1.5", cls: "glim" },
+      { key: "Qwen4-MoE", label: "🔥 Qwen4-35B", cls: "q4" },
+      { key: "Qwen3.8-27B", label: "🧊 Qwen3.8-27B", cls: "q38" }
+    ];
+    picks.innerHTML = famDefs.map(fd => {
+      const frows = rows.filter(r => r.family === fd.key);
+      if (!frows.length) return "";
+      const pills = frows.map(r => {
+        const on = STATE.selectedRadar.has(r.id);
+        return `<span class="rpick ${on ? "on" : ""}" data-id="${r.id}"><span class="dot" style="background:${r.color}"></span>${r.name}</span>`;
+      }).join("");
+      return `<div class="fam-group"><span class="fam-lbl ${fd.cls}">${fd.label}</span><div class="fam-pills">${pills}</div></div>`;
+    }).join("");
+  } else {
+    picks.innerHTML = rows.map(r => {
+      const on = STATE.selectedRadar.has(r.id);
+      const lbl = r.name.replace("Qwen4-35B-A3B ", "").replace("Glimmer-1.5 ", "");
+      return `<span class="rpick ${on ? "on" : ""}" data-id="${r.id}"><span class="dot" style="background:${r.color}"></span>${lbl}</span>`;
+    }).join("");
+  }
   picks.querySelectorAll(".rpick").forEach(el => {
     el.onclick = () => {
       const id = el.getAttribute("data-id");
@@ -969,12 +999,17 @@ function renderTable(paretoIds) {
   });
 
   const tbody = document.querySelector("#data-table tbody");
-  tbody.innerHTML = rows.map(r => {
+  const renderRowHtml = r => {
     const star = paretoIds.has(r.id) ? `<span class="pareto-star">★ 帕累托最优</span>` : "";
+    const famBadge = STATE.tab === "full_models"
+      ? (r.family === "Glimmer-1.5" ? `<span class="fam-tag glim">Glimmer-1.5</span>`
+        : (r.family === "Qwen4-MoE" ? `<span class="fam-tag q4">Qwen4-35B</span>`
+          : `<span class="fam-tag q38">Qwen3.8-27B</span>`))
+      : "";
     return "<tr>" + cols.map((c, idx) => {
       const v = r[c.k];
       if (idx === 0) {
-        return `<td><span class="dot" style="background:${r.color};margin-right:6px;"></span><a class="repo-link" href="${r.url}" target="_blank" rel="noopener">${r.name} ↗</a>${star}</td>`;
+        return `<td><span class="dot" style="background:${r.color};margin-right:6px;"></span>${famBadge}<a class="repo-link" href="${r.url}" target="_blank" rel="noopener">${r.name} ↗</a>${star}</td>`;
       }
       if (v === null || v === undefined) return `<td style="color:#94a3b8">—</td>`;
       if (typeof v === "number") {
@@ -988,7 +1023,21 @@ function renderTable(paretoIds) {
       }
       return `<td>${v}</td>`;
     }).join("") + "</tr>";
-  }).join("");
+  };
+  if (STATE.tab === "full_models" && !STATE.sortCol) {
+    const famDefs = [
+      { key: "Glimmer-1.5", title: "✨ Glimmer-1.5-30B 系列（Dense 30B · llama.cpp）" },
+      { key: "Qwen4-MoE", title: "🔥 Qwen4-35B-A3B 系列（MoE 35B-A3B · PolyStrata / ninfer-serve）" },
+      { key: "Qwen3.8-27B", title: "🧊 Qwen3.8-27B 系列（Dense 27B · llama.cpp / ninfer-serve）" }
+    ];
+    tbody.innerHTML = famDefs.map(fd => {
+      const frows = rows.filter(r => r.family === fd.key);
+      if (!frows.length) return "";
+      return `<tr class="fam-sep"><td colspan="${cols.length}">${fd.title}（${frows.length} 款）</td></tr>` + frows.map(renderRowHtml).join("");
+    }).join("");
+  } else {
+    tbody.innerHTML = rows.map(renderRowHtml).join("");
+  }
 }
 
 function renderAll() {
