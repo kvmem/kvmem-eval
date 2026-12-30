@@ -1,7 +1,7 @@
 # KVMem-Eval：通用跨模型、跨量化与跨引擎标准化评测库
 
 > **在线交互式帕累托看板**：https://kvmem.github.io/kvmem-eval/  
-> **BF16 12 域参考文件仓（ModelScope）**：`kvmem/kvmem-eval-refs`  
+> **BF16 12 域参考文件仓（ModelScope）**：`KVMem/kvmem-eval-refs`  
 > **社区提交新量化结果（无需 KVMem）**：见 [CONTRIBUTING.md](CONTRIBUTING.md)  
 > **评测体系架构图**：https://kvmem.github.io/kvmem-eval/arch.html  
 > **完整 PDF 评测报告**：https://kvmem.github.io/kvmem-eval/KVMem_Eval_Report_V2.pdf  
@@ -15,7 +15,7 @@
 
 1. **下载原生 BF16 12 域 `.kld` 参考文件（免重跑 100GB+ BF16）**：
    ```bash
-   modelscope download --dataset kvmem/kvmem-eval-refs --include "Qwen4-35B-A3B-BF16/*" --local_dir ./refs
+   modelscope download --dataset KVMem/kvmem-eval-refs --include "Qwen4-35B-A3B-BF16/*" --local_dir ./refs
    ```
 2. **用你本地的 `llama-perplexity` 或 `basalt-bench` 一键跑分并生成标准 JSON**：
    ```bash

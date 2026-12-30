@@ -7,7 +7,7 @@
 
 ### 提交前自检（GitHub Actions 会自动二次校验）
 - [ ] 已使用官方 `artifacts/corpus_v2_12dom/`（未修改，SHA256 一致）
-- [ ] 已使用 ModelScope `kvmem/kvmem-eval-refs` 提供的原生 **BF16** `.kld` 参考文件
+- [ ] 已使用 ModelScope `KVMem/kvmem-eval-refs` 提供的原生 **BF16** `.kld` 参考文件
 - [ ] 提交文件由 `scripts/eval_kld_submit.py` 自动生成，位于 `submissions/<family>/<id>.json`
 - [ ] 包含权重溯源信息（`file_size_bytes`、`header_sha256`）与每域原始输出摘录（`raw_stdout_excerpt`）
 - [ ] 已在本地通过 `python3 scripts/validate_submissions.py`

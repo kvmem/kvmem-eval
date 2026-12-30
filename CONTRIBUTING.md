@@ -14,7 +14,7 @@
 pip install modelscope
 
 # 示例：下载 Qwen4-35B-A3B 的 12 域原生 BF16 参考 .kld 文件
-modelscope download --dataset kvmem/kvmem-eval-refs \
+modelscope download --dataset KVMem/kvmem-eval-refs \
   --include "Qwen4-35B-A3B-BF16/*" \
   --local_dir ./refs
 ```
