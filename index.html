@@ -738,7 +738,7 @@ function renderScatter() {
   for (const p of visPts) {
     const cx = sx(p.x), cy = sy(p.y);
     const isP = paretoIds.has(p.row.id);
-    const shortName = STATE.tab === "full_models" ? p.row.name.replace("Qwen4-35B-A3B ", "Qwen4 ") : p.row.name.replace("Qwen4-35B-A3B ", "").replace("Glimmer-1.5 ", "");
+    const shortName = p.row.name;
     if (isP) {
       html += `<circle cx="${cx}" cy="${cy}" r="12.5" fill="${p.row.color}" opacity="0.22"/>`;
     }
@@ -812,7 +812,7 @@ function renderRadar() {
   const picks = document.getElementById("radar-picks");
   picks.innerHTML = rows.map(r => {
     const on = STATE.selectedRadar.has(r.id);
-    const lbl = STATE.tab === "full_models" ? r.name : r.name.replace("Qwen4-35B-A3B ", "").replace("Glimmer-1.5 ", "");
+    const lbl = r.name;
     return `<span class="rpick ${on ? "on" : ""}" data-id="${r.id}"><span class="dot" style="background:${r.color}"></span>${lbl}</span>`;
   }).join("");
   picks.querySelectorAll(".rpick").forEach(el => {
