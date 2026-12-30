@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "id": "q4_ud_iq2s",
+  "family": "Qwen4-35B-A3B",
+  "name": "Qwen4-35B-A3B Unsloth UD-IQ2_S",
+  "format": "UD-IQ2_S (动态混合)",
+  "quant_method": "Unsloth Dynamic 2.0 (12-07 旧版)",
+  "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+  "color": "#22c55e",
+  "disk_gb": 14.02,
+  "vram_solo_gib": null,
+  "vram_df2_gib": null,
+  "df2_measured": true,
+  "df2_label": "Qwen4 MoE 自带 MTP，不挂 DFlash (+0G)",
+  "mmproj_gib": 0.0,
+  "mmproj_label": "无独立视觉头 (+0 GiB)",
+  "dec_solo": null,
+  "dec_df2": null,
+  "inference_engine": "PolyStrata",
+  "eval_engine": {
+    "name": "llama.cpp (llama-perplexity)",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "evaluated_at": "2026-12-29"
+  },
+  "provenance": {
+    "submitter": "kvmem-official"
+  },
+  "anchor": {
+    "model": "Qwen4-35B-A3B-BF16",
+    "label": "TRUE BF16 (106 GiB)",
+    "verified_bf16": true
+  },
+  "corpus": {
+    "version": "corpus_v2_12dom",
+    "bundle_sha256": "73942bcd213fc944c261b733e97e1576aa083c0d5493cf4dc52e7f787b860746"
+  },
+  "summary": {
+    "macro_kld": 0.07335,
+    "macro_top1": 91.18,
+    "heldout_kld": 0.06712,
+    "heldout_top1": 91.49,
+    "worst_kld": 0.18362,
+    "worst_top1": 81.99,
+    "delta_gap": -0.03737
+  },
+  "domains": {
+    "en_wiki": {
+      "kld": 0.14036,
+      "top1": 85.88,
+      "kld_err": 0.00388
+    },
+    "self_cot_trace": {
+      "kld": 0.06862,
+      "top1": 93.37,
+      "kld_err": 0.00229
+    },
+    "zh_tech_docs": {
+      "kld": 0.12145,
+      "top1": 84.63,
+      "kld_err": 0.002
+    },
+    "code_python_cpp": {
+      "kld": 0.05122,
+      "top1": 93.59,
+      "kld_err": 0.00189
+    },
+    "code_frontend_glsl": {
+      "kld": 0.03135,
+      "top1": 95.63,
+      "kld_err": 0.00098
+    },
+    "math_competition": {
+      "kld": 0.06827,
+      "top1": 93.11,
+      "kld_err": 0.00213
+    },
+    "science_phd_stem": {
+      "kld": 0.05342,
+      "top1": 91.83,
+      "kld_err": 0.00152
+    },
+    "tool_call_json": {
+      "kld": 0.01603,
+      "top1": 97.7,
+      "kld_err": 0.00108
+    },
+    "structured_tables_sql": {
+      "kld": 0.0228,
+      "top1": 95.63,
+      "kld_err": 0.00078
+    },
+    "long_ctx_retrieval": {
+      "kld": 0.09502,
+      "top1": 88.59,
+      "kld_err": 0.00288
+    },
+    "multilingual_cjk_eu": {
+      "kld": 0.18362,
+      "top1": 81.99,
+      "kld_err": 0.00322
+    },
+    "adversarial_minified_logs": {
+      "kld": 0.02805,
+      "top1": 92.21,
+      "kld_err": 0.00107
+    }
+  }
+}

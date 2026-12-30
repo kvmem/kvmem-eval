@@ -1,0 +1,67 @@
+name: Validate KLD Submissions
+
+on:
+  pull_request:
+    paths:
+      - 'submissions/**'
+      - 'schema/**'
+      - 'scripts/validate_submissions.py'
+      - 'scripts/build_leaderboard_from_submissions.py'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Detect changed submission files
+        id: changed
+        run: |
+          FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- 'submissions/*/*.json' | tr '\n' ' ')
+          echo "files=$FILES" >> "$GITHUB_OUTPUT"
+          echo "Changed submissions: $FILES"
+
+      - name: Validate submissions & generate PR preview
+        run: |
+          python3 scripts/validate_submissions.py \
+            --files ${{ steps.changed.outputs.files }} \
+            --pr-comment-out /tmp/pr_comment.md
+
+      - name: Dry-run leaderboard rebuild & JS syntax check
+        run: |
+          python3 scripts/build_leaderboard_from_submissions.py --out /tmp/index_preview.html
+          python3 -c '
+          import re, subprocess, tempfile
+          txt = open("/tmp/index_preview.html").read()
+          scripts = re.findall(r"<script>(.*?)</script>", txt, re.S)
+          with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+              f.write(scripts[-1])
+              p = f.name
+          r = subprocess.run(["node", "--check", p], capture_output=True, text=True)
+          assert r.returncode == 0, r.stderr
+          print("JS syntax check PASSED")
+          '
+
+      - name: Post verification table to PR
+        if: always() && hashFiles('/tmp/pr_comment.md') != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('/tmp/pr_comment.md', 'utf8');
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body
+            });

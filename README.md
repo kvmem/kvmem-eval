@@ -1,11 +1,37 @@
 # KVMem-Eval：通用跨模型、跨量化与跨引擎标准化评测库
 
-> **🌐 在线交互式帕累托看板**：https://kvmem.github.io/kvmem-eval/  
-> **🏗️ 评测体系架构图**：https://kvmem.github.io/kvmem-eval/arch.html  
-> **📄 完整 PDF 评测报告**：https://kvmem.github.io/kvmem-eval/KVMem_Eval_Report_V2.pdf  
-> **🔗 主项目仓库**：[kvmem/kvmem](https://github.com/kvmem/kvmem)
+> **在线交互式帕累托看板**：https://kvmem.github.io/kvmem-eval/  
+> **BF16 12 域参考文件仓（ModelScope）**：`kvmem/kvmem-eval-refs`  
+> **社区提交新量化结果（无需 KVMem）**：见 [CONTRIBUTING.md](CONTRIBUTING.md)  
+> **评测体系架构图**：https://kvmem.github.io/kvmem-eval/arch.html  
+> **完整 PDF 评测报告**：https://kvmem.github.io/kvmem-eval/KVMem_Eval_Report_V2.pdf  
+> **主项目仓库**：[kvmem/kvmem](https://github.com/kvmem/kvmem)
 
-**KVMem-Eval** 是一套面向 **KVMem 推理系统（`llama.cpp` GGUF/EXL3、`NInfer`/PolyStrata、`vLLM`、`ExLlamaV3`）** 的通用标准化评测框架，兼顾**顶会/社区权威性 × 多领域量化偏向诊断 × 评测效率分层**。
+**KVMem-Eval** 是一套面向社区开放的第三方量化保真度与跨引擎评测框架，**不强制依赖 KVMem**——无论你使用 `llama.cpp`、`PolyStrata`、`Basalt (STQ)`、`ik_llama.cpp` 还是 `ExLlamaV3`，都可以直接基于我们托管在 ModelScope 的 **原生 BF16 12 域参考 logits** 跑出严格同口径的 KLD / Top-1 / 最差单域短板数据，并通过 GitHub PR 自动合入线上帕累托看板。
+
+---
+
+## 快速参与：3 步提交你的量化评测结果（PR 自动校验并上线）
+
+1. **下载原生 BF16 12 域 `.kld` 参考文件（免重跑 100GB+ BF16）**：
+   ```bash
+   modelscope download --dataset kvmem/kvmem-eval-refs --include "Qwen4-35B-A3B-BF16/*" --local_dir ./refs
+   ```
+2. **用你本地的 `llama-perplexity` 或 `basalt-bench` 一键跑分并生成标准 JSON**：
+   ```bash
+   python3 scripts/eval_kld_submit.py \
+     --family Qwen4-35B-A3B --id q4_my_quant --name "Qwen4-35B-A3B MyQuant" \
+     --format "MyQuant 3.0bpw" --quant-method "MyQuant v1" \
+     --url "https://huggingface.co/org/repo" --inference-engine "PolyStrata" \
+     --eval-engine llama.cpp --bin /path/to/llama-perplexity \
+     --model /path/to/model.gguf --ref-dir ./refs/Qwen4-35B-A3B-BF16
+   ```
+3. **本地自检并提交 PR**（GitHub Actions 自动校验 12 域数学一致性并生成帕累托对比表，合并后自动更新看板）：
+   ```bash
+   python3 scripts/validate_submissions.py
+   ```
+
+完整细则与防造假校验规范见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [schema/kld_submission.schema.json](schema/kld_submission.schema.json)。
 
 ---
 

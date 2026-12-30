@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "id": "glim_q8_0",
+  "family": "Glimmer-1.5-30B",
+  "name": "Glimmer-1.5 Q8_0 (近无损)",
+  "format": "Q8_0 (8.5bpw)",
+  "quant_method": "Q8_0 (8.5bpw)",
+  "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+  "color": "#059669",
+  "disk_gb": 27.58,
+  "vram_solo_gib": 27.33,
+  "vram_df2_gib": 29.29,
+  "df2_measured": true,
+  "df2_label": "Glimmer EXL3 2.8bpw DFlash2 (1.33 GiB, n=5)",
+  "mmproj_gib": 1.91,
+  "mmproj_label": "Glimmer mmproj-Q8_0 (1.91 GiB)",
+  "dec_solo": 35.3,
+  "dec_df2": 103.1,
+  "inference_engine": "llama.cpp",
+  "eval_engine": {
+    "name": "llama.cpp (llama-perplexity)",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "evaluated_at": "2026-12-27"
+  },
+  "provenance": {
+    "submitter": "kvmem-official"
+  },
+  "anchor": {
+    "model": "Muse-Glimmer-1.5-30B-BF16.gguf",
+    "label": "原生 BF16 真基准 (51.9 GiB)",
+    "verified_bf16": true
+  },
+  "corpus": {
+    "version": "corpus_v2_12dom",
+    "bundle_sha256": "73942bcd213fc944c261b733e97e1576aa083c0d5493cf4dc52e7f787b860746"
+  },
+  "summary": {
+    "macro_kld": 0.00058,
+    "macro_top1": 99.17,
+    "heldout_kld": 0.00059,
+    "heldout_top1": 99.15,
+    "worst_kld": 0.00101,
+    "worst_top1": 98.23,
+    "delta_gap": 5e-05
+  },
+  "domains": {
+    "en_wiki": {
+      "kld": 0.00076,
+      "top1": 98.92
+    },
+    "self_cot_trace": {
+      "kld": 0.00032,
+      "top1": 99.64
+    },
+    "zh_tech_docs": {
+      "kld": 0.001,
+      "top1": 98.82
+    },
+    "code_python_cpp": {
+      "kld": 0.00056,
+      "top1": 99.28
+    },
+    "code_frontend_glsl": {
+      "kld": 0.0004,
+      "top1": 99.54
+    },
+    "math_competition": {
+      "kld": 0.00039,
+      "top1": 99.61
+    },
+    "science_phd_stem": {
+      "kld": 0.00037,
+      "top1": 99.41
+    },
+    "tool_call_json": {
+      "kld": 0.00026,
+      "top1": 99.48
+    },
+    "structured_tables_sql": {
+      "kld": 0.00018,
+      "top1": 99.74
+    },
+    "long_ctx_retrieval": {
+      "kld": 0.00077,
+      "top1": 99.12
+    },
+    "multilingual_cjk_eu": {
+      "kld": 0.00098,
+      "top1": 98.23
+    },
+    "adversarial_minified_logs": {
+      "kld": 0.00101,
+      "top1": 98.3
+    }
+  }
+}

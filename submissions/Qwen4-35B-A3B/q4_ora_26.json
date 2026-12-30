@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "id": "q4_ora_26",
+  "family": "Qwen4-35B-A3B",
+  "name": "Qwen4-35B-A3B Ora 2.6bpw",
+  "format": "Ora 2.6bpw (GGUF+PLE)",
+  "quant_method": "Ora 后训练量化",
+  "url": "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+  "color": "#ec4899",
+  "disk_gb": 11.9,
+  "vram_solo_gib": 13.22,
+  "vram_df2_gib": null,
+  "df2_measured": true,
+  "df2_label": "Qwen4 MoE 自带 MTP，不挂 DFlash (+0G)",
+  "mmproj_gib": 0.0,
+  "mmproj_label": "无独立视觉头 (+0 GiB)",
+  "dec_solo": null,
+  "dec_df2": null,
+  "inference_engine": "PolyStrata",
+  "eval_engine": {
+    "name": "llama.cpp (llama-perplexity)",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "evaluated_at": "2026-12-29"
+  },
+  "provenance": {
+    "submitter": "kvmem-official"
+  },
+  "anchor": {
+    "model": "Qwen4-35B-A3B-BF16",
+    "label": "TRUE BF16 (106 GiB)",
+    "verified_bf16": true
+  },
+  "corpus": {
+    "version": "corpus_v2_12dom",
+    "bundle_sha256": "73942bcd213fc944c261b733e97e1576aa083c0d5493cf4dc52e7f787b860746"
+  },
+  "summary": {
+    "macro_kld": 0.14988,
+    "macro_top1": 87.95,
+    "heldout_kld": 0.13924,
+    "heldout_top1": 88.4,
+    "worst_kld": 0.41142,
+    "worst_top1": 74.87,
+    "delta_gap": -0.06385
+  },
+  "domains": {
+    "en_wiki": {
+      "kld": 0.2719,
+      "top1": 80.56
+    },
+    "self_cot_trace": {
+      "kld": 0.13428,
+      "top1": 90.9
+    },
+    "zh_tech_docs": {
+      "kld": 0.24582,
+      "top1": 79.31
+    },
+    "code_python_cpp": {
+      "kld": 0.09938,
+      "top1": 91.55
+    },
+    "code_frontend_glsl": {
+      "kld": 0.06623,
+      "top1": 93.85
+    },
+    "math_competition": {
+      "kld": 0.14089,
+      "top1": 90.42
+    },
+    "science_phd_stem": {
+      "kld": 0.10207,
+      "top1": 88.99
+    },
+    "tool_call_json": {
+      "kld": 0.03289,
+      "top1": 96.89
+    },
+    "structured_tables_sql": {
+      "kld": 0.04105,
+      "top1": 93.81
+    },
+    "long_ctx_retrieval": {
+      "kld": 0.18905,
+      "top1": 84.3
+    },
+    "multilingual_cjk_eu": {
+      "kld": 0.41142,
+      "top1": 74.87
+    },
+    "adversarial_minified_logs": {
+      "kld": 0.06362,
+      "top1": 90.01
+    }
+  }
+}

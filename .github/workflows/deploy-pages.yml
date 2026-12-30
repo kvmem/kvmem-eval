@@ -1,0 +1,45 @@
+name: Auto-Deploy Interactive Leaderboard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'submissions/**'
+      - 'schema/**'
+      - 'KVMem_Eval_Interactive_Leaderboard.html'
+      - 'scripts/build_leaderboard_from_submissions.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate all submissions
+        run: python3 scripts/validate_submissions.py
+
+      - name: Rebuild leaderboard HTML from submissions/
+        run: python3 scripts/build_leaderboard_from_submissions.py --out /tmp/index.html
+
+      - name: Publish index.html to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git checkout gh-pages
+          cp /tmp/index.html index.html
+          if git diff --quiet index.html; then
+            echo "No changes to index.html; skipping push."
+          else
+            git add index.html
+            git commit -m "Auto-publish leaderboard from main (${GITHUB_SHA::7})"
+            git push origin gh-pages
+          fi

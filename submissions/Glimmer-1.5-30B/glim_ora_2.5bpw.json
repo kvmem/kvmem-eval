@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "glim_ora_2.5bpw",
+  "family": "Glimmer-1.5-30B",
+  "name": "Glimmer-1.5 Ora 2.5bpw",
+  "format": "Ora 2.5bpw",
+  "quant_method": "Ora 2.5bpw",
+  "url": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF",
+  "color": "#ec4899",
+  "disk_gb": 8.27,
+  "vram_solo_gib": 8.96,
+  "vram_df2_gib": 10.91,
+  "df2_measured": true,
+  "df2_label": "Glimmer EXL3 2.8bpw DFlash2 (1.33 GiB, n=5)",
+  "mmproj_gib": 1.91,
+  "mmproj_label": "Glimmer mmproj-Q8_0 (1.91 GiB)",
+  "dec_solo": 42.9,
+  "dec_df2": 58.5,
+  "inference_engine": "llama.cpp",
+  "eval_engine": {
+    "name": "llama.cpp (llama-perplexity)",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "evaluated_at": "2026-12-27"
+  },
+  "provenance": {
+    "submitter": "kvmem-official"
+  },
+  "anchor": {
+    "model": "Muse-Glimmer-1.5-30B-BF16.gguf",
+    "label": "原生 BF16 真基准 (51.9 GiB)",
+    "verified_bf16": true
+  },
+  "corpus": {
+    "version": "corpus_v2_12dom",
+    "bundle_sha256": "73942bcd213fc944c261b733e97e1576aa083c0d5493cf4dc52e7f787b860746"
+  },
+  "summary": {
+    "macro_kld": 0.13383,
+    "macro_top1": 88.79,
+    "heldout_kld": 0.13043,
+    "heldout_top1": 89.04,
+    "worst_kld": 0.55263,
+    "worst_top1": 70.78,
+    "delta_gap": -0.02036
+  },
+  "domains": {
+    "en_wiki": {
+      "kld": 0.2532,
+      "top1": 81.21
+    },
+    "self_cot_trace": {
+      "kld": 0.04839,
+      "top1": 93.86
+    },
+    "zh_tech_docs": {
+      "kld": 0.19358,
+      "top1": 83.07
+    },
+    "code_python_cpp": {
+      "kld": 0.07216,
+      "top1": 91.83
+    },
+    "code_frontend_glsl": {
+      "kld": 0.08398,
+      "top1": 92.75
+    },
+    "math_competition": {
+      "kld": 0.07264,
+      "top1": 93.07
+    },
+    "science_phd_stem": {
+      "kld": 0.06021,
+      "top1": 92.35
+    },
+    "tool_call_json": {
+      "kld": 0.0405,
+      "top1": 95.72
+    },
+    "structured_tables_sql": {
+      "kld": 0.03215,
+      "top1": 95.82
+    },
+    "long_ctx_retrieval": {
+      "kld": 0.11481,
+      "top1": 87.84
+    },
+    "multilingual_cjk_eu": {
+      "kld": 0.55263,
+      "top1": 70.78
+    },
+    "adversarial_minified_logs": {
+      "kld": 0.08169,
+      "top1": 87.22
+    }
+  },
+  "v22_hard_avg": 71.5,
+  "v22_rt40": 97.5,
+  "v22_aime30": 73.33,
+  "v22_math_l5": 66.67,
+  "v22_stem80": 86.25,
+  "v22_code": 47.5
+}

@@ -1,0 +1,49 @@
+{
+  "corpus": {
+    "version": "corpus_v2_12dom",
+    "local_dir": "artifacts/corpus_v2_12dom",
+    "bundle_sha256": "73942bcd213fc944c261b733e97e1576aa083c0d5493cf4dc52e7f787b860746",
+    "anchor_domains": ["en_wiki", "self_cot_trace"],
+    "heldout_domains": [
+      "zh_tech_docs",
+      "code_python_cpp",
+      "code_frontend_glsl",
+      "math_competition",
+      "science_phd_stem",
+      "tool_call_json",
+      "structured_tables_sql",
+      "long_ctx_retrieval",
+      "multilingual_cjk_eu",
+      "adversarial_minified_logs"
+    ]
+  },
+  "modelscope_ref_repo": "kvmem/kvmem-eval-refs",
+  "families": {
+    "Glimmer-1.5-30B": {
+      "leaderboard_tab": "glimmer_quants",
+      "anchor_model": "Muse-Glimmer-1.5-30B-BF16.gguf",
+      "anchor_label": "原生 BF16 真基准 (51.9 GiB)",
+      "modelscope_subdir": "Muse-Glimmer-1.5-30B-BF16",
+      "default_inference_engine": "llama.cpp",
+      "extra_llama_args": ["-c", "2048", "--chunks", "12", "-ngl", "99", "-fa", "on"],
+      "vram_df2_default_label": "Glimmer EXL3 2.8bpw DFlash2 (1.33 GiB, n=5)",
+      "mmproj_default_gib": 1.91,
+      "mmproj_default_label": "Glimmer mmproj-Q8_0 (1.91 GiB)"
+    },
+    "Qwen4-35B-A3B": {
+      "leaderboard_tab": "qwen4_bf16",
+      "anchor_model": "Qwen4-35B-A3B-BF16",
+      "anchor_label": "TRUE BF16 (106 GiB)",
+      "modelscope_subdir": "Qwen4-35B-A3B-BF16",
+      "default_inference_engine": "PolyStrata",
+      "extra_llama_args": [
+        "-c", "2048", "--chunks", "12", "-ngl", "99", "-fa", "on",
+        "-ot", "per_layer_token_embd=CPU",
+        "--override-kv", "tokenizer.ggml.pre=str:qwen2"
+      ],
+      "vram_df2_default_label": "Qwen4 MoE 自带 MTP，不挂 DFlash (+0G)",
+      "mmproj_default_gib": 0.0,
+      "mmproj_default_label": "无独立视觉头 (+0 GiB)"
+    }
+  }
+}

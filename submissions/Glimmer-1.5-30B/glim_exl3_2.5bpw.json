@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "glim_exl3_2.5bpw",
+  "family": "Glimmer-1.5-30B",
+  "name": "Glimmer-1.5 EXL3 2.5bpw",
+  "format": "EXL3 2.5bpw",
+  "quant_method": "EXL3 2.5bpw",
+  "url": "https://huggingface.co/Honkware/Muse-Glimmer-1.5-30B-exl3-2.5bpw",
+  "color": "#0ea5e9",
+  "disk_gb": 10.81,
+  "vram_solo_gib": 9.44,
+  "vram_df2_gib": 11.81,
+  "df2_measured": true,
+  "df2_label": "Glimmer EXL3 2.8bpw DFlash2 (1.33 GiB, n=5)",
+  "mmproj_gib": 1.91,
+  "mmproj_label": "Glimmer mmproj-Q8_0 (1.91 GiB)",
+  "dec_solo": 44.5,
+  "dec_df2": 87.9,
+  "inference_engine": "llama.cpp",
+  "eval_engine": {
+    "name": "llama.cpp (llama-perplexity)",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "evaluated_at": "2026-12-27"
+  },
+  "provenance": {
+    "submitter": "kvmem-official"
+  },
+  "anchor": {
+    "model": "Muse-Glimmer-1.5-30B-BF16.gguf",
+    "label": "原生 BF16 真基准 (51.9 GiB)",
+    "verified_bf16": true
+  },
+  "corpus": {
+    "version": "corpus_v2_12dom",
+    "bundle_sha256": "73942bcd213fc944c261b733e97e1576aa083c0d5493cf4dc52e7f787b860746"
+  },
+  "summary": {
+    "macro_kld": 0.04646,
+    "macro_top1": 93.01,
+    "heldout_kld": 0.04552,
+    "heldout_top1": 93.03,
+    "worst_kld": 0.13091,
+    "worst_top1": 85.52,
+    "delta_gap": -0.0056
+  },
+  "domains": {
+    "en_wiki": {
+      "kld": 0.06585,
+      "top1": 90.95
+    },
+    "self_cot_trace": {
+      "kld": 0.03639,
+      "top1": 94.84
+    },
+    "zh_tech_docs": {
+      "kld": 0.07177,
+      "top1": 88.56
+    },
+    "code_python_cpp": {
+      "kld": 0.03421,
+      "top1": 94.12
+    },
+    "code_frontend_glsl": {
+      "kld": 0.04165,
+      "top1": 95.36
+    },
+    "math_competition": {
+      "kld": 0.04151,
+      "top1": 94.77
+    },
+    "science_phd_stem": {
+      "kld": 0.02788,
+      "top1": 94.28
+    },
+    "tool_call_json": {
+      "kld": 0.01583,
+      "top1": 97.55
+    },
+    "structured_tables_sql": {
+      "kld": 0.01253,
+      "top1": 97.58
+    },
+    "long_ctx_retrieval": {
+      "kld": 0.04826,
+      "top1": 91.47
+    },
+    "multilingual_cjk_eu": {
+      "kld": 0.13091,
+      "top1": 85.52
+    },
+    "adversarial_minified_logs": {
+      "kld": 0.0307,
+      "top1": 91.11
+    }
+  },
+  "v22_hard_avg": 72.5,
+  "v22_rt40": 97.5,
+  "v22_aime30": 80.0,
+  "v22_math_l5": 65.0,
+  "v22_stem80": 87.5,
+  "v22_code": 42.5
+}

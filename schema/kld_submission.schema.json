@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kvmem.github.io/kvmem-eval/schema/kld_submission.schema.json",
+  "title": "KVMem-Eval Community KLD/Top-1 Submission",
+  "description": "Standardized submission format for 12-domain native-BF16 KLD & Top-1 fidelity evaluations.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "id",
+    "family",
+    "name",
+    "format",
+    "quant_method",
+    "url",
+    "disk_gb",
+    "inference_engine",
+    "eval_engine",
+    "anchor",
+    "corpus",
+    "summary",
+    "domains"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]{2,64}$",
+      "description": "Unique lowercase identifier, e.g. q4_ud_q4kxl or glim_exl3_3.5bpw."
+    },
+    "family": {
+      "type": "string",
+      "enum": ["Qwen4-35B-A3B", "Glimmer-1.5-30B"],
+      "description": "Registered base model family from schema/families.json."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 100
+    },
+    "format": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60
+    },
+    "quant_method": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80,
+      "description": "Exact quantization / calibration method and version, e.g. 'Unsloth Dynamic v3.5 (12-28)' or 'STQ PAIR1 v8 (v3)'."
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://(huggingface\\.co|modelscope\\.cn)/.+",
+      "description": "Public HuggingFace or ModelScope repository URL."
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "disk_gb": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 200,
+      "description": "Actual model weight file size on disk in GB (excluding shared CPU-offloaded PLE table if applicable)."
+    },
+    "vram_solo_gib": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 200,
+      "description": "Measured peak GPU VRAM (GiB) without draft head. Leave null if not measured — never estimate."
+    },
+    "vram_df2_gib": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 200,
+      "description": "Measured peak GPU VRAM (GiB) with draft head. Leave null if not applicable or not measured."
+    },
+    "df2_measured": {
+      "type": "boolean"
+    },
+    "df2_label": {
+      "type": "string"
+    },
+    "mmproj_gib": {
+      "type": "number",
+      "minimum": 0
+    },
+    "mmproj_label": {
+      "type": "string"
+    },
+    "dec_solo": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "dec_df2": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "inference_engine": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40,
+      "description": "Target inference engine used by end users (e.g. llama.cpp, PolyStrata, Basalt, ExLlamaV3, ik_llama.cpp)."
+    },
+    "eval_engine": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 2 },
+        "version": { "type": "string" },
+        "cli_cmd": { "type": "string" },
+        "gpu": { "type": "string" },
+        "evaluated_at": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Verifiable weight & commit provenance to prevent version mix-ups.",
+      "properties": {
+        "repo_id": { "type": "string" },
+        "filename": { "type": "string" },
+        "hf_commit_sha": { "type": "string" },
+        "file_size_bytes": { "type": "integer", "minimum": 1 },
+        "header_sha256": { "type": "string" },
+        "submitter": { "type": "string" }
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "required": ["model", "verified_bf16"],
+      "properties": {
+        "model": { "type": "string" },
+        "label": { "type": "string" },
+        "verified_bf16": { "type": "boolean" },
+        "ref_manifest_sha256": { "type": "string" }
+      }
+    },
+    "corpus": {
+      "type": "object",
+      "required": ["version", "bundle_sha256"],
+      "properties": {
+        "version": { "type": "string", "const": "corpus_v2_12dom" },
+        "bundle_sha256": {
+          "type": "string",
+          "const": "73942bcd213fc944c261b733e97e1576aa083c0d5493cf4dc52e7f787b860746"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "macro_kld",
+        "macro_top1",
+        "heldout_kld",
+        "heldout_top1",
+        "worst_kld",
+        "worst_top1"
+      ],
+      "properties": {
+        "macro_kld": { "type": "number", "minimum": 0, "maximum": 5 },
+        "macro_top1": { "type": "number", "minimum": 0, "maximum": 100 },
+        "heldout_kld": { "type": "number", "minimum": 0, "maximum": 5 },
+        "heldout_top1": { "type": "number", "minimum": 0, "maximum": 100 },
+        "worst_kld": { "type": "number", "minimum": 0, "maximum": 10 },
+        "worst_top1": { "type": "number", "minimum": 0, "maximum": 100 },
+        "delta_gap": { "type": "number" }
+      }
+    },
+    "domains": {
+      "type": "object",
+      "required": [
+        "en_wiki",
+        "self_cot_trace",
+        "zh_tech_docs",
+        "code_python_cpp",
+        "code_frontend_glsl",
+        "math_competition",
+        "science_phd_stem",
+        "tool_call_json",
+        "structured_tables_sql",
+        "long_ctx_retrieval",
+        "multilingual_cjk_eu",
+        "adversarial_minified_logs"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9_]+$": {
+          "type": "object",
+          "required": ["kld", "top1"],
+          "properties": {
+            "kld": { "type": "number", "minimum": 0, "maximum": 10 },
+            "kld_err": { "type": ["number", "null"], "minimum": 0 },
+            "top1": { "type": "number", "minimum": 0, "maximum": 100 },
+            "top1_err": { "type": ["number", "null"], "minimum": 0 },
+            "ppl_ratio": { "type": ["number", "null"], "minimum": 0 },
+            "raw_stdout_excerpt": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

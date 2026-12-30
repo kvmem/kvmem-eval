@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "id": "glim_coder393_q3_lynn",
+  "family": "Glimmer-1.5-30B",
+  "name": "Glimmer-1.5 Q3_LynnStyle",
+  "format": "Q3_LynnStyle",
+  "quant_method": "Q3_LynnStyle",
+  "url": "https://huggingface.co/models?search=Muse-Glimmer-1.5-30B",
+  "color": "#f59e0b",
+  "disk_gb": 12.87,
+  "vram_solo_gib": 13.25,
+  "vram_df2_gib": 15.21,
+  "df2_measured": true,
+  "df2_label": "Glimmer EXL3 2.8bpw DFlash2 (1.33 GiB, n=5)",
+  "mmproj_gib": 1.91,
+  "mmproj_label": "Glimmer mmproj-Q8_0 (1.91 GiB)",
+  "dec_solo": 43.1,
+  "dec_df2": 106.7,
+  "inference_engine": "llama.cpp",
+  "eval_engine": {
+    "name": "llama.cpp (llama-perplexity)",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "evaluated_at": "2026-12-27"
+  },
+  "provenance": {
+    "submitter": "kvmem-official"
+  },
+  "anchor": {
+    "model": "Muse-Glimmer-1.5-30B-BF16.gguf",
+    "label": "原生 BF16 真基准 (51.9 GiB)",
+    "verified_bf16": true
+  },
+  "corpus": {
+    "version": "corpus_v2_12dom",
+    "bundle_sha256": "73942bcd213fc944c261b733e97e1576aa083c0d5493cf4dc52e7f787b860746"
+  },
+  "summary": {
+    "macro_kld": 0.03114,
+    "macro_top1": 93.96,
+    "heldout_kld": 0.0293,
+    "heldout_top1": 94.19,
+    "worst_kld": 0.08512,
+    "worst_top1": 86.89,
+    "delta_gap": -0.011
+  },
+  "domains": {
+    "en_wiki": {
+      "kld": 0.05724,
+      "top1": 89.84
+    },
+    "self_cot_trace": {
+      "kld": 0.02337,
+      "top1": 95.85
+    },
+    "zh_tech_docs": {
+      "kld": 0.05076,
+      "top1": 90.92
+    },
+    "code_python_cpp": {
+      "kld": 0.01969,
+      "top1": 95.82
+    },
+    "code_frontend_glsl": {
+      "kld": 0.02014,
+      "top1": 96.21
+    },
+    "math_competition": {
+      "kld": 0.02424,
+      "top1": 96.18
+    },
+    "science_phd_stem": {
+      "kld": 0.01785,
+      "top1": 95.46
+    },
+    "tool_call_json": {
+      "kld": 0.01227,
+      "top1": 97.81
+    },
+    "structured_tables_sql": {
+      "kld": 0.00987,
+      "top1": 97.42
+    },
+    "long_ctx_retrieval": {
+      "kld": 0.03018,
+      "top1": 93.79
+    },
+    "multilingual_cjk_eu": {
+      "kld": 0.08512,
+      "top1": 86.89
+    },
+    "adversarial_minified_logs": {
+      "kld": 0.02293,
+      "top1": 91.37
+    }
+  }
+}
