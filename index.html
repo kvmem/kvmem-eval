@@ -6,199 +6,287 @@
 <title>KVMem-Eval v2.3 交互式第三方量化与跨模型帕累托看板</title>
 <style>
   :root {
-    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --line: #e2e8f0;
-    --blue: #0284c7; --green: #059669; --amber: #d97706; --red: #dc2626; --purple: #7c3aed;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --surface-3: #f8fafc;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --accent: #0f172a;
+    --blue: #0369a1;
+    --green: #047857;
+    --amber: #b45309;
+    --red: #b91c1c;
+    --radius: 10px;
+    --radius-sm: 6px;
   }
   * { box-sizing: border-box; }
+  html { scrollbar-gutter: stable; overflow-y: scroll; }
   body {
-    margin: 0; padding: 24px 28px 48px; background: var(--bg); color: var(--ink);
-    font-family: "PingFang SC", "Hiragino Sans GB", "Inter", -apple-system, sans-serif;
-    line-height: 1.5;
+    margin: 0; padding: 28px 28px 56px;
+    background: var(--bg); color: var(--ink);
+    font-family: "Inter", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px; line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1380px; margin: 0 auto; }
+  .wrap { max-width: 1360px; margin: 0 auto; }
+
+  /* Unified 14px SVG icons */
+  .ic {
+    width: 14px; height: 14px; display: inline-block; vertical-align: -2px;
+    stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  /* Flat editorial header (no gradient, no glow) */
   .hero {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 58%, #0369a1 100%);
-    color: #fff; border-radius: 16px; padding: 22px 28px; margin-bottom: 18px;
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;
   }
-  .hero h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.2px; }
-  .hero .sub { font-size: 13.5px; color: #bae6fd; margin: 0; }
-  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .hero h1 { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .hero .sub { font-size: 13px; color: var(--muted); margin: 0; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .pill {
-    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; color: #f8fafc;
+    background: var(--surface-2); color: var(--ink-2);
+    border-radius: var(--radius-sm); padding: 4px 10px;
+    font-size: 12px; font-weight: 600;
   }
-  .hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
   .hero-btn {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.34);
-    color: #fff; text-decoration: none; font-size: 12.2px; font-weight: 700;
-    padding: 5px 12px; border-radius: 8px; transition: all 0.14s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 32px; padding: 0 12px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    color: var(--ink-2); background: transparent; border: 1px solid transparent;
+    transition: background 0.12s ease, color 0.12s ease;
   }
-  .hero-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
-  .hero-btn.primary { background: #38bdf8; border-color: #7dd3fc; color: #0f172a; }
-  .hero-btn.primary:hover { background: #7dd3fc; }
-  .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .hero-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .hero-btn.primary {
+    background: var(--accent); color: #ffffff; border-color: var(--accent);
+  }
+  .hero-btn.primary:hover { background: #1e293b; color: #ffffff; }
+
+  /* Primary navigation tabs (flat segmented bar, no glow) */
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--line); padding-bottom: 12px;
+  }
   .tab-btn {
-    border: 1.5px solid var(--line); background: var(--card); color: var(--muted);
-    padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
-    transition: all 0.16s ease;
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 36px; padding: 0 14px; border-radius: var(--radius-sm);
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
   }
-  .tab-btn:hover { border-color: var(--blue); color: var(--ink); }
-  .tab-btn.active {
-    background: #0f172a; color: #fff; border-color: #0f172a;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+  .tab-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .tab-btn.active { background: var(--accent); color: #ffffff; }
+  .badge-ok, .badge-warn {
+    padding: 1px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-left: 2px;
   }
-  .badge-ok { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-left: 6px; }
-  .badge-warn { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-left: 6px; }
+  .badge-ok { background: #ecfdf5; color: #065f46; }
+  .badge-warn { background: #fffbeb; color: #92400e; }
+  .tab-btn.active .badge-ok, .tab-btn.active .badge-warn {
+    background: rgba(255, 255, 255, 0.16); color: #f8fafc;
+  }
+
+  /* Unified flat configuration & control bars (no nested borders) */
+  .table-cfg {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 20px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;
+  }
+  .cfg-head {
+    width: 100%; font-size: 13px; font-weight: 700; color: var(--ink);
+    display: flex; align-items: center; gap: 6px; margin-bottom: 2px;
+  }
+  .cfg-banner { width: 100%; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .cfg-mini-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .cfg-mini-tbl th {
+    text-align: left; color: var(--muted); font-weight: 600; padding: 6px 10px;
+    background: var(--surface-3); border-bottom: 1px solid var(--line);
+  }
+  .cfg-mini-tbl td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; color: var(--ink-2); }
+  .cfg-mini-tbl tr:last-child td { border-bottom: none; }
+  .tag-on, .tag-off, .tag-real, .tag-est {
+    display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: 600;
+  }
+  .tag-on { background: #e0f2fe; color: #075985; }
+  .tag-off { background: var(--surface-2); color: var(--muted); }
+  .tag-real { background: #ecfdf5; color: #065f46; }
+  .tag-est { background: #fffbeb; color: #92400e; }
 
   .controls {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 14px 18px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px 20px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center;
   }
   .ctrl-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .ctrl-label { font-size: 12.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .ctrl-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  /* Unified control sizing: 30px height for all selects, segmented buttons, and action buttons */
   select {
-    padding: 7px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #fff;
-    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    height: 30px; padding: 0 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong); background: var(--surface);
+    font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer;
   }
-  .seg { display: inline-flex; border: 1.5px solid #cbd5e1; border-radius: 9px; overflow: hidden; }
+  select:focus { outline: 2px solid #cbd5e1; outline-offset: 1px; }
+  .seg {
+    display: inline-flex; background: var(--surface-2); padding: 2px;
+    border-radius: var(--radius-sm); gap: 2px;
+  }
   .seg button {
-    border: none; background: #fff; padding: 6px 12px; font-size: 12.5px; font-weight: 700;
-    color: var(--muted); cursor: pointer;
+    height: 26px; padding: 0 10px; border: none; border-radius: 4px;
+    background: transparent; font-size: 12px; font-weight: 600;
+    color: var(--muted); cursor: pointer; transition: background 0.12s ease, color 0.12s ease;
   }
-  .seg button.active { background: var(--blue); color: #fff; }
-  .chk { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: #334155; cursor: pointer; }
+  .seg button:hover { color: var(--ink); }
+  .seg button.active { background: var(--accent); color: #ffffff; }
+  .chk { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--ink-2); cursor: pointer; }
 
   .grid-2 { display: grid; grid-template-columns: 1.48fr 1fr; gap: 16px; margin-bottom: 16px; }
   @media (max-width: 1080px) { .grid-2 { grid-template-columns: 1fr; } }
 
+  /* Clean flat cards (single border, no shadow, no nested inner boxes) */
   .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 18px 20px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); position: relative;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; position: relative;
   }
-  .card h2 { margin: 0 0 4px; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  .card .hint { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+  .card h2 {
+    margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--ink);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .card .hint { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
   .zoom-bar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
-    padding: 6px 12px; margin-bottom: 10px; font-size: 12px; color: #475569;
+    background: var(--surface-3); border-radius: var(--radius-sm);
+    padding: 6px 10px; margin-bottom: 10px; font-size: 12px; color: var(--muted);
   }
   .z-btn {
-    border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 7px;
-    padding: 4px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-    transition: all 0.12s ease; white-space: nowrap;
+    height: 26px; padding: 0 10px; border-radius: 4px;
+    border: 1px solid var(--line-strong); background: var(--surface);
+    color: var(--ink-2); font-size: 12px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
   }
-  .z-btn:hover { border-color: var(--blue); color: var(--blue); background: #f0f9ff; }
-  .z-btn.z-reset.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-  .z-btn.z-reset:not(.active) { color: #94a3b8; }
-  svg.chart { width: 100%; height: auto; display: block; overflow: visible; user-select: none; }
-  svg.chart.tool-pan { cursor: grab; }
-  svg.chart.tool-pan.dragging { cursor: grabbing; }
-  .tooltip {
-    position: fixed; pointer-events: none; z-index: 999; display: none;
-    background: rgba(15, 23, 42, 0.96); color: #f8fafc; border-radius: 10px;
-    padding: 10px 13px; font-size: 12.5px; max-width: 310px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25); border: 1px solid rgba(255,255,255,0.14);
-  }
-  .tooltip .tt-title { font-weight: 800; font-size: 13.5px; color: #38bdf8; margin-bottom: 4px; }
-  .tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; }
+  .z-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .z-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  #scatter-svg { cursor: grab; user-select: none; }
+  #scatter-svg.dragging { cursor: grabbing; }
 
+  .svg-box { width: 100%; overflow: visible; }
+  svg { width: 100%; height: auto; display: block; }
+
+  /* Flat tonal info strips (no nested border boxes) */
+  .dim-explainer {
+    margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-sm);
+    background: var(--surface-3); border-left: 3px solid var(--line-strong);
+    font-size: 12px; color: var(--ink-2); line-height: 1.55;
+  }
+  .dim-explainer strong { color: var(--ink); }
+  .note-banner {
+    margin-top: 8px; padding: 10px 14px; border-radius: var(--radius-sm);
+    background: var(--surface-3); border-left: 3px solid var(--ink);
+    font-size: 12px; color: var(--ink-2); line-height: 1.55;
+  }
+  .note-banner strong { color: var(--ink); }
+
+  /* Radar series picker (square swatches so never confused with live status dots) */
   .radar-picks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .rpick {
-    display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700;
-    padding: 4px 9px; border-radius: 999px; border: 1.5px solid var(--line); cursor: pointer; background: #fff;
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 26px; padding: 0 9px; border-radius: var(--radius-sm);
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer;
+    transition: border-color 0.12s ease, background 0.12s ease;
   }
-  .rpick.on { border-color: #0f172a; background: #f1f5f9; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .rpick:hover { border-color: var(--line-strong); color: var(--ink); }
+  .rpick.on { border-color: var(--ink); background: var(--surface-2); color: var(--ink); font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
 
-  .table-cfg {
-    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
-    background: var(--card); border: 1.5px solid #bfdbfe; border-left: 5px solid var(--blue);
-    border-radius: 14px; padding: 13px 18px; margin-bottom: 12px;
-    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.07);
+  /* Family grouping rows */
+  .fam-group {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%;
+    padding: 6px 0; border-bottom: 1px solid #f1f5f9;
   }
-  .table-cfg .cfg-head {
-    font-size: 13.2px; font-weight: 800; color: #0f172a; margin-right: 4px;
-    display: inline-flex; align-items: center; gap: 5px; width: 100%;
+  .fam-group:last-child { border-bottom: none; padding-bottom: 0; }
+  .fam-lbl {
+    flex: 0 0 auto; font-size: 12px; font-weight: 700; padding: 3px 8px;
+    border-radius: 4px; white-space: nowrap;
   }
-  .table-cfg .cfg-summary {
-    width: 100%; padding-top: 8px; border-top: 1px dashed #cbd5e1;
-  }
-  .cfg-mini-tbl {
-    width: 100%; border-collapse: collapse; font-size: 12px; background: #fff;
-    border: 1px solid #e2e8f0; border-radius: 9px; overflow: hidden;
-  }
-  .cfg-mini-tbl th {
-    background: #f1f5f9; color: #334155; font-weight: 800; padding: 6px 10px;
-    text-align: left; border-bottom: 1px solid #e2e8f0; cursor: default; font-size: 11.5px;
-  }
-  .cfg-mini-tbl td {
-    padding: 6px 10px; text-align: left; border-bottom: 1px solid #f1f5f9; color: #1e293b;
-  }
-  .cfg-mini-tbl tr:last-child td { border-bottom: none; }
-  .tag-real { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-  .tag-est { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-  .tag-off { background: #f1f5f9; color: #475569; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
-  .tag-on { background: #dbeafe; color: #1d4ed8; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
-  th {
-    background: #0f172a; color: #fff; padding: 9px 10px; text-align: center; font-weight: 700;
-    cursor: pointer; user-select: none; white-space: nowrap;
-  }
-  th:first-child, td:first-child { text-align: left; }
-  td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: center; }
-  tbody tr:hover { background: #f0f9ff; }
-  a.repo-link { color: var(--blue); font-weight: 700; text-decoration: none; }
-  a.repo-link:hover { text-decoration: underline; }
-  .pareto-star {
-    display: inline-block; background: #fef3c7; color: #b45309; border: 1px solid #f59e0b;
-    border-radius: 999px; padding: 1px 7px; font-size: 10.5px; font-weight: 800; margin-left: 5px;
-  }
-  .note-box {
-    background: #f1f5f9; border-left: 4px solid #64748b; padding: 10px 14px;
-    border-radius: 0 10px 10px 0; font-size: 12.6px; color: #334155; margin-top: 8px; line-height: 1.55;
-  }
-  .dim-box {
-    background: #eff6ff; border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0;
-    padding: 10px 14px; font-size: 12.7px; color: #1e3a8a; margin-top: 10px; line-height: 1.55;
-  }
-  .guide-card {
-    margin-top: 16px; background: var(--card); border: 1px solid var(--line);
-    border-radius: 16px; padding: 18px 20px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-  }
-  .guide-card summary {
-    cursor: pointer; font-size: 15.5px; font-weight: 800; color: var(--ink);
-    list-style: none; display: flex; align-items: center; justify-content: space-between;
-  }
-  .guide-card summary::after { content: "点击展开 / 收起 ▾"; font-size: 12px; font-weight: 600; color: var(--blue); }
-  .guide-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 12px; margin-top: 14px;
-  }
-  .g-item {
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px;
-    font-size: 12.5px; color: #334155; line-height: 1.55;
-  }
-  .g-item h3 { margin: 0 0 6px; font-size: 13.5px; color: #0f172a; }
-  .g-item ul { margin: 0; padding-left: 16px; }
-  .g-item li { margin-bottom: 4px; }
-
-  .fam-group { display: flex; align-items: flex-start; gap: 8px; width: 100%; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px dashed #e2e8f0; }
-  .fam-group:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-  .fam-lbl { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-top: 1px; white-space: nowrap; }
-  .fam-lbl.glim { background: #ede9fe; color: #5b21b6; }
-  .fam-lbl.q4 { background: #dcfce7; color: #166534; }
+  .fam-lbl.glim { background: #f3e8ff; color: #6b21a8; }
+  .fam-lbl.q4 { background: #ecfdf5; color: #065f46; }
   .fam-lbl.q38 { background: #e0f2fe; color: #075985; }
   .fam-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-  tr.fam-sep td { background: #f1f5f9 !important; font-weight: 800; font-size: 12px; color: #0f172a; padding: 7px 12px; border-top: 1.5px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; }
-  .fam-tag { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 6px; margin-right: 6px; vertical-align: middle; }
-  .fam-tag.glim { background: #ede9fe; color: #5b21b6; }
-  .fam-tag.q4 { background: #dcfce7; color: #166534; }
+  .fam-tag {
+    display: inline-block; font-size: 12px; font-weight: 600;
+    padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle;
+  }
+  .fam-tag.glim { background: #f3e8ff; color: #6b21a8; }
+  .fam-tag.q4 { background: #ecfdf5; color: #065f46; }
   .fam-tag.q38 { background: #e0f2fe; color: #075985; }
+
+  /* Clean data table with tabular-nums & right-aligned numeric columns */
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  table#data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table#data-table th, table#data-table td {
+    padding: 9px 10px; border-bottom: 1px solid #f1f5f9; text-align: left; white-space: nowrap;
+  }
+  table#data-table th {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    background: var(--surface-3); border-bottom: 1px solid var(--line);
+    cursor: pointer; user-select: none;
+  }
+  table#data-table th:hover { color: var(--ink); }
+  table#data-table th.num, table#data-table td.num { text-align: right; }
+  table#data-table tbody tr:hover td { background: var(--surface-3); }
+  tr.fam-sep td {
+    background: var(--surface-2) !important; font-weight: 700; font-size: 12px;
+    color: var(--ink); padding: 8px 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  a.repo-link { color: var(--ink); font-weight: 600; text-decoration: none; }
+  a.repo-link:hover { color: var(--blue); text-decoration: underline; }
+  .pareto-star {
+    display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px;
+    background: var(--surface-2); color: var(--ink); font-size: 12px; font-weight: 600;
+  }
+
+  /* Flat dark tooltip */
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 9999; display: none;
+    background: #0f172a; color: #f8fafc; padding: 12px 14px; border-radius: 8px;
+    font-size: 12px; line-height: 1.5; min-width: 240px; max-width: 340px;
+    border: 1px solid #334155;
+  }
+  .tt-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; color: #ffffff; }
+  .tt-row { display: flex; justify-content: space-between; gap: 14px; color: #cbd5e1; }
+  .tt-row b { color: #ffffff; font-weight: 600; text-align: right; }
+
+  /* Guide section (no nested card borders, clean spacing) */
+  .guide-card {
+    margin-top: 16px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px 22px;
+  }
+  .guide-card summary {
+    cursor: pointer; font-size: 15px; font-weight: 700; color: var(--ink);
+    list-style: none; display: flex; align-items: center; justify-content: space-between;
+  }
+  .guide-card summary::after { content: "展开 / 收起"; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .guide-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .g-item { font-size: 12px; color: var(--ink-2); line-height: 1.6; }
+  .g-item h3 { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .g-item ul { margin: 0; padding-left: 16px; }
+  .g-item li { margin-bottom: 5px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-2); padding: 1px 4px; border-radius: 3px; }
 </style>
 </head>
 <body>
@@ -208,9 +296,9 @@
       <h1>KVMem-Eval 第三方量化保真度帕累托看板（原生 BF16 · KLD / Top-1）</h1>
       <p class="sub">聚焦同系列不同量化方案的真实分布保真度（12 域 KLD / Top-1 / 最差单域短板 vs 原生 BF16）· 实测 GPU 显存红线（8G / 12G / 16G / 24G）</p>
       <div class="hero-links">
-        <a class="hero-btn primary" href="./arch.html" target="_blank" rel="noopener">🏗️ 评测体系架构图 ↗</a>
-        <a class="hero-btn" href="./KVMem_Eval_Report_V2.pdf" target="_blank" rel="noopener">📄 完整 PDF 评测报告 ⬇</a>
-        <a class="hero-btn" href="https://github.com/kvmem/kvmem-eval" target="_blank" rel="noopener">⭐ GitHub: kvmem/kvmem-eval ↗</a>
+        <a class="hero-btn primary" href="./arch.html" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> 评测体系架构图</a>
+        <a class="hero-btn" href="./KVMem_Eval_Report_V2.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 完整 PDF 报告</a>
+        <a class="hero-btn" href="https://github.com/kvmem/kvmem-eval" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> GitHub 仓库</a>
       </div>
     </div>
     <div class="hero-badges">
@@ -223,18 +311,18 @@
 
   <div class="tabs" id="tabs">
     <button class="tab-btn active" data-tab="glimmer_quants">
-      ✨ Glimmer-1.5-30B 量化保真帕累托 <span id="glim-anchor-badge" class="badge-warn">Anchor</span>
+      <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg> Glimmer-1.5-30B 量化保真帕累托 <span id="glim-anchor-badge" class="badge-warn">Anchor</span>
     </button>
     <button class="tab-btn" data-tab="qwen4_bf16">
-      🔥 Qwen4-35B-A3B 量化保真帕累托 <span class="badge-ok">原生 BF16 · KLD / Top-1</span>
+      <svg class="ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Qwen4-35B-A3B 量化保真帕累托 <span class="badge-ok">原生 BF16 · KLD / Top-1</span>
     </button>
     <button class="tab-btn" data-tab="full_models">
-      🌐 跨模型辅助参考 <span class="badge-ok">12 模型 · 显存 / 速度 / Hard-270</span>
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> 跨模型辅助参考 <span class="badge-ok">12 模型 · 显存 / 速度 / Hard-270</span>
     </button>
   </div>
 
   <div class="table-cfg" id="table-cfg">
-    <span class="cfg-head">⚙️ 显存部署配置与筛选区（实时联动下方帕累托图、雷达图与数据总表）</span>
+    <span class="cfg-head"><svg class="ic" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> 部署配置与筛选（实时联动图表与数据总表）</span>
     <div class="ctrl-group">
       <span class="ctrl-label">草稿头 (仅放 GPU · 按系列匹配)：</span>
       <div class="seg sync-df2">
@@ -287,8 +375,8 @@
       <h2 id="scatter-title">帕累托前沿散点图</h2>
       <div class="hint" id="scatter-hint">横轴越靠左越省显存，纵轴越优（↑越高 / ↓越低）能力越强；虚线为帕累托最优前沿（★），点击任意数据点直达 HuggingFace 模型仓库。</div>
       <div class="zoom-bar" id="zoom-bar">
-        <span>🔍 滚轮缩放横纵轴（<code>Shift</code>/<code>Alt</code> 单缩横/纵轴）· 左键拖拽平移 · 双击复位</span>
-        <button class="z-btn z-reset" id="btn-zoom-reset" title="恢复自动全览视图（也可在图上双击）">↺ 重置</button>
+        <span><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> 滚轮缩放横纵轴（<code>Shift</code>/<code>Alt</code> 单缩横/纵轴）· 左键拖拽平移 · 双击复位</span>
+        <button class="z-btn z-reset" id="btn-zoom-reset" title="恢复自动全览视图（也可在图上双击）"><svg class="ic" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> 重置</button>
       </div>
       <svg id="scatter-svg" class="chart tool-pan" viewBox="0 0 820 450"></svg>
       <div class="dim-box" id="dim-explainer"></div>
@@ -311,12 +399,12 @@
   </div>
 
   <details class="guide-card" open>
-    <summary>📖 评测指标与基准术语速查（看不懂题名/缩写？30 秒读懂整张看板）</summary>
+    <summary><span><svg class="ic" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> 评测指标与基准术语速查</span></summary>
     <div class="guide-grid">
       <div class="g-item">
         <h3>1. 怎么看帕累托前沿与显存红线？</h3>
         <ul>
-          <li><b>★ 帕累托最优</b>：同等显存下得分最高、或同等得分下显存最省的“无遗憾选择”，虚线将它们连成最优前沿。</li>
+          <li><b>帕累托最优</b>：同等显存下得分最高、或同等得分下显存最省的“无遗憾选择”，虚线将它们连成最优前沿。</li>
           <li><b>12G / 16G (15.5G) 显存红线</b>：扣除 CUDA 上下文与系统显存预留（约 0.5 GiB），16GB 显卡建议控制在 ≤15.5 GiB 内稳定运行。</li>
           <li><b>统一预算 KVMem 32K/4K</b>：所有模型在 A100 上统一锁定 32K 驻留工作集 + 4K 生成预留，跨模型绝对公平。</li>
         </ul>
@@ -467,9 +555,9 @@ function syncZoomUI() {
     if (active) {
       const fx = (SCATTER_VIEW.autoXMax - SCATTER_VIEW.autoXMin) / Math.max(1e-9, SCATTER_VIEW.xMax - SCATTER_VIEW.xMin);
       const fy = (SCATTER_VIEW.autoYMax - SCATTER_VIEW.autoYMin) / Math.max(1e-9, SCATTER_VIEW.yMax - SCATTER_VIEW.yMin);
-      rBtn.textContent = `↺ 重置 (X:${fx.toFixed(1)}× Y:${fy.toFixed(1)}×)`;
+      rBtn.textContent = `<svg class="ic" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> 重置 (X:${fx.toFixed(1)}× Y:${fy.toFixed(1)}×)`;
     } else {
-      rBtn.textContent = "↺ 重置";
+      rBtn.innerHTML = `<svg class="ic" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> 重置`;
     }
   }
 }
@@ -640,18 +728,18 @@ function renderScatter() {
 
   document.getElementById("scatter-title").textContent = `${yOpt.label.split("(")[0].trim()} vs ${xm.short} 帕累托前沿`;
   const dimBox = document.getElementById("dim-explainer");
-  dimBox.innerHTML = `<strong>🔍 当前纵轴测什么能力？</strong> ${yOpt.desc || "衡量所选评测维度的真实表现；纵轴方向见下拉菜单箭头（↑越高越好 / ↓越低越好）。"}`;
+  dimBox.innerHTML = `<strong><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> 当前纵轴说明：</strong> ${yOpt.desc || "衡量所选评测维度的真实表现；纵轴方向见下拉菜单箭头（↑越高越好 / ↓越低越好）。"}`;
   const note = document.getElementById("anchor-note");
   if (STATE.tab === "qwen4_bf16") {
-    note.innerHTML = `<strong>✅ 原生 BF16 绝对基准（106 GiB 全量权重实测，可立即公开发布）</strong>：全部 <b>11 款</b> Qwen4-35B-A3B 热门量化（覆盖 <b>Unsloth Dynamic v3.5</b> / <b>ISTA-DASLab GSQ-RCO</b> / <b>Ora</b> 三大阵营，统一同份 11.52 GB PLE 分片）均直接对齐 106 GiB 原厂无损 <code>Qwen4-35B-A3B-BF16</code>（12 域 73,728 tokens）。当前帕累托前沿由 <b>Unsloth Dynamic v3.5</b> 全面领跑：16G 卡甜点 <b>UD-IQ2_S</b>（14.02 GB, KLD <b>0.07335</b>）与 <b>UD-Q2_K_XL</b>（16.16 GB, KLD <b>0.05772</b>）双双打穿同体积 GSQ-RCO 与 Ora；24G 档 <b>UD-Q4_K_M</b>（KLD <b>0.02192</b> / Top-1 <b>95.43%</b>）最接近原厂 BF16。`;
+    note.innerHTML = `<strong><svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 原生 BF16 绝对基准（106 GiB 全量权重实测，可立即公开发布）</strong>：全部 <b>11 款</b> Qwen4-35B-A3B 热门量化（覆盖 <b>Unsloth Dynamic v3.5</b> / <b>ISTA-DASLab GSQ-RCO</b> / <b>Ora</b> 三大阵营，统一同份 11.52 GB PLE 分片）均直接对齐 106 GiB 原厂无损 <code>Qwen4-35B-A3B-BF16</code>（12 域 73,728 tokens）。当前帕累托前沿由 <b>Unsloth Dynamic v3.5</b> 全面领跑：16G 卡甜点 <b>UD-IQ2_S</b>（14.02 GB, KLD <b>0.07335</b>）与 <b>UD-Q2_K_XL</b>（16.16 GB, KLD <b>0.05772</b>）双双打穿同体积 GSQ-RCO 与 Ora；24G 档 <b>UD-Q4_K_M</b>（KLD <b>0.02192</b> / Top-1 <b>95.43%</b>）最接近原厂 BF16。`;
   } else if (STATE.tab === "glimmer_quants") {
     note.innerHTML = DATA.glimmer_anchor_is_bf16
-      ? `<strong>✅ 原生 BF16 绝对基准（可立即公开发布）</strong>：全部 10 个 Glimmer-1.5 量化方案（含 <code>Q8_0</code> / <code>EXL3 3.5–2.5</code> / <code>Ora</code> / <code>GSQ-RCO</code> / <code>Q4_K</code>）均直接对齐 51.9 GiB 原厂无损 <code>Muse-Glimmer-1.5-30B-BF16.gguf</code>；横轴支持严格同口径切换 Solo / +DFlash2 显存与磁盘体积。`
+      ? `<strong><svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 原生 BF16 绝对基准（可立即公开发布）</strong>：全部 10 个 Glimmer-1.5 量化方案（含 <code>Q8_0</code> / <code>EXL3 3.5–2.5</code> / <code>Ora</code> / <code>GSQ-RCO</code> / <code>Q4_K</code>）均直接对齐 51.9 GiB 原厂无损 <code>Muse-Glimmer-1.5-30B-BF16.gguf</code>；横轴支持严格同口径切换 Solo / +DFlash2 显存与磁盘体积。`
       : (DATA.glimmer_anchor_verified
-        ? `<strong>✅ 真 Q8_0 基准校验通过</strong>：全部 Glimmer-1.5 量化方案（含 EXL3 / Ora / GSQ-RCO / Q4_K）均统一对齐 27.6 GiB 原厂 <code>Q8_0</code> 参考锚点。`
-        : `<strong>⚠️ 基准升级提示</strong>：正在升级为原厂 BF16/Q8_0 参考锚点。`);
+        ? `<strong><svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 真 Q8_0 基准校验通过</strong>：全部 Glimmer-1.5 量化方案（含 EXL3 / Ora / GSQ-RCO / Q4_K）均统一对齐 27.6 GiB 原厂 <code>Q8_0</code> 参考锚点。`
+        : `<strong><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> 基准说明</strong>：正在升级为原厂 BF16/Q8_0 参考锚点。`);
   } else {
-    note.innerHTML = `<strong>🌐 跨模型与跨引擎全景实测（严格同口径显存）</strong>：覆盖 llama.cpp、PolyStrata 与 ninfer-serve 三引擎、Dense 与 MoE 架构，统一锁定 KVMem 32K/4K（-c 131072, mmproj 放 CPU 占 0 显存）；默认横轴为纯模型 Solo 显存，点击上方按钮可一键切换 +DFlash2 联合显存（仅支持 DFlash2 的 Glimmer 系列）或磁盘体积。`;
+    note.innerHTML = `<strong><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> 跨模型与跨引擎全景实测（严格同口径显存）</strong>：覆盖 llama.cpp、PolyStrata 与 ninfer-serve 三引擎、Dense 与 MoE 架构，统一锁定 KVMem 32K/4K（-c 131072, mmproj 放 CPU 占 0 显存）；默认横轴为纯模型 Solo 显存，点击上方按钮可一键切换 +DFlash2 联合显存（仅支持 DFlash2 的 Glimmer 系列）或磁盘体积。`;
   }
 
   const pts = [];
@@ -757,7 +845,7 @@ function renderScatter() {
     }
     const anchor = cx > W - 180 ? "end" : "start";
     const dx = cx > W - 180 ? -12 : 11;
-    const lblTxt = (isP ? "★ " : "") + shortName;
+    const lblTxt = (isP ? "" : "") + shortName;
     const estW = lblTxt.length * 7.0 + 10;
     const lx0 = anchor === "start" ? (cx + dx) : (cx + dx - estW);
     const lx1 = anchor === "start" ? (cx + dx + estW) : (cx + dx);
@@ -790,9 +878,9 @@ function renderScatter() {
       const r = pt.row;
       const vi = calcVramInfo(r);
       const srcTag = vi.estimated ? `<span style="color:#fbbf24"> [含估算]</span>` : `<span style="color:#4ade80"> [A100实测]</span>`;
-      const tierTxt = vi.total <= 12.0 ? "✅ 12GB 显卡可放" : (vi.total <= 15.5 ? "✅ 16GB 显卡安全" : (vi.total <= 24.0 ? "🟦 需 24GB 显存" : "🟪 需 32GB+ 显存"));
+      const tierTxt = vi.total <= 12.0 ? "12GB 显卡可放" : (vi.total <= 15.5 ? "16GB 显卡安全" : (vi.total <= 24.0 ? "需 24GB 显存" : "需 32GB+ 显存"));
       tt.innerHTML = `
-        <div class="tt-title">${r.name} ${paretoIds.has(r.id) ? "★ 帕累托最优" : ""}</div>
+        <div class="tt-title">${r.name} ${paretoIds.has(r.id) ? "帕累托最优" : ""}</div>
         <div class="tt-row"><span>${xm.short}</span><b>${pt.x.toFixed(2)} ${xm.unit}${STATE.xKey === "vram_cfg" ? srcTag : ""}</b></div>
         <div class="tt-row"><span>├ 基础模型 Solo</span><b>${vi.base != null ? vi.base.toFixed(2) + " GiB" : "—"}</b></div>
         <div class="tt-row"><span>├ 草稿头 (${r.df2_label || "无"})</span><b>${STATE.useDf2 && vi.hasDf2 ? ("+" + vi.df2Delta.toFixed(2) + " GiB" + (r.df2_measured ? " [实测]" : " [估算]")) : "未挂 (+0G)"}</b></div>
@@ -825,9 +913,9 @@ function renderRadar() {
   const picks = document.getElementById("radar-picks");
   if (STATE.tab === "full_models") {
     const famDefs = [
-      { key: "Glimmer-1.5", label: "✨ Glimmer-1.5", cls: "glim" },
-      { key: "Qwen4-MoE", label: "🔥 Qwen4-35B", cls: "q4" },
-      { key: "Qwen3.8-27B", label: "🧊 Qwen3.8-27B", cls: "q38" }
+      { key: "Glimmer-1.5", label: "Glimmer-1.5", cls: "glim" },
+      { key: "Qwen4-MoE", label: "Qwen4-35B", cls: "q4" },
+      { key: "Qwen3.8-27B", label: "Qwen3.8-27B", cls: "q38" }
     ];
     picks.innerHTML = famDefs.map(fd => {
       const frows = rows.filter(r => r.family === fd.key);
@@ -988,7 +1076,8 @@ function renderTable(paretoIds) {
   }
 
   const thead = document.querySelector("#data-table thead");
-  thead.innerHTML = "<tr>" + cols.map(c => `<th data-k="${c.k}" title="${c.tip || ""}">${c.l} ${STATE.sortCol === c.k ? (STATE.sortAsc ? "▲" : "▼") : ""}</th>`).join("") + "</tr>";
+  const isNumCol = k => !["name", "engine", "calib"].includes(k);
+  thead.innerHTML = "<tr>" + cols.map(c => `<th class="${isNumCol(c.k) ? "num" : ""}" data-k="${c.k}" title="${c.tip || ""}">${c.l} ${STATE.sortCol === c.k ? (STATE.sortAsc ? "▲" : "▼") : ""}</th>`).join("") + "</tr>";
   thead.querySelectorAll("th").forEach(th => {
     th.onclick = () => {
       const k = th.getAttribute("data-k");
@@ -1000,7 +1089,7 @@ function renderTable(paretoIds) {
 
   const tbody = document.querySelector("#data-table tbody");
   const renderRowHtml = r => {
-    const star = paretoIds.has(r.id) ? `<span class="pareto-star">★ 帕累托最优</span>` : "";
+    const star = paretoIds.has(r.id) ? `<span class="pareto-star">帕累托最优</span>` : "";
     const famBadge = STATE.tab === "full_models"
       ? (r.family === "Glimmer-1.5" ? `<span class="fam-tag glim">Glimmer-1.5</span>`
         : (r.family === "Qwen4-MoE" ? `<span class="fam-tag q4">Qwen4-35B</span>`
@@ -1011,24 +1100,27 @@ function renderTable(paretoIds) {
       if (idx === 0) {
         return `<td><span class="dot" style="background:${r.color};margin-right:6px;"></span>${famBadge}<a class="repo-link" href="${r.url}" target="_blank" rel="noopener">${r.name} ↗</a>${star}</td>`;
       }
-      if (v === null || v === undefined) return `<td style="color:#94a3b8">—</td>`;
+      const numCls = isNumCol(c.k) ? ' class="num"' : "";
+      if (v === null || v === undefined) return `<td${numCls} style="color:#94a3b8">—</td>`;
       if (typeof v === "number") {
-        if (c.k.includes("kld") || c.k.includes("gap")) return `<td><code>${v.toFixed(5)}</code></td>`;
+        if (c.k.includes("kld") || c.k.includes("gap")) return `<td class="num"><code>${v.toFixed(5)}</code></td>`;
+        if (c.k.includes("top1")) return `<td class="num">${v.toFixed(2)}%</td>`;
+        if (c.k === "disk_gb") return `<td class="num">${v.toFixed(2)}</td>`;
         if (c.k.includes("vram")) {
-          const badge = v <= 15.5 ? ' style="color:#059669;font-weight:800"' : "";
-          const estMark = (c.k === "vram_cfg" && r._est) ? '<span style="font-size:10px;color:#d97706;margin-left:3px;">(估)</span>' : "";
-          return `<td${badge}>${v.toFixed(2)}${estMark}</td>`;
+          const badge = v <= 15.5 ? ' style="color:#047857;font-weight:700"' : "";
+          return `<td class="num"${badge}>${v.toFixed(2)}</td>`;
         }
-        return `<td>${v}</td>`;
+        if (c.k.startsWith("dec_") || c.k.startsWith("v22_") || c.k === "visual_rubric") return `<td class="num">${v.toFixed(1)}</td>`;
+        return `<td class="num">${v}</td>`;
       }
       return `<td>${v}</td>`;
     }).join("") + "</tr>";
   };
   if (STATE.tab === "full_models" && !STATE.sortCol) {
     const famDefs = [
-      { key: "Glimmer-1.5", title: "✨ Glimmer-1.5-30B 系列（Dense 30B · llama.cpp）" },
-      { key: "Qwen4-MoE", title: "🔥 Qwen4-35B-A3B 系列（MoE 35B-A3B · PolyStrata / ninfer-serve）" },
-      { key: "Qwen3.8-27B", title: "🧊 Qwen3.8-27B 系列（Dense 27B · llama.cpp / ninfer-serve）" }
+      { key: "Glimmer-1.5", title: "Glimmer-1.5-30B 系列（Dense 30B · llama.cpp）" },
+      { key: "Qwen4-MoE", title: "Qwen4-35B-A3B 系列（MoE 35B-A3B · PolyStrata / ninfer-serve）" },
+      { key: "Qwen3.8-27B", title: "Qwen3.8-27B 系列（Dense 27B · llama.cpp / ninfer-serve）" }
     ];
     tbody.innerHTML = famDefs.map(fd => {
       const frows = rows.filter(r => r.family === fd.key);
