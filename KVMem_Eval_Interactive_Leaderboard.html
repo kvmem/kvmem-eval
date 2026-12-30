@@ -840,7 +840,7 @@ function renderScatter() {
   for (const p of visPts) {
     const cx = sx(p.x), cy = sy(p.y);
     const isP = paretoIds.has(p.row.id);
-    const shortName = p.row.name;
+    const shortName = STATE.tab === "full_models" ? p.row.name.replace("Qwen4-35B-A3B ", "Qwen4-35B ") : p.row.name.replace("Qwen4-35B-A3B ", "").replace("Glimmer-1.5 ", "");
     if (isP) {
       html += `<circle cx="${cx}" cy="${cy}" r="12.5" fill="${p.row.color}" opacity="0.22"/>`;
     }
