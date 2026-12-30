@@ -1,0 +1,114 @@
+{
+  "tag": "unsloth_v35_ud_q4_k_xl",
+  "model": "/project/fileset/c20250401/240102011/wzx/qwen4-ora-poly/models/hot_quants/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "anchor": "Qwen4-35B-A3B-BF16",
+  "domains": {
+    "en_wiki": {
+      "kld": 0.034744,
+      "kld_err": 0.00129,
+      "top1": 92.978,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 158.7
+    },
+    "self_cot_trace": {
+      "kld": 0.023377,
+      "kld_err": 0.001358,
+      "top1": 96.344,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 236.6
+    },
+    "zh_tech_docs": {
+      "kld": 0.035545,
+      "kld_err": 0.000843,
+      "top1": 91.61,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 298.9
+    },
+    "code_python_cpp": {
+      "kld": 0.01527,
+      "kld_err": 0.000757,
+      "top1": 96.718,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 200.5
+    },
+    "code_frontend_glsl": {
+      "kld": 0.006858,
+      "kld_err": 0.000388,
+      "top1": 98.221,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 199.3
+    },
+    "math_competition": {
+      "kld": 0.022911,
+      "kld_err": 0.00109,
+      "top1": 96.237,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 162.6
+    },
+    "science_phd_stem": {
+      "kld": 0.015353,
+      "kld_err": 0.000543,
+      "top1": 95.503,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 160.9
+    },
+    "tool_call_json": {
+      "kld": 0.004796,
+      "kld_err": 0.000358,
+      "top1": 98.762,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 84.2
+    },
+    "structured_tables_sql": {
+      "kld": 0.005711,
+      "kld_err": 0.000243,
+      "top1": 97.882,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 127.1
+    },
+    "long_ctx_retrieval": {
+      "kld": 0.023555,
+      "kld_err": 0.000894,
+      "top1": 94.693,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 170.6
+    },
+    "multilingual_cjk_eu": {
+      "kld": 0.042585,
+      "kld_err": 0.00112,
+      "top1": 91.43,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 261.0
+    },
+    "adversarial_minified_logs": {
+      "kld": 0.007996,
+      "kld_err": 0.000616,
+      "top1": 95.894,
+      "ppl_ratio": null,
+      "cuda_model_mib": null,
+      "sec": 64.9
+    }
+  },
+  "summary": {
+    "macro_kld": 0.01989,
+    "macro_top1": 95.52,
+    "heldout_kld": 0.01806,
+    "heldout_top1": 95.7,
+    "worst_kld": 0.04258,
+    "worst_top1": 91.43,
+    "cuda_model_gib": null,
+    "n_domains": 12,
+    "total_sec": 2125.4
+  }
+}
