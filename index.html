@@ -6,7 +6,7 @@
 <title>KVMem-Eval v2.3 交互式第三方量化与跨模型帕累托看板</title>
 <style>
   :root {
-    --bg: #eef2f6;
+    --bg: #f1f5f9;
     --surface: #ffffff;
     --surface-2: #f1f5f9;
     --surface-3: #f8fafc;
@@ -15,8 +15,8 @@
     --muted: #64748b;
     --line: #cbd5e1;
     --line-strong: #94a3b8;
-    --accent: #0f172a;
-    --blue: #0369a1;
+    --accent: #1e40af;
+    --blue: #2563eb;
     --green: #047857;
     --amber: #b45309;
     --red: #b91c1c;
@@ -46,7 +46,7 @@
   .hero {
     background: var(--surface);
     border: 1.5px solid var(--line-strong);
-    border-top: 3px solid var(--ink);
+    border-top: 3px solid var(--blue);
     border-radius: var(--radius);
     padding: 22px 26px;
     margin-bottom: 18px;
@@ -56,7 +56,7 @@
   .hero .sub { font-size: 13px; color: var(--muted); margin: 0; }
   .hero-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .pill {
-    background: var(--surface-2); color: var(--ink-2);
+    background: #eff6ff; color: #1e40af;
     border-radius: var(--radius-sm); padding: 4px 10px;
     font-size: 12px; font-weight: 600;
   }
@@ -70,9 +70,9 @@
   }
   .hero-btn:hover { background: var(--surface-2); color: var(--ink); }
   .hero-btn.primary {
-    background: var(--accent); color: #ffffff; border-color: var(--accent);
+    background: var(--blue); color: #ffffff; border-color: var(--blue);
   }
-  .hero-btn.primary:hover { background: #1e293b; color: #ffffff; }
+  .hero-btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
   /* Primary navigation tabs (flat segmented bar, no glow) */
   .tabs {
@@ -87,7 +87,7 @@
     transition: background 0.12s ease, color 0.12s ease;
   }
   .tab-btn:hover { background: var(--surface-2); color: var(--ink); }
-  .tab-btn.active { background: var(--accent); color: #ffffff; }
+  .tab-btn.active { background: #1e3a8a; color: #ffffff; }
   .badge-ok, .badge-warn {
     padding: 1px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-left: 2px;
   }
@@ -104,7 +104,7 @@
     display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;
   }
   .cfg-head {
-    width: 100%; font-size: 13px; font-weight: 700; color: var(--ink);
+    width: 100%; font-size: 13px; font-weight: 700; color: #1e3a8a;
     display: flex; align-items: center; gap: 6px; margin-bottom: 2px;
   }
   .cfg-banner { width: 100%; margin-top: 4px; padding-top: 12px; border-top: 1.5px solid var(--line); }
@@ -148,7 +148,7 @@
     color: var(--muted); cursor: pointer; transition: background 0.12s ease, color 0.12s ease;
   }
   .seg button:hover { color: var(--ink); }
-  .seg button.active { background: var(--accent); color: #ffffff; }
+  .seg button.active { background: var(--blue); color: #ffffff; }
   .chk { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--ink-2); cursor: pointer; }
 
   .grid-2 { display: grid; grid-template-columns: 1.48fr 1fr; gap: 16px; margin-bottom: 16px; }
@@ -187,13 +187,13 @@
   /* Flat tonal info strips (no nested border boxes) */
   .dim-explainer {
     margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-sm);
-    background: var(--surface-3); border-left: 3px solid var(--line-strong);
+    background: #eff6ff; border-left: 3px solid var(--blue);
     font-size: 12px; color: var(--ink-2); line-height: 1.55;
   }
   .dim-explainer strong { color: var(--ink); }
   .note-banner {
     margin-top: 8px; padding: 10px 14px; border-radius: var(--radius-sm);
-    background: var(--surface-3); border-left: 3px solid var(--ink);
+    background: #ecfdf5; border-left: 3px solid var(--green);
     font-size: 12px; color: var(--ink-2); line-height: 1.55;
   }
   .note-banner strong { color: var(--ink); }
@@ -208,7 +208,7 @@
     transition: border-color 0.12s ease, background 0.12s ease;
   }
   .rpick:hover { border-color: var(--line-strong); color: var(--ink); }
-  .rpick.on { border-color: var(--ink); background: var(--surface-2); color: var(--ink); font-weight: 600; }
+  .rpick.on { border-color: var(--blue); background: #eff6ff; color: #1e3a8a; font-weight: 600; }
   .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
 
   /* Family grouping rows */
@@ -255,7 +255,7 @@
   a.repo-link:hover { color: var(--blue); text-decoration: underline; }
   .pareto-star {
     display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px;
-    background: var(--surface-2); color: var(--ink); font-size: 12px; font-weight: 600;
+    background: #ecfdf5; color: #065f46; font-size: 12px; font-weight: 600;
   }
 
   /* Flat dark tooltip */
