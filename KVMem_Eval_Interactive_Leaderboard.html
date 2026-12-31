@@ -97,6 +97,15 @@
     background: rgba(255, 255, 255, 0.16); color: #f8fafc;
   }
 
+  #kld-protocol {
+    padding: 10px 16px; margin: 0 0 14px; border-left: 3px solid var(--blue);
+    background: #eff6ff; color: var(--ink-2); line-height: 1.8;
+  }
+  #kld-protocol strong { color: #1e3a8a; }
+  @media (max-width: 680px) {
+    .tab-btn { height: auto; min-height: 36px; flex-wrap: wrap; padding: 7px 10px; }
+  }
+
   /* Unified flat configuration & control bars (no nested borders) */
   .table-cfg {
     background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
@@ -294,7 +303,7 @@
 <div class="wrap">
   <div class="hero">
     <div>
-      <h1>KVMem-Eval 第三方量化保真度帕累托看板（原生 BF16 · KLD / Top-1）</h1>
+      <h1>KVMem-Eval 第三方量化保真度帕累托看板（BF16 参考权重 · FP16 KV）</h1>
       <p class="sub">聚焦同系列不同量化方案的真实分布保真度（12 域 KLD / Top-1 / 最差单域短板 vs 原生 BF16）· 实测 GPU 显存红线（8G / 12G / 16G / 24G）</p>
       <div class="hero-links">
         <a class="hero-btn primary" href="./arch.html" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> 评测体系架构图</a>
@@ -303,8 +312,8 @@
       </div>
     </div>
     <div class="hero-badges">
-      <span class="pill">统一预算: KVMem 32K/4K</span>
-      <span class="pill">12 域 73,728 tok 防过拟合</span>
+      <span class="pill">显存测试 · KVMem 32K/4K</span>
+      <span class="pill">权重量化榜 · 12 域 KLD</span>
       <span class="pill">核心指标: KLD / Top-1 / Max-KLD</span>
       <span class="pill">单文件零依赖 · 可直挂 GitHub Pages</span>
     </div>
@@ -315,11 +324,16 @@
       <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg> Glimmer-1.5-30B 量化保真帕累托 <span id="glim-anchor-badge" class="badge-warn">Anchor</span>
     </button>
     <button class="tab-btn" data-tab="qwen4_bf16">
-      <svg class="ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Qwen4-35B-A3B 量化保真帕累托 <span class="badge-ok">原生 BF16 · KLD / Top-1</span>
+      <svg class="ic" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Qwen4-35B-A3B 量化保真帕累托 <span class="badge-ok">BF16 参考权重 · FP16 KV</span>
     </button>
     <button class="tab-btn" data-tab="full_models">
       <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> 跨模型辅助参考 <span class="badge-ok">12 模型 · 显存 / 速度 / Hard-270</span>
     </button>
+  </div>
+
+  <div id="kld-protocol" hidden>
+    <strong>权重量化榜 · KLD / Top-1</strong>　参考权重 <b>BF16</b>，参考端和待测端的 K、V 缓存均为 <b>FP16</b>（按原测试命令与引擎默认值判定）。
+    <br>官方首批数据使用 llama-perplexity 离线评测，12 个领域，每域最多 12 段，每段 <b id="kld-ctx"></b> tokens。下方显存设置不影响保真度得分。
   </div>
 
   <div class="table-cfg" id="table-cfg">
@@ -423,8 +437,8 @@
       <div class="g-item">
         <h3>3. 第三方量化失真指标（Layer 1）怎么看？</h3>
         <ul>
-          <li><b>KL 散度 (KLD ↓)</b>：衡量量化模型相对原厂无损模型（原生 <code>BF16</code> 或 <code>Q8_0</code>）的概率分布偏离，越接近 0 越无损。</li>
-          <li><b>Top-1 一致率 (↑)</b>：在 12 域 73,728 tokens 上，量化模型与原版模型预测出完全相同下一个词的比例。</li>
+          <li><b>KL 散度 (KLD ↓)</b>：衡量待测模型与参考模型的预测分布差异，越小越接近。权重量化榜固定 FP16 KV，模型名中的 Q8_0、Q4_K 等指权重格式。</li>
+          <li><b>Top-1 一致率 (↑)</b>：待测模型和参考模型在评测位置预测相同下一词元的比例，按 12 个领域取宏平均。</li>
           <li><b>未见 10 域 &amp; 最差单域 Max KLD / Min Top-1</b>：剔除 Wiki/CoT 锚点专抓刷榜过拟合，并按木桶效应直接暴露多语种/长尾领域的局部崩塌短板。</li>
         </ul>
       </div>
@@ -491,7 +505,7 @@ const Y_OPTIONS = {
   ],
   glimmer_quants: [
     { key: "l1_macro_kld", label: "【核心保真】12 域平均 KL 散度 vs 原生 BF16 (↓ 越低越无损)", dir: "min", fmt: v => v.toFixed(5),
-      desc: "量化模型在 12 个真实高熵领域（共 73,728 tokens）相对 Glimmer-1.5-30B 原厂 51.9 GiB BF16 的平均概率分布偏移量（KL 散度），能直观拉开同系列不同量化的真实保真差距。" },
+      desc: "量化模型在 12 个真实高熵领域（每段 512 tokens）相对 Glimmer-1.5-30B 原厂 51.9 GiB BF16 的平均概率分布偏移量（KL 散度），能直观拉开同系列不同量化的真实保真差距。" },
     { key: "l1_top1", label: "【核心保真】12 域平均 Top-1 词元一致率 % vs 原生 BF16 (↑)", dir: "max", fmt: v => v.toFixed(2) + "%",
       desc: "量化模型与原厂 BF16 在每个 token 位置上给出完全相同最高概率预测词的比例（%），直观反映实际输出有多大概率与原版一致。" },
     { key: "l1_heldout_kld", label: "【防刷榜照妖镜】10 个未见留出域平均 KLD vs 原生 BF16 (↓)", dir: "min", fmt: v => v.toFixed(5),
@@ -513,7 +527,7 @@ const Y_OPTIONS = {
   ],
   qwen4_bf16: [
     { key: "l1_macro_kld", label: "【核心保真】12 域平均 KL 散度 vs 原生 BF16 (↓ 越低越无损)", dir: "min", fmt: v => v.toFixed(5),
-      desc: "全部 Qwen4-35B-A3B 量化变体直接对齐 106 GiB 原厂无损 BF16，在 12 个真实领域共 73,728 tokens 上计算全词表精确 KL 散度。" },
+      desc: "全部 Qwen4-35B-A3B 量化变体直接对齐 106 GiB 原厂无损 BF16，在 12 个领域按每段 2,048 tokens 计算全词表精确 KL 散度。" },
     { key: "l1_top1", label: "【核心保真】12 域平均 Top-1 词元一致率 % vs 原生 BF16 (↑)", dir: "max", fmt: v => v.toFixed(2) + "%",
       desc: "相对 106 GiB 原生 BF16 的 12 域平均首词元一致率（%），直观体现后训练量化对原版输出分布的偏移程度。" },
     { key: "l1_heldout_kld", label: "【防刷榜照妖镜】10 个未见留出域平均 KLD vs 原生 BF16 (↓)", dir: "min", fmt: v => v.toFixed(5),
@@ -638,6 +652,9 @@ function computePareto(points, dir) {
 }
 
 function initTab(tab) {
+  const kldCtx = {glimmer_quants: 512, qwen4_bf16: 2048}[tab];
+  document.getElementById("kld-protocol").hidden = !kldCtx;
+  document.getElementById("kld-ctx").textContent = kldCtx || "";
   STATE.tab = tab;
   STATE.xKey = (tab === "qwen4_bf16") ? "disk_gb" : "vram_cfg";
   document.querySelectorAll("#x-seg button").forEach(b => {
@@ -708,7 +725,7 @@ function renderScatter() {
       {
         tabs: ["qwen4_bf16"],
         fam: "Qwen4-35B-A3B (MoE)",
-        kv: "实机推理: PolyStrata (KVMem 32K/4K) · KLD 统一由 llama.cpp 离线核算",
+        kv: "PolyStrata · KVMem 32K/4K",
         df2: `<span class="tag-off">不适用</span> (自带 MTP · +0 GiB)`,
         mm: `<span class="tag-off">11.52G PLE 放 CPU</span> (+0 GiB)`,
         src: `<span class="tag-real">KLD 全 A100 实测</span> · 未测显存留空不估算`
@@ -717,7 +734,7 @@ function renderScatter() {
 
     banner.innerHTML =
       `<table class="cfg-mini-tbl">` +
-      `<thead><tr><th>模型系列</th><th>KV / 上下文设置</th><th>草稿头配置（仅放 GPU）</th><th>视觉头（mmproj）</th><th>显存数据来源</th></tr></thead>` +
+      `<thead><tr><th>模型系列</th><th>显存测试 · KV / 上下文</th><th>草稿头配置（仅放 GPU）</th><th>视觉头（mmproj）</th><th>显存数据来源</th></tr></thead>` +
       `<tbody>` +
       allSpecs.map(s => `<tr><td><b>${s.fam}</b></td><td><code>${s.kv}</code></td><td>${s.df2}</td><td>${s.mm}</td><td>${s.src}</td></tr>`).join("") +
       `</tbody></table>`;
@@ -732,10 +749,10 @@ function renderScatter() {
   dimBox.innerHTML = `<strong><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> 当前纵轴说明：</strong> ${yOpt.desc || "衡量所选评测维度的真实表现；纵轴方向见下拉菜单箭头（↑越高越好 / ↓越低越好）。"}`;
   const note = document.getElementById("anchor-note");
   if (STATE.tab === "qwen4_bf16") {
-    note.innerHTML = `<strong><svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 原生 BF16 绝对基准（106 GiB 全量权重实测，可立即公开发布）</strong>：全部 <b>14 款</b> Qwen4-35B-A3B 热门量化（覆盖 <b>Unsloth Dynamic v3.5</b> / <b>ISTA-DASLab GSQ-RCO</b> / <b>Ora</b> 三大阵营，统一同份 11.52 GB PLE 分片）均直接对齐 106 GiB 原厂无损 <code>Qwen4-35B-A3B-BF16</code>（12 域 73,728 tokens）。当前帕累托前沿由 <b>Unsloth Dynamic</b> 领跑：<b>UD-Q2_K_XL</b>（v3.5, 16.16 GB, KLD <b>0.05772</b>）与 <b>UD-Q3_K_XL</b>（v3.5, 19.36 GB, KLD <b>0.03353</b>）表现强势，14.02 GB 的 <b>UD-IQ2_S</b>（12-07 旧版 Dynamic 2.0, KLD <b>0.07335</b>）同样极具性价比；24G 档 <b>UD-Q4_K_M</b>（KLD <b>0.02192</b> / Top-1 <b>95.43%</b>）最接近原厂 BF16。`;
+    note.innerHTML = `<strong><svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> BF16 参考权重 · FP16 KV</strong>：全部 <b>14 款</b> Qwen4-35B-A3B 热门量化（覆盖 <b>Unsloth Dynamic v3.5</b> / <b>ISTA-DASLab GSQ-RCO</b> / <b>Ora</b> 三大阵营，统一同份 11.52 GB PLE 分片）均直接对齐 106 GiB 原厂无损 <code>Qwen4-35B-A3B-BF16</code>（12 域，每段 2,048 tokens）。当前帕累托前沿由 <b>Unsloth Dynamic</b> 领跑：<b>UD-Q2_K_XL</b>（v3.5, 16.16 GB, KLD <b>0.05772</b>）与 <b>UD-Q3_K_XL</b>（v3.5, 19.36 GB, KLD <b>0.03353</b>）表现强势，14.02 GB 的 <b>UD-IQ2_S</b>（12-07 旧版 Dynamic 2.0, KLD <b>0.07335</b>）同样极具性价比；24G 档 <b>UD-Q4_K_M</b>（KLD <b>0.02192</b> / Top-1 <b>95.43%</b>）最接近原厂 BF16。`;
   } else if (STATE.tab === "glimmer_quants") {
     note.innerHTML = DATA.glimmer_anchor_is_bf16
-      ? `<strong><svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 原生 BF16 绝对基准（可立即公开发布）</strong>：全部 10 个 Glimmer-1.5 量化方案（含 <code>Q8_0</code> / <code>EXL3 3.5–2.5</code> / <code>Ora</code> / <code>GSQ-RCO</code> / <code>Q4_K</code>）均直接对齐 51.9 GiB 原厂无损 <code>Muse-Glimmer-1.5-30B-BF16.gguf</code>；横轴支持严格同口径切换 Solo / +DFlash2 显存与磁盘体积。`
+      ? `<strong><svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> BF16 参考权重 · FP16 KV</strong>：全部 10 个 Glimmer-1.5 量化方案（含 <code>Q8_0</code> / <code>EXL3 3.5–2.5</code> / <code>Ora</code> / <code>GSQ-RCO</code> / <code>Q4_K</code>）均直接对齐 51.9 GiB 原厂无损 <code>Muse-Glimmer-1.5-30B-BF16.gguf</code>；横轴支持严格同口径切换 Solo / +DFlash2 显存与磁盘体积。`
       : (DATA.glimmer_anchor_verified
         ? `<strong><svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 真 Q8_0 基准校验通过</strong>：全部 Glimmer-1.5 量化方案（含 EXL3 / Ora / GSQ-RCO / Q4_K）均统一对齐 27.6 GiB 原厂 <code>Q8_0</code> 参考锚点。`
         : `<strong><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> 基准说明</strong>：正在升级为原厂 BF16/Q8_0 参考锚点。`);
@@ -1020,6 +1037,7 @@ function renderTable(paretoIds) {
   if (tblSum) {
     const filtTxt = STATE.maxVramFilter >= 900 ? "显示全部模型" : `仅显示当前配置 ≤ ${STATE.maxVramFilter} GiB 的模型`;
     tblSum.innerHTML =
+      (STATE.tab === "full_models" ? "" : "<b>权重保真度 · BF16 参考权重 · FP16 KV</b>　") +
       `当前筛选：<b>${filtTxt}</b>（共命中 <b>${rows.length} / ${allRows.length}</b> 款） · ` +
       `配置：<b>${STATE.useDf2 ? "已挂载各系列对应草稿头" : "纯模型 Solo（不挂草稿头）"}</b> ＋ ` +
       `<b>${STATE.mmMode === "gpu" ? "视觉头放 GPU" : "视觉头放 CPU/内存 (+0G)"}</b> · ` +
@@ -1141,7 +1159,7 @@ function renderAll() {
 
 // Init UI bindings
 const gBadge = document.getElementById("glim-anchor-badge");
-gBadge.textContent = DATA.glimmer_anchor_label;
+gBadge.textContent = DATA.glimmer_anchor_is_bf16 ? "BF16 参考权重 · FP16 KV" : DATA.glimmer_anchor_label;
 gBadge.className = DATA.glimmer_anchor_verified ? "badge-ok" : "badge-warn";
 
 document.querySelectorAll(".tab-btn").forEach(b => {
