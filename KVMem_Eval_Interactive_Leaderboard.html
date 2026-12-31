@@ -297,6 +297,24 @@
   .g-item ul { margin: 0; padding-left: 16px; }
   .g-item li { margin-bottom: 5px; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--surface-2); padding: 1px 4px; border-radius: 3px; }
+  @media (max-width: 600px) {
+    #kv-cache { padding: 14px 10px; }
+    #kv-cache #kv-comparison th, #kv-cache #kv-comparison td { font-size: 12px; padding: 9px 3px; }
+    #kv-cache #kv-comparison thead th { white-space: normal; line-height: 1.35; }
+    #kv-cache #kv-comparison thead th:last-child { max-width: 78px; }
+    #kv-comparison thead span { display: block; }
+  }
+  #kv-cache { scroll-margin-top: 12px; }
+  .kv-header, .kv-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .kv-header h2 { margin: 0; }
+  .kv-header label { color: var(--ink-2); font-weight: 600; max-width: 100%; }
+  #kv-domain { min-width: 0; max-width: 100%; }
+  #kv-comparison { width: 100%; border-collapse: collapse; white-space: nowrap; }
+  #kv-comparison th, #kv-comparison td { padding: 8px 12px; text-align: right; border-bottom: 1px solid #e2e8f0; }
+  #kv-comparison th:first-child { text-align: left; }
+  #kv-comparison thead { color: var(--ink-2); background: var(--surface-2); }
+  .kv-foot { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  #kv-export, #kld-protocol a { color: var(--accent); text-underline-offset: 3px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -333,7 +351,7 @@
 
   <div id="kld-protocol" hidden>
     <strong>权重量化榜 · KLD / Top-1</strong>　参考权重 <b>BF16</b>，参考端和待测端的 K、V 缓存均为 <b>FP16</b>（按原测试命令与引擎默认值判定）。
-    <br>官方首批数据使用 llama-perplexity 离线评测，12 个领域，每域最多 12 段，每段 <b id="kld-ctx"></b> tokens。下方显存设置不影响保真度得分。
+    <br>官方首批数据使用 llama-perplexity 离线评测，12 个领域，每域最多 12 段，每段 <b id="kld-ctx"></b> tokens。下方显存设置不影响保真度得分。　<a id="kv-jump" href="#kv-cache">查看 Glimmer 的 BF16 / FP16 / Q8 / Q4 缓存对照 ↓</a>
   </div>
 
   <div class="table-cfg" id="table-cfg">
@@ -412,6 +430,24 @@
       <table id="data-table"><thead></thead><tbody></tbody></table>
     </div>
   </div>
+
+  <section id="kv-cache" class="card" aria-labelledby="kv-title">
+    <div class="kv-header">
+      <h2 id="kv-title">Glimmer 1.5 30B · 只改 KV 缓存精度</h2>
+      <label>评测领域　<select id="kv-domain"><option value="">12 域宏平均</option></select></label>
+    </div>
+    <p class="hint">固定 Muse-Glimmer-1.5-30B 的 BF16 权重，以 <b>BF16 权重 + BF16 KV</b> 的输出分布为参考。每组的 K、V 使用相同格式。引擎对 Q8_0 和 Q4_0 自动启用 Hadamard 旋转（K 128，V 64）。本表独立于上方权重量化榜。</p>
+    <div class="table-wrap">
+      <table id="kv-comparison">
+        <thead><tr><th scope="col">K / V <span>格式</span></th><th scope="col">平均 <span>KLD ↓</span></th><th scope="col">Top-1 <span>一致率 ↑</span></th><th scope="col">KLD 变化 <span>相对 FP16</span></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="kv-foot">
+      <span>NVIDIA A100 80GB · llama-perplexity · Flash Attention 开启 · 12 域各 12 段，每段 512 tokens，计分 255 个位置。各域等权，结果仅适用于本次短段测试。</span>
+      <a id="kv-export" download="glimmer-1.5-30b-kv.csv">下载 12 域 CSV</a>
+    </div>
+  </section>
 
   <details class="guide-card" open>
     <summary><span><svg class="ic" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> 评测指标与基准术语速查</span></summary>
@@ -1156,6 +1192,37 @@ function renderAll() {
   renderRadar();
   renderTable(paretoIds);
 }
+
+// Separate BF16-weight cache study. Each pair is [mean KLD, top-1 agreement in percent].
+const KV_STUDY = {"f16": {"en_wiki": [8.6e-05, 99.706], "self_cot_trace": [2.8e-05, 99.902], "zh_tech_docs": [0.000183, 99.542], "code_python_cpp": [0.000168, 99.902], "code_frontend_glsl": [7.4e-05, 99.869], "math_competition": [3.5e-05, 99.837], "science_phd_stem": [3.3e-05, 99.804], "tool_call_json": [2.8e-05, 99.935], "structured_tables_sql": [2.7e-05, 99.869], "long_ctx_retrieval": [8.6e-05, 99.673], "multilingual_cjk_eu": [6.5e-05, 99.673], "adversarial_minified_logs": [0.000197, 99.248]}, "q8_0": {"en_wiki": [0.000136, 99.379], "self_cot_trace": [6.2e-05, 99.739], "zh_tech_docs": [0.000513, 99.085], "code_python_cpp": [0.000281, 99.706], "code_frontend_glsl": [0.000192, 99.673], "math_competition": [0.000121, 99.869], "science_phd_stem": [0.000121, 99.575], "tool_call_json": [7.7e-05, 99.804], "structured_tables_sql": [6.6e-05, 99.902], "long_ctx_retrieval": [0.000231, 99.51], "multilingual_cjk_eu": [0.000183, 99.477], "adversarial_minified_logs": [0.000385, 98.922]}, "q4_0": {"en_wiki": [0.013475, 94.542], "self_cot_trace": [0.009768, 97.255], "zh_tech_docs": [0.021407, 93.464], "code_python_cpp": [0.010226, 96.667], "code_frontend_glsl": [0.011348, 97.516], "math_competition": [0.009262, 97.418], "science_phd_stem": [0.00874, 97.092], "tool_call_json": [0.005151, 98.758], "structured_tables_sql": [0.004397, 98.17], "long_ctx_retrieval": [0.015062, 95.261], "multilingual_cjk_eu": [0.018349, 93.693], "adversarial_minified_logs": [0.012963, 93.66]}};
+function initKvStudy() {
+  const select = document.getElementById("kv-domain");
+  const domains = Object.keys(DATA.domain_labels);
+  const cacheTypes = [["f16", "FP16"], ["q8_0", "Q8_0"], ["q4_0", "Q4_0"]];
+  const csv = ["model,weights,reference_kv,candidate_kv,domain,mean_kld,top1_agreement_pct"];
+  for (const domain of domains) {
+    select.add(new Option(DATA.domain_labels[domain], domain));
+    for (const [key] of cacheTypes) {
+      const [kld, top1] = KV_STUDY[key][domain];
+      csv.push(["Muse-Glimmer-1.5-30B", "bf16", "bf16", key, domain, kld, top1].join(","));
+    }
+  }
+  document.getElementById("kv-export").href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv.join("\r\n"));
+  function render() {
+    const keys = select.value ? [select.value] : domains;
+    const mean = (key, i) => keys.reduce((sum, d) => sum + KV_STUDY[key][d][i], 0) / keys.length;
+    const base = mean("f16", 0);
+    document.querySelector("#kv-comparison tbody").innerHTML = cacheTypes.map(([key, label]) => {
+      const kld = mean(key, 0);
+      const delta = kld - base;
+      const change = key === "f16" ? "—" : (delta > 0 ? "+" : "") + delta.toFixed(6);
+      return `<tr><th scope="row">${label}</th><td>${kld.toFixed(6)}</td><td>${mean(key, 1).toFixed(3)}%</td><td>${change}</td></tr>`;
+    }).join("");
+  }
+  select.addEventListener("change", render);
+  render();
+}
+initKvStudy();
 
 // Init UI bindings
 const gBadge = document.getElementById("glim-anchor-badge");
